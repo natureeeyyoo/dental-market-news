@@ -1,0 +1,151 @@
+"use strict";
+
+const CATEGORY_ORDER = ["해외경쟁사", "국내경쟁사", "덴탈사업", "당사", "AI·기타"];
+const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+
+const state = { articles: [], categories: {}, category: "전체", subcategory: null, query: "" };
+
+function sortArticles(list) {
+  return [...list].sort((a, b) =>
+    a.date !== b.date ? (a.date < b.date ? 1 : -1)
+      : (a.collected_at || "") < (b.collected_at || "") ? 1 : -1);
+}
+
+function filterArticles(list, { category, subcategory, query }) {
+  const q = (query || "").trim().toLowerCase();
+  return list.filter((a) => {
+    if (a.hidden) return false;
+    if (category && category !== "전체") {
+      const hit = (a.categories || []).some((c) =>
+        c.category === category && (!subcategory || c.subcategory === subcategory));
+      if (!hit) return false;
+    }
+    if (q) {
+      const hay = [a.title, a.title_original, a.summary, a.source].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function kstDate(iso) {
+  const d = iso ? new Date(iso) : new Date();
+  return new Date(d.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
+function el(tag, props = {}, children = []) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "text") n.textContent = v;
+    else if (k === "class") n.className = v;
+    else n.setAttribute(k, v);
+  }
+  for (const c of children) if (c) n.appendChild(c);
+  return n;
+}
+
+function renderUpdated(lastUpdated) {
+  const node = document.getElementById("updated");
+  if (!lastUpdated) { node.textContent = "아직 수집된 기사가 없습니다"; return; }
+  const d = new Date(lastUpdated);
+  const t = new Date(d.getTime() + 9 * 3600 * 1000).toISOString();
+  node.textContent = `마지막 업데이트 ${t.slice(0, 10)} ${t.slice(11, 16)}`;
+}
+
+function renderTabs() {
+  const visible = state.articles.filter((a) => !a.hidden);
+  const count = (cat) => cat === "전체" ? visible.length
+    : visible.filter((a) => (a.categories || []).some((c) => c.category === cat)).length;
+  const tabs = document.getElementById("tabs");
+  tabs.replaceChildren(...["전체", ...CATEGORY_ORDER].map((cat) => {
+    const b = el("button", { class: "tab", role: "tab", type: "button",
+      "aria-selected": String(state.category === cat) }, [
+      document.createTextNode(cat),
+      el("span", { class: "count", text: String(count(cat)) }),
+    ]);
+    b.addEventListener("click", () => { state.category = cat; state.subcategory = null; render(); });
+    return b;
+  }));
+
+  const chips = document.getElementById("chips");
+  const subs = state.category === "전체" ? [] : (state.categories[state.category] || []);
+  chips.replaceChildren(...subs.map((sub) => {
+    const b = el("button", { class: "chip", type: "button",
+      "aria-pressed": String(state.subcategory === sub), text: sub });
+    b.addEventListener("click", () => {
+      state.subcategory = state.subcategory === sub ? null : sub; render();
+    });
+    return b;
+  }));
+}
+
+function renderArticle(a, today) {
+  const meta = el("div", { class: "meta" }, [
+    el("span", { class: "source", text: a.source }),
+    ...(a.categories || []).map((c) =>
+      el("span", { class: "badge", "data-cat": c.category, text: `${c.category} › ${c.subcategory}` })),
+    kstDate(a.collected_at) === today ? el("span", { class: "is-new", text: "NEW" }) : null,
+  ]);
+  return el("article", { class: "article" }, [
+    meta,
+    el("h2", { class: "title" }, [
+      el("a", { href: a.url, target: "_blank", rel: "noopener noreferrer", text: a.title }),
+    ]),
+    a.title_original ? el("p", { class: "title-original", text: a.title_original }) : null,
+    el("p", { class: "summary", text: a.summary }),
+  ]);
+}
+
+function renderFeed() {
+  const feed = document.getElementById("feed");
+  const list = sortArticles(filterArticles(state.articles, state));
+  if (!list.length) {
+    const msg = state.query || state.category !== "전체"
+      ? "조건에 맞는 기사가 없습니다. 다른 분류나 검색어를 선택해 보세요."
+      : "표시할 기사가 없습니다";
+    feed.replaceChildren(el("p", { class: "empty", text: msg }));
+    return;
+  }
+  const today = kstDate();
+  const groups = new Map();
+  for (const a of list) {
+    if (!groups.has(a.date)) groups.set(a.date, []);
+    groups.get(a.date).push(a);
+  }
+  feed.replaceChildren(...[...groups].map(([date, arts]) => {
+    const [y, m, d] = date.split("-").map(Number);
+    const wd = WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+    return el("section", { class: "day", "aria-label": date }, [
+      el("div", { class: "day-label" }, [
+        el("span", { class: "day-num", text: `${m}.${String(d).padStart(2, "0")}` }),
+        el("span", { class: "day-meta", text: `${y}년 ${wd}요일, ${arts.length}건` }),
+      ]),
+      el("div", { class: "day-list" }, arts.map((a) => renderArticle(a, today))),
+    ]);
+  }));
+}
+
+function render() { renderTabs(); renderFeed(); }
+
+async function init() {
+  const params = new URLSearchParams(location.search);
+  const dataFile = params.get("data") === "sample" ? "data/sample.json" : "data/articles.json";
+  const bust = `?v=${Date.now()}`;
+  try {
+    const [data, cats] = await Promise.all([
+      fetch(dataFile + bust).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      fetch("config/categories.json" + bust).then((r) => r.json()),
+    ]);
+    state.articles = data.articles || [];
+    state.categories = cats;
+    renderUpdated(data.last_updated);
+  } catch (e) {
+    document.getElementById("updated").textContent = "기사 데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.";
+  }
+  document.getElementById("query").addEventListener("input", (e) => { state.query = e.target.value; renderFeed(); });
+  render();
+}
+
+window.sortArticles = sortArticles;
+window.filterArticles = filterArticles;
+init();

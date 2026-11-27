@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>덴탈 시장·경쟁사 뉴스</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <h1>덴탈 시장·경쟁사 뉴스</h1>
+    <p class="updated" id="updated">불러오는 중…</p>
+  </div>
+</header>
+
+<nav class="controls" aria-label="기사 분류">
+  <div class="controls-inner">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <label class="search">
+      <span class="visually-hidden">기사 검색</span>
+      <input id="query" type="search" placeholder="회사명, 키워드 검색">
+    </label>
+  </div>
+  <div class="chips-wrap"><div class="chips" id="chips"></div></div>
+</nav>
+
+<main class="feed" id="feed" aria-live="polite"></main>
+
+<footer class="foot">
+  <p>매일 오전 7시 30분에 새 기사를 모아 8시 30분까지 반영합니다. 요약은 기사 원문 내용만 담으며, 자세한 내용은 제목을 눌러 원문에서 확인하세요.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
