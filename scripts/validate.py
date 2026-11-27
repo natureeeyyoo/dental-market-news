@@ -1,0 +1,113 @@
+"""articles.json 검증: 스키마, 분류, 중복, 기존 항목 불변.
+
+사용법:
+    python scripts/validate.py              # 현재 파일만 검사
+    python scripts/validate.py --base HEAD  # HEAD 버전과 비교해 기존 항목 변경/삭제도 검사
+"""
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = "data/articles.json"
+CATEGORIES = "config/categories.json"
+REQUIRED = ["id", "title", "date", "source", "url", "summary", "categories", "collected_at"]
+TRACKING = {"fbclid", "gclid"}
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+AI_GENERAL = ("AI·기타", "AI 업계 전반")
+
+
+def normalize_url(url: str) -> str:
+    p = urlsplit(url.strip())
+    query = [(k, v) for k, v in parse_qsl(p.query, keep_blank_values=True)
+             if not k.lower().startswith("utm_") and k.lower() not in TRACKING]
+    path = p.path.rstrip("/")
+    return urlunsplit((p.scheme.lower(), p.netloc.lower(), path, urlencode(query), ""))
+
+
+def make_id(url: str) -> str:
+    return hashlib.sha1(normalize_url(url).encode("utf-8")).hexdigest()[:12]
+
+
+def _check_article(a: dict, categories: dict) -> list:
+    errs = []
+    aid = a.get("id", "?")
+    for f in REQUIRED:
+        if f not in a or a[f] in (None, "", []):
+            errs.append(f"[{aid}] 필수 필드 누락: {f}")
+    if errs:
+        return errs
+    if a["id"] != make_id(a["url"]):
+        errs.append(f"[{aid}] id가 URL과 맞지 않음 (기대값 {make_id(a['url'])})")
+    if not DATE_RE.match(a["date"]):
+        errs.append(f"[{aid}] date 형식은 YYYY-MM-DD: {a['date']}")
+    for c in a["categories"]:
+        cat, sub = c.get("category"), c.get("subcategory")
+        if cat not in categories:
+            errs.append(f"[{aid}] 허용되지 않은 category: {cat}")
+        elif sub not in categories[cat]:
+            errs.append(f"[{aid}] 허용되지 않은 subcategory: {cat} > {sub}")
+    return errs
+
+
+def validate(new: dict, old, categories: dict) -> list:
+    errs = []
+    articles = new.get("articles")
+    if not isinstance(articles, list):
+        return ["articles 목록이 없음"]
+    seen = set()
+    for a in articles:
+        errs += _check_article(a, categories)
+        aid = a.get("id")
+        if aid in seen:
+            errs.append(f"[{aid}] 중복 id")
+        seen.add(aid)
+
+    old_arts = {a["id"]: a for a in (old or {}).get("articles", [])}
+    new_arts = {a.get("id"): a for a in articles}
+    for aid, a in old_arts.items():
+        if aid not in new_arts:
+            errs.append(f"[{aid}] 기존 기사가 삭제됨")
+        elif new_arts[aid] != a:
+            errs.append(f"[{aid}] 기존 기사가 수정됨")
+
+    added = [a for a in articles if a.get("id") not in old_arts]
+    ai_count = sum(
+        1 for a in added
+        if any((c.get("category"), c.get("subcategory")) == AI_GENERAL for c in a.get("categories", []))
+    )
+    if ai_count > 1:
+        errs.append(f"AI 업계 전반 기사는 1회 최대 1건 (이번 {ai_count}건)")
+    return errs
+
+
+def _load_base(ref: str):
+    try:
+        out = subprocess.run(["git", "show", f"{ref}:{DATA}"], cwd=ROOT,
+                             capture_output=True, check=True)
+    except subprocess.CalledProcessError:
+        return None  # 이전 버전이 없으면(첫 커밋) 비교 생략
+    return json.loads(out.stdout.decode("utf-8"))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--base", help="비교할 git ref (예: HEAD)")
+    args = ap.parse_args()
+    new = json.loads((ROOT / DATA).read_text(encoding="utf-8"))
+    cats = json.loads((ROOT / CATEGORIES).read_text(encoding="utf-8"))
+    old = _load_base(args.base) if args.base else None
+    errs = validate(new, old, cats)
+    for e in errs:
+        print(e)
+    print("OK" if not errs else f"오류 {len(errs)}건")
+    return 1 if errs else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
