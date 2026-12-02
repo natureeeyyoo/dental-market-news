@@ -19,7 +19,8 @@ CATEGORIES = "config/categories.json"
 REQUIRED = ["id", "title", "date", "source", "url", "summary", "categories", "collected_at"]
 TRACKING = {"fbclid", "gclid"}
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-AI_GENERAL = ("AI·기타", "AI 업계 전반")
+# 1회 실행에 각각 최대 1건만 허용하는 분류
+CAPPED_ONE_PER_RUN = [("AI·기타", "AI 업계 전반"), ("AI·기타", "주요 거시 뉴스")]
 
 
 def normalize_url(url: str) -> str:
@@ -77,12 +78,13 @@ def validate(new: dict, old, categories: dict) -> list:
             errs.append(f"[{aid}] 기존 기사가 수정됨")
 
     added = [a for a in articles if a.get("id") not in old_arts]
-    ai_count = sum(
-        1 for a in added
-        if any((c.get("category"), c.get("subcategory")) == AI_GENERAL for c in a.get("categories", []))
-    )
-    if ai_count > 1:
-        errs.append(f"AI 업계 전반 기사는 1회 최대 1건 (이번 {ai_count}건)")
+    for capped in CAPPED_ONE_PER_RUN:
+        n = sum(
+            1 for a in added
+            if any((c.get("category"), c.get("subcategory")) == capped for c in a.get("categories", []))
+        )
+        if n > 1:
+            errs.append(f"{capped[1]} 기사는 1회 최대 1건 (이번 {n}건)")
     return errs
 
 

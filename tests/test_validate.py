@@ -11,7 +11,7 @@ CATS = {
     "국내경쟁사": ["덴티움", "기타"],
     "덴탈사업": ["중국 VBP", "기타"],
     "당사": ["당사 직접 언급", "MBK", "거시경제"],
-    "AI·기타": ["AI 업계 전반", "덴탈·의료 AI"],
+    "AI·기타": ["AI 업계 전반", "덴탈·의료 AI", "주요 거시 뉴스"],
 }
 
 
@@ -97,6 +97,17 @@ class TestValidate(unittest.TestCase):
         ai = ("AI·기타", "AI 업계 전반")
         new = doc(art("https://a.com/1"), art("https://a.com/2", sub=ai), art("https://a.com/3", sub=ai))
         self.assertNotEqual(validate(new, self.old, CATS), [])
+
+    def test_more_than_one_macro_per_run(self):
+        m = ("AI·기타", "주요 거시 뉴스")
+        new = doc(art("https://a.com/1"), art("https://a.com/2", sub=m), art("https://a.com/3", sub=m))
+        errs = validate(new, self.old, CATS)
+        self.assertTrue(any("주요 거시 뉴스" in e for e in errs))
+
+    def test_one_ai_and_one_macro_ok(self):
+        new = doc(art("https://a.com/1"), art("https://a.com/2", sub=("AI·기타", "AI 업계 전반")),
+                  art("https://a.com/3", sub=("AI·기타", "주요 거시 뉴스")))
+        self.assertEqual(validate(new, self.old, CATS), [])
 
 
 if __name__ == "__main__":
