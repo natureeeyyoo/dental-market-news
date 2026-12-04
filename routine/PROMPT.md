@@ -11,7 +11,13 @@
 - `last_updated`가 `null`이면 **오늘(KST) 발행 기사만**.
 
 ## 2. 후보 찾기 (원문은 아직 열지 않는다)
-- `config/keywords.md`의 모든 분류 검색어로 웹 검색한다(국문·영문 모두). 검색은 항상 `standard` 모드만 쓴다(`extended` 금지 — 사용량 절감).
+- **먼저 아래 매체의 최신 기사 목록 페이지를 연다**(목록 열기는 이 4곳만, 원문 열기 횟수와 별도). 웹 검색은 날짜를 잘 거르지 못하므로, 기간 판단은 목록 페이지에 적힌 날짜를 기준으로 한다.
+  - 치의신보 전체기사: https://www.dailydental.co.kr/news/article_list_all.html
+  - 치과신문 전체기사: https://www.dentalnews.or.kr/news/article_list_all.html
+  - 덴탈아리랑 전체기사: https://www.dentalarirang.com/news/articleList.html?view_type=sm
+  - Dental Tribune 뉴스: https://www.dental-tribune.com/news/
+  - 목록을 열 때 "기사 제목, 날짜·시각, URL을 최신순으로 전부 나열하라"고 요청한다.
+- 그다음 `config/keywords.md`의 검색어로 웹 검색해 위 매체에 없는 기사(해외 경쟁사 IR·통신사, 일반 경제지, AI·거시 뉴스)를 보충한다. 검색어에 날짜(예: "2026년 12월 4일", "December 4, 2026")를 넣는다. 검색은 항상 `standard` 모드만 쓴다(`extended` 금지 — 사용량 절감). 발행일을 확인할 수 없는 검색 결과는 후보에서 뺀다.
 - 이 단계에서는 **검색 결과의 제목·매체·날짜만 보고** 판단한다. 기사 원문은 열지 않는다.
 - 기간 밖 기사, 광고성·보도자료 재탕, 덴탈과 무관한 기사는 버린다(AI·기타 제외).
 
