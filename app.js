@@ -1,14 +1,25 @@
 "use strict";
 
-const CATEGORY_ORDER = ["해외경쟁사", "국내경쟁사", "덴탈사업", "당사", "AI·기타"];
+// 탭 순서이자, 같은 날짜 안에서 기사를 보여주는 순서 (경쟁사 > 당사 > 덴탈사업 > AI·기타)
+const CATEGORY_ORDER = ["해외경쟁사", "국내경쟁사", "당사", "덴탈사업", "AI·기타"];
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 
 const state = { articles: [], categories: {}, category: "전체", subcategory: null, query: "" };
 
+function categoryRank(a) {
+  const main = (a.categories || [])[0];
+  const i = main ? CATEGORY_ORDER.indexOf(main.category) : -1;
+  return i === -1 ? CATEGORY_ORDER.length : i;
+}
+
+// 날짜 최신순 → 같은 날짜는 대표 분류 순 → 같은 분류는 수집 시각 최신순
 function sortArticles(list) {
-  return [...list].sort((a, b) =>
-    a.date !== b.date ? (a.date < b.date ? 1 : -1)
-      : (a.collected_at || "") < (b.collected_at || "") ? 1 : -1);
+  return [...list].sort((a, b) => {
+    if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+    const r = categoryRank(a) - categoryRank(b);
+    if (r !== 0) return r;
+    return (a.collected_at || "") < (b.collected_at || "") ? 1 : -1;
+  });
 }
 
 function filterArticles(list, { category, subcategory, query }) {
