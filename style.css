@@ -106,3 +106,11 @@ a { color: inherit; }
   .article::before { display: none; }
   .article { padding: 14px 16px 16px; }
 }
+
+/* 탭이 화면보다 길 때 오른쪽 끝을 흐리게 해서 '밀어서 더 보기'를 알린다. 끝까지 밀면 사라진다. */
+.tabs.has-more {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+}
+/* 띄어쓰기 없는 긴 영문 제목·주소가 화면을 넘지 않게 */
+.title, .title-original, .summary, .source { overflow-wrap: anywhere; }

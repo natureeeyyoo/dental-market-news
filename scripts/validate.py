@@ -32,6 +32,15 @@ def normalize_url(url: str) -> str:
     return urlunsplit((p.scheme.lower(), p.netloc.lower(), path, urlencode(query), ""))
 
 
+def dedup_key(url: str) -> str:
+    """같은 기사인지 판단하는 키: http/https, www., 쿼리 순서 차이를 무시한다.
+    (id는 기존 기사와의 호환을 위해 make_id 그대로 두고, 중복 판단에만 쓴다.)"""
+    p = urlsplit(normalize_url(url))
+    host = p.netloc[4:] if p.netloc.startswith("www.") else p.netloc
+    query = urlencode(sorted(parse_qsl(p.query, keep_blank_values=True)))
+    return urlunsplit(("", host, p.path, query, "")).lstrip("/")
+
+
 def make_id(url: str) -> str:
     return hashlib.sha1(normalize_url(url).encode("utf-8")).hexdigest()[:12]
 
@@ -95,12 +104,18 @@ def validate(new: dict, old, categories: dict) -> list:
     if lu is not None and not _valid_timestamp(lu):
         errs.append(f"last_updated는 시간대가 있는 ISO 시각이어야 함: {lu}")
     seen = set()
+    seen_keys = {}
     for a in articles:
         errs += _check_article(a, categories)
         aid = a.get("id")
         if aid in seen:
             errs.append(f"[{aid}] 중복 id")
         seen.add(aid)
+        if isinstance(a.get("url"), str):
+            key = dedup_key(a["url"])
+            if key in seen_keys and seen_keys[key] != aid:
+                errs.append(f"[{aid}] 같은 기사가 이미 있음 (주소 표기만 다름): {seen_keys[key]}")
+            seen_keys.setdefault(key, aid)
 
     old_arts = {a["id"]: a for a in (old or {}).get("articles", [])}
     new_arts = {a.get("id"): a for a in articles}
@@ -133,15 +148,20 @@ def _load_base(ref: str):
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8")  # Windows 콘솔에서도 한글 제목 출력
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", help="비교할 git ref (예: HEAD)")
     ap.add_argument("--id", metavar="URL", help="URL의 기사 id만 출력")
     ap.add_argument("--recent", type=int, metavar="DAYS", help="최근 N일 기사 날짜·출처·제목만 출력(중복 확인용)")
     args = ap.parse_args()
+    new = json.loads((ROOT / DATA).read_text(encoding="utf-8"))
     if args.id:
         print(make_id(args.id))
+        key = dedup_key(args.id)
+        for a in new["articles"]:
+            if dedup_key(a["url"]) == key:
+                print(f"DUPLICATE {a['id']} {a['date']} {a['title']}")
         return 0
-    new = json.loads((ROOT / DATA).read_text(encoding="utf-8"))
     if args.recent is not None:
         since = (datetime.date.today() - datetime.timedelta(days=args.recent)).isoformat()
         for a in new["articles"]:

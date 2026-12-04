@@ -142,7 +142,13 @@ function renderFeed() {
   }));
 }
 
-function render() { renderTabs(); renderFeed(); }
+// 탭이 더 있을 때만 오른쪽 흐림 표시
+function updateTabHint() {
+  const t = document.getElementById("tabs");
+  t.classList.toggle("has-more", t.scrollLeft + t.clientWidth < t.scrollWidth - 4);
+}
+
+function render() { renderTabs(); renderFeed(); updateTabHint(); }
 
 async function init() {
   const params = new URLSearchParams(location.search);
@@ -159,6 +165,8 @@ async function init() {
   } catch (e) {
     document.getElementById("updated").textContent = "기사 데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.";
   }
+  document.getElementById("tabs").addEventListener("scroll", updateTabHint, { passive: true });
+  window.addEventListener("resize", updateTabHint);
   document.getElementById("query").addEventListener("input", (e) => { state.query = e.target.value; renderFeed(); });
   render();
 }

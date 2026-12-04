@@ -150,6 +150,23 @@ class TestReviewFixes(unittest.TestCase):
         self.assertEqual(validate(new, None, CATS), [])
 
 
+class TestDedupKey(unittest.TestCase):
+    def test_dedup_key_ignores_scheme_www_and_query_order(self):
+        from validate import dedup_key
+        self.assertEqual(dedup_key("http://www.a.com/n/article.html?b=2&no=5"),
+                         dedup_key("https://a.com/n/article.html?no=5&b=2"))
+
+    def test_dedup_key_keeps_different_articles_apart(self):
+        from validate import dedup_key
+        self.assertNotEqual(dedup_key("https://a.com/n?no=5"), dedup_key("https://a.com/n?no=6"))
+
+    def test_same_article_written_differently_rejected(self):
+        old = doc(art("https://www.a.com/n?no=5"), last="2026-11-27T07:50:00+09:00")
+        new = doc(art("https://www.a.com/n?no=5"), art("http://a.com/n?no=5"))
+        errs = validate(new, old, CATS)
+        self.assertTrue(any("같은 기사" in e for e in errs))
+
+
 class TestCli(unittest.TestCase):
     ROOT = os.path.join(os.path.dirname(__file__), "..")
 
@@ -163,6 +180,15 @@ class TestCli(unittest.TestCase):
         r = self.run_cli("--id", url)
         self.assertEqual(r.returncode, 0)
         self.assertEqual(r.stdout.strip(), make_id(url))
+
+    def test_id_option_flags_existing_article_in_other_url_form(self):
+        r = self.run_cli("--id", "http://dailydental.co.kr/news/article.html?no=139875")
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("DUPLICATE", r.stdout)
+
+    def test_id_option_new_article_not_flagged(self):
+        r = self.run_cli("--id", "https://example.com/never-seen-before")
+        self.assertNotIn("DUPLICATE", r.stdout)
 
     def test_recent_option_lists_titles(self):
         r = self.run_cli("--recent", "100000")
