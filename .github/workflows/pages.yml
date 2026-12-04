@@ -1,0 +1,57 @@
+# main에 올라온 내용을 검증한 뒤에만 GitHub Pages에 배포한다.
+# 검증이 실패하면 사이트는 직전 버전을 그대로 유지하고, 저장소 주인에게 실패 메일이 간다.
+name: Validate and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest discover -s tests
+      - name: Validate data
+        env:
+          BEFORE: ${{ github.event.before }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          # 사람이 요청해 기존 기사를 고친 커밋은 메시지에 [수동수정]을 넣으면 '기존 기사 불변' 비교를 건너뛴다.
+          if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] \
+             && ! printf '%s' "$MESSAGE" | grep -q '\[수동수정\]'; then
+            python scripts/validate.py --base "$BEFORE"
+          else
+            python scripts/validate.py
+          fi
+
+  deploy:
+    needs: validate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4

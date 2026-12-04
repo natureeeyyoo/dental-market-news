@@ -5,6 +5,7 @@
     python scripts/validate.py --base HEAD  # HEAD 버전과 비교해 기존 항목 변경/삭제도 검사
 """
 import argparse
+import datetime
 import hashlib
 import json
 import re
@@ -35,6 +36,31 @@ def make_id(url: str) -> str:
     return hashlib.sha1(normalize_url(url).encode("utf-8")).hexdigest()[:12]
 
 
+def _valid_date(v) -> bool:
+    if not isinstance(v, str) or not DATE_RE.match(v):
+        return False
+    try:
+        datetime.date.fromisoformat(v)
+        return True
+    except ValueError:
+        return False
+
+
+def _valid_timestamp(v) -> bool:
+    """ISO 8601 시각 + 시간대 오프셋 필수 (예: 2026-12-04T07:50:00+09:00)."""
+    if not isinstance(v, str):
+        return False
+    try:
+        return datetime.datetime.fromisoformat(v).tzinfo is not None
+    except ValueError:
+        return False
+
+
+def _valid_url(v) -> bool:
+    p = urlsplit(v) if isinstance(v, str) else None
+    return bool(p and p.scheme in ("http", "https") and p.netloc)
+
+
 def _check_article(a: dict, categories: dict) -> list:
     errs = []
     aid = a.get("id", "?")
@@ -43,9 +69,13 @@ def _check_article(a: dict, categories: dict) -> list:
             errs.append(f"[{aid}] 필수 필드 누락: {f}")
     if errs:
         return errs
+    if not _valid_url(a["url"]):
+        errs.append(f"[{aid}] url은 http(s) 주소만 허용: {a['url'][:60]}")
+    if not _valid_timestamp(a["collected_at"]):
+        errs.append(f"[{aid}] collected_at은 시간대가 있는 ISO 시각이어야 함: {a['collected_at']}")
     if a["id"] != make_id(a["url"]):
         errs.append(f"[{aid}] id가 URL과 맞지 않음 (기대값 {make_id(a['url'])})")
-    if not DATE_RE.match(a["date"]):
+    if not _valid_date(a["date"]):
         errs.append(f"[{aid}] date 형식은 YYYY-MM-DD: {a['date']}")
     for c in a["categories"]:
         cat, sub = c.get("category"), c.get("subcategory")
@@ -61,6 +91,9 @@ def validate(new: dict, old, categories: dict) -> list:
     articles = new.get("articles")
     if not isinstance(articles, list):
         return ["articles 목록이 없음"]
+    lu = new.get("last_updated")
+    if lu is not None and not _valid_timestamp(lu):
+        errs.append(f"last_updated는 시간대가 있는 ISO 시각이어야 함: {lu}")
     seen = set()
     for a in articles:
         errs += _check_article(a, categories)
@@ -77,6 +110,8 @@ def validate(new: dict, old, categories: dict) -> list:
         elif new_arts[aid] != a:
             errs.append(f"[{aid}] 기존 기사가 수정됨")
 
+    if old is None:
+        return errs  # 비교 기준이 없으면 1회 상한 검사는 하지 않는다
     added = [a for a in articles if a.get("id") not in old_arts]
     for capped in CAPPED_ONE_PER_RUN:
         n = sum(
@@ -100,8 +135,19 @@ def _load_base(ref: str):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", help="비교할 git ref (예: HEAD)")
+    ap.add_argument("--id", metavar="URL", help="URL의 기사 id만 출력")
+    ap.add_argument("--recent", type=int, metavar="DAYS", help="최근 N일 기사 날짜·출처·제목만 출력(중복 확인용)")
     args = ap.parse_args()
+    if args.id:
+        print(make_id(args.id))
+        return 0
     new = json.loads((ROOT / DATA).read_text(encoding="utf-8"))
+    if args.recent is not None:
+        since = (datetime.date.today() - datetime.timedelta(days=args.recent)).isoformat()
+        for a in new["articles"]:
+            if a.get("date", "") >= since:
+                print(a["date"], a["source"], a["title"], sep=" | ")
+        return 0
     cats = json.loads((ROOT / CATEGORIES).read_text(encoding="utf-8"))
     old = _load_base(args.base) if args.base else None
     errs = validate(new, old, cats)

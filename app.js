@@ -41,8 +41,11 @@ function filterArticles(list, { category, subcategory, query }) {
 
 function kstDate(iso) {
   const d = iso ? new Date(iso) : new Date();
+  if (Number.isNaN(d.getTime())) return "";
   return new Date(d.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 }
+
+function isWebUrl(u) { return typeof u === "string" && /^https?:\/\//i.test(u); }
 
 function el(tag, props = {}, children = []) {
   const n = document.createElement(tag);
@@ -100,7 +103,10 @@ function renderArticle(a, today) {
   return el("article", { class: "article" }, [
     meta,
     el("h2", { class: "title" }, [
-      el("a", { href: a.url, target: "_blank", rel: "noopener noreferrer", text: a.title }),
+      // http(s) 주소만 링크로 만든다 (javascript: 등 차단)
+      isWebUrl(a.url)
+        ? el("a", { href: a.url, target: "_blank", rel: "noopener noreferrer", text: a.title })
+        : el("a", { text: a.title }),
     ]),
     a.title_original ? el("p", { class: "title-original", text: a.title_original }) : null,
     el("p", { class: "summary", text: a.summary }),

@@ -110,5 +110,64 @@ class TestValidate(unittest.TestCase):
         self.assertEqual(validate(new, self.old, CATS), [])
 
 
+class TestReviewFixes(unittest.TestCase):
+    def setUp(self):
+        self.old = doc(art("https://a.com/1"), last="2026-11-27T07:50:00+09:00")
+
+    def test_javascript_url_rejected(self):
+        a = art("javascript:alert(1)")
+        errs = validate(doc(art("https://a.com/1"), a), self.old, CATS)
+        self.assertTrue(any("url" in e for e in errs))
+
+    def test_data_url_rejected(self):
+        a = art("data:text/html,<script>x</script>")
+        self.assertNotEqual(validate(doc(art("https://a.com/1"), a), self.old, CATS), [])
+
+    def test_bad_collected_at_rejected(self):
+        a = art("https://a.com/2", collected_at="어제 아침")
+        errs = validate(doc(art("https://a.com/1"), a), self.old, CATS)
+        self.assertTrue(any("collected_at" in e for e in errs))
+
+    def test_collected_at_without_offset_rejected(self):
+        a = art("https://a.com/2", collected_at="2026-11-28T07:50:00")
+        self.assertNotEqual(validate(doc(art("https://a.com/1"), a), self.old, CATS), [])
+
+    def test_impossible_date_rejected(self):
+        a = art("https://a.com/2", date="2026-13-45")
+        self.assertNotEqual(validate(doc(art("https://a.com/1"), a), self.old, CATS), [])
+
+    def test_bad_last_updated_rejected(self):
+        new = doc(art("https://a.com/1"), last="soon")
+        errs = validate(new, self.old, CATS)
+        self.assertTrue(any("last_updated" in e for e in errs))
+
+    def test_null_last_updated_ok(self):
+        self.assertEqual(validate(doc(last=None), None, CATS), [])
+
+    def test_caps_not_applied_without_base(self):
+        ai = ("AI·기타", "AI 업계 전반")
+        new = doc(art("https://a.com/2", sub=ai), art("https://a.com/3", sub=ai))
+        self.assertEqual(validate(new, None, CATS), [])
+
+
+class TestCli(unittest.TestCase):
+    ROOT = os.path.join(os.path.dirname(__file__), "..")
+
+    def run_cli(self, *args):
+        import subprocess
+        return subprocess.run([sys.executable, "scripts/validate.py", *args], cwd=self.ROOT,
+                              capture_output=True, text=True, encoding="utf-8")
+
+    def test_id_option_prints_id_for_quoted_url(self):
+        url = "https://a.com/x?q=it's"
+        r = self.run_cli("--id", url)
+        self.assertEqual(r.returncode, 0)
+        self.assertEqual(r.stdout.strip(), make_id(url))
+
+    def test_recent_option_lists_titles(self):
+        r = self.run_cli("--recent", "100000")
+        self.assertEqual(r.returncode, 0)
+
+
 if __name__ == "__main__":
     unittest.main()

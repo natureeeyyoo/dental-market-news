@@ -7,4 +7,6 @@
 - 예약 작업 지시서: `routine/PROMPT.md`
 - 검증: `python scripts/validate.py --base HEAD` (테스트: `python -m unittest discover -s tests`)
 
-**수동 수정:** 요약이 잘못된 기사는 해당 항목의 `summary`를 고치거나 `"hidden": true`를 넣어 숨깁니다. 기존 항목을 바꾸는 것이므로 `--base` 비교 검사는 실패하는 것이 정상이며, `python scripts/validate.py`(비교 없이)만 통과하면 됩니다.
+**배포:** main에 올라오면 GitHub Actions(`.github/workflows/pages.yml`)가 테스트와 데이터 검증을 통과한 경우에만 사이트에 배포합니다. 실패하면 사이트는 직전 버전을 유지합니다.
+
+**수동 수정:** 요약이 잘못된 기사는 해당 항목의 `summary`를 고치거나 `"hidden": true`를 넣어 숨깁니다. 기존 기사를 바꾸는 커밋은 메시지에 `[수동수정]`을 넣어야 배포 검증의 '기존 기사 불변' 비교를 건너뜁니다(나머지 검사는 그대로 적용).
