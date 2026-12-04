@@ -114,3 +114,12 @@ a { color: inherit; }
 }
 /* 띄어쓰기 없는 긴 영문 제목·주소가 화면을 넘지 않게 */
 .title, .title-original, .summary, .source { overflow-wrap: anywhere; }
+
+/* 상단 바로가기 (공시·IR 링크, 기사 추가) */
+.masthead-side { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.mast-links { display: flex; gap: 8px; }
+.mast-links a {
+  font-size: 0.8125rem; font-weight: 600; color: #fff; text-decoration: none;
+  padding: 4px 10px; border: 1px solid rgba(255,255,255,0.5); border-radius: 6px;
+}
+.mast-links a:hover { background: rgba(255,255,255,0.12); }

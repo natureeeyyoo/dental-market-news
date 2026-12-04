@@ -78,6 +78,8 @@ def _check_article(a: dict, categories: dict) -> list:
             errs.append(f"[{aid}] 필수 필드 누락: {f}")
     if errs:
         return errs
+    if "manual" in a and not isinstance(a["manual"], bool):
+        errs.append(f"[{aid}] manual은 true/false만 허용")
     if not _valid_url(a["url"]):
         errs.append(f"[{aid}] url은 http(s) 주소만 허용: {a['url'][:60]}")
     if not _valid_timestamp(a["collected_at"]):
@@ -127,7 +129,8 @@ def validate(new: dict, old, categories: dict) -> list:
 
     if old is None:
         return errs  # 비교 기준이 없으면 1회 상한 검사는 하지 않는다
-    added = [a for a in articles if a.get("id") not in old_arts]
+    # 사용자가 직접 추가 요청한 기사(manual: true)는 1회 상한에서 제외
+    added = [a for a in articles if a.get("id") not in old_arts and a.get("manual") is not True]
     for capped in CAPPED_ONE_PER_RUN:
         n = sum(
             1 for a in added

@@ -167,6 +167,22 @@ class TestDedupKey(unittest.TestCase):
         self.assertTrue(any("같은 기사" in e for e in errs))
 
 
+class TestManual(unittest.TestCase):
+    def setUp(self):
+        self.old = doc(art("https://a.com/1"), last="2026-11-27T07:50:00+09:00")
+
+    def test_manual_article_not_counted_in_cap(self):
+        ai = ("AI·기타", "AI 업계 전반")
+        new = doc(art("https://a.com/1"), art("https://a.com/2", sub=ai),
+                  art("https://a.com/3", sub=ai, manual=True))
+        self.assertEqual(validate(new, self.old, CATS), [])
+
+    def test_manual_must_be_boolean(self):
+        new = doc(art("https://a.com/1"), art("https://a.com/2", manual="yes"))
+        errs = validate(new, self.old, CATS)
+        self.assertTrue(any("manual" in e for e in errs))
+
+
 class TestCli(unittest.TestCase):
     ROOT = os.path.join(os.path.dirname(__file__), "..")
 
