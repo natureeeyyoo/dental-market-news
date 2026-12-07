@@ -1,0 +1,17 @@
+{
+  "_note": "재무 수집 대상. dart = 금감원 DART, sec = 미국 SEC, manual = data/financials_manual.json(회사 보고서에서 옮겨 적음).",
+  "companies": [
+    {"name": "덴티움", "group": "국내", "source": "dart", "code": "145720"},
+    {"name": "디오", "group": "국내", "source": "dart", "code": "039840"},
+    {"name": "덴티스", "group": "국내", "source": "dart", "code": "261200"},
+    {"name": "바텍", "group": "국내", "source": "dart", "code": "043150"},
+    {"name": "레이", "group": "국내", "source": "dart", "code": "228670"},
+    {"name": "그래피", "group": "국내", "source": "dart", "code": "318060"},
+    {"name": "Straumann", "group": "해외", "source": "manual", "code": "STMN.SW"},
+    {"name": "Envista", "group": "해외", "source": "sec", "code": "NVST"},
+    {"name": "Dentsply Sirona", "group": "해외", "source": "sec", "code": "XRAY"},
+    {"name": "Henry Schein", "group": "해외", "source": "sec", "code": "HSIC"},
+    {"name": "Align Technology", "group": "해외", "source": "sec", "code": "ALGN"},
+    {"name": "Angelalign", "group": "해외", "source": "manual", "code": "6699.HK"}
+  ]
+}

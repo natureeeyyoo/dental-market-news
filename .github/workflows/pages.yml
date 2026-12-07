@@ -33,13 +33,18 @@ jobs:
           python-version: "3.12"
       - name: Fetch prices
         run: python scripts/fetch_market.py
+      - name: Fetch financials
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python scripts/fetch_financials.py || echo "::warning::재무 수집 실패 - 직전 데이터 유지"
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/market.json
+          git add -A data/
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
-          git commit -m "data: 주가 갱신 $(TZ=Asia/Seoul date +%F)"
+          git commit -m "data: 주가·재무 갱신 $(TZ=Asia/Seoul date +%F)"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
           exit 1
 

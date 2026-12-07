@@ -5,7 +5,7 @@ const PERIODS = [["1M", 31], ["3M", 92], ["6M", 183], ["1Y", 366]];
 const COLORS = ["#0d5c6b", "#c2410c", "#2f5d9e", "#7a5a12", "#8a2f55", "#5b4bb0"];
 const SVGNS = "http://www.w3.org/2000/svg";
 
-const state = { market: null, fin: null, group: "전체", selected: null, detailPeriod: "1Y", comparePeriod: "3M", off: new Set() };
+const state = { market: null, fin: null, group: "전체", selected: null, detailPeriod: "1Y", finMode: "분기", comparePeriod: "3M", off: new Set() };
 
 function el(tag, props = {}, children = []) {
   const n = document.createElement(tag);
@@ -130,27 +130,34 @@ function renderRows() {
 }
 
 function finTable(c) {
-  const entry = ((state.fin && state.fin.companies) || []).find((f) => f.code === c.code || f.name === c.name);
-  if (!entry || !(entry.periods || []).length) {
-    return el("p", { class: "muted", text: "재무 데이터 준비 중입니다. (국내: DART, 해외: SEC 및 회사 공시 연결 후 표시)" });
-  }
-  const periods = entry.periods.slice(-6);
+  const entry = ((state.fin && state.fin.companies) || []).find((f) => f.code === c.code);
+  const list = entry ? (state.finMode === "연간" ? entry.annual : entry.quarters) || [] : [];
+  const modes = el("div", { class: "fin-periods" }, ["분기", "연간"].map((m) => {
+    const b = el("button", { type: "button", class: "chip", "aria-pressed": String(state.finMode === m), text: m });
+    b.addEventListener("click", () => { state.finMode = m; renderDetail(); });
+    return b;
+  }));
+  if (!list.length) return el("div", {}, [modes, el("p", { class: "muted", text: "재무 데이터 준비 중입니다." })]);
+  const periods = list.slice(state.finMode === "연간" ? -3 : -6);
   const ratio = (a, b) => (typeof a === "number" && typeof b === "number" && b) ? (a / b * 100).toFixed(1) + "%" : "—";
-  const num = (v) => typeof v === "number" ? v.toLocaleString("ko-KR") : "—";
-  const head = el("tr", {}, [el("th", { text: `단위: ${entry.unit || ""}` }), ...periods.map((p) => el("th", { class: "num", text: p.period }))]);
-  const row = (label, f) => el("tr", {}, [el("th", { text: label }), ...periods.map((p) => el("td", { class: "num", text: f(p) }))]);
+  const amount = (v) => typeof v === "number" ? v.toLocaleString("ko-KR", { maximumFractionDigits: 1 }) : "—";
+  const label = (p) => p.period + (p.computed ? "*" : "");
+  const head = el("tr", {}, [el("th", { text: entry.unit || "" }), ...periods.map((p) => el("th", { class: "num" }, [link(p.source_url, label(p))]))]);
+  const row = (name, f) => el("tr", {}, [el("th", { text: name }), ...periods.map((p) => el("td", { class: "num", text: f(p) }))]);
+  const notes = [`${entry.source_name || ""} ${entry.basis || ""} 기준. 기간을 누르면 원문 공시로 이동합니다.`];
+  if (periods.some((p) => p.computed)) notes.push("* 4분기는 연간 값에서 1~3분기 누적을 뺀 계산값입니다.");
   return el("div", {}, [
+    modes,
     el("div", { class: "fin-table-wrap" }, [el("table", { class: "fin-table fin-num" }, [
       el("thead", {}, [head]),
       el("tbody", {}, [
-        row("매출", (p) => num(p.revenue)),
+        row("매출", (p) => amount(p.revenue)),
         row("매출원가율", (p) => ratio(p.cost_of_revenue, p.revenue)),
-        row("영업이익", (p) => num(p.operating_income)),
+        row("영업이익", (p) => amount(p.operating_income)),
         row("영업이익률", (p) => ratio(p.operating_income, p.revenue)),
       ]),
     ])]),
-    el("p", { class: "muted" }, [document.createTextNode("출처: "),
-      ...periods.flatMap((p, i) => [i ? document.createTextNode(" · ") : null, link(p.source_url, p.period)]).filter(Boolean)]),
+    ...notes.map((t) => el("p", { class: "muted", text: t })),
   ]);
 }
 
