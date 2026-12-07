@@ -1,0 +1,1012 @@
+{
+ "updated_at": "2026-12-07T13:46+09:00",
+ "companies": [
+  {
+   "name": "덴티움",
+   "code": "145720",
+   "group": "국내",
+   "unit": "억원",
+   "basis": "연결",
+   "source_name": "DART",
+   "quarters": [
+    {
+     "period": "2024 Q1",
+     "revenue": 827.3,
+     "cost_of_revenue": 267.1,
+     "operating_income": 192.2,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240514001584"
+    },
+    {
+     "period": "2024 Q2",
+     "revenue": 1116.7,
+     "cost_of_revenue": 436.2,
+     "operating_income": 277.0,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240814001402"
+    },
+    {
+     "period": "2024 Q3",
+     "revenue": 946.8,
+     "cost_of_revenue": 296.0,
+     "operating_income": 243.7,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114001922"
+    },
+    {
+     "period": "2024 Q4",
+     "revenue": 1187.3,
+     "cost_of_revenue": 476.2,
+     "operating_income": 272.0,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928000348",
+     "computed": true
+    },
+    {
+     "period": "2025 Q1",
+     "revenue": 768.3,
+     "cost_of_revenue": 286.1,
+     "operating_income": 95.8,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930000689"
+    },
+    {
+     "period": "2025 Q2",
+     "revenue": 822.5,
+     "cost_of_revenue": 281.1,
+     "operating_income": 155.4,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930000696"
+    },
+    {
+     "period": "2025 Q3",
+     "revenue": 782.2,
+     "cost_of_revenue": 291.3,
+     "operating_income": 124.7,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930000703"
+    },
+    {
+     "period": "2025 Q4",
+     "revenue": 1091.5,
+     "cost_of_revenue": 425.6,
+     "operating_income": 265.1,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928000355",
+     "computed": true
+    },
+    {
+     "period": "2026 Q1",
+     "revenue": 713.8,
+     "cost_of_revenue": 166.0,
+     "operating_income": 158.5,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260515002397"
+    },
+    {
+     "period": "2026 Q2",
+     "revenue": 893.5,
+     "cost_of_revenue": 314.4,
+     "operating_income": 146.9,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814002940"
+    },
+    {
+     "period": "2026 Q3",
+     "revenue": 782.8,
+     "cost_of_revenue": 256.2,
+     "operating_income": 159.1,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001423"
+    }
+   ],
+   "annual": [
+    {
+     "period": "2024",
+     "revenue": 4078.1,
+     "cost_of_revenue": 1475.6,
+     "operating_income": 985.0,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928000348"
+    },
+    {
+     "period": "2025",
+     "revenue": 3464.5,
+     "cost_of_revenue": 1284.0,
+     "operating_income": 641.1,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928000355"
+    }
+   ]
+  },
+  {
+   "name": "디오",
+   "code": "039840",
+   "group": "국내",
+   "unit": "억원",
+   "basis": "연결",
+   "source_name": "DART",
+   "quarters": [
+    {
+     "period": "2024 Q1",
+     "revenue": 349.6,
+     "cost_of_revenue": 101.2,
+     "operating_income": 56.4,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240516001381"
+    },
+    {
+     "period": "2024 Q2",
+     "revenue": 155.4,
+     "cost_of_revenue": 114.8,
+     "operating_income": -471.5,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240807000274"
+    },
+    {
+     "period": "2024 Q3",
+     "revenue": 313.5,
+     "cost_of_revenue": 107.7,
+     "operating_income": 4.2,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002516"
+    },
+    {
+     "period": "2024 Q4",
+     "revenue": 378.0,
+     "cost_of_revenue": 134.8,
+     "operating_income": 3.5,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250331000557",
+     "computed": true
+    },
+    {
+     "period": "2025 Q1",
+     "revenue": 358.1,
+     "cost_of_revenue": 118.2,
+     "operating_income": 15.2,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250514000205"
+    },
+    {
+     "period": "2025 Q2",
+     "revenue": 401.0,
+     "cost_of_revenue": 124.3,
+     "operating_income": 30.2,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250812000451"
+    },
+    {
+     "period": "2025 Q3",
+     "revenue": 414.5,
+     "cost_of_revenue": 139.3,
+     "operating_income": 41.6,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251111000048"
+    },
+    {
+     "period": "2025 Q4",
+     "revenue": 467.2,
+     "cost_of_revenue": 156.7,
+     "operating_income": 14.1,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260306000812",
+     "computed": true
+    },
+    {
+     "period": "2026 Q1",
+     "revenue": 413.2,
+     "cost_of_revenue": 141.8,
+     "operating_income": 41.4,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260513000104"
+    },
+    {
+     "period": "2026 Q2",
+     "revenue": 449.5,
+     "cost_of_revenue": 156.7,
+     "operating_income": 44.1,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260813001067"
+    },
+    {
+     "period": "2026 Q3",
+     "revenue": 383.1,
+     "cost_of_revenue": 131.9,
+     "operating_income": 20.8,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001442"
+    }
+   ],
+   "annual": [
+    {
+     "period": "2024",
+     "revenue": 1196.5,
+     "cost_of_revenue": 458.5,
+     "operating_income": -407.4,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250331000557"
+    },
+    {
+     "period": "2025",
+     "revenue": 1640.8,
+     "cost_of_revenue": 538.5,
+     "operating_income": 101.0,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260306000812"
+    }
+   ]
+  },
+  {
+   "name": "덴티스",
+   "code": "261200",
+   "group": "국내",
+   "unit": "억원",
+   "basis": "연결",
+   "source_name": "DART",
+   "quarters": [
+    {
+     "period": "2024 Q1",
+     "revenue": 285.7,
+     "cost_of_revenue": 144.7,
+     "operating_income": 14.2,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240516001295"
+    },
+    {
+     "period": "2024 Q2",
+     "revenue": 303.8,
+     "cost_of_revenue": 148.5,
+     "operating_income": 20.1,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240813000152"
+    },
+    {
+     "period": "2024 Q3",
+     "revenue": 296.9,
+     "cost_of_revenue": 153.7,
+     "operating_income": 15.0,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241113000074"
+    },
+    {
+     "period": "2024 Q4",
+     "revenue": 256.4,
+     "cost_of_revenue": 163.8,
+     "operating_income": -53.8,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000812",
+     "computed": true
+    },
+    {
+     "period": "2025 Q1",
+     "revenue": 324.8,
+     "cost_of_revenue": 169.7,
+     "operating_income": 10.2,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000173"
+    },
+    {
+     "period": "2025 Q2",
+     "revenue": 324.0,
+     "cost_of_revenue": 173.4,
+     "operating_income": -3.1,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814003450"
+    },
+    {
+     "period": "2025 Q3",
+     "revenue": 265.9,
+     "cost_of_revenue": 150.0,
+     "operating_income": -15.7,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114002470"
+    },
+    {
+     "period": "2025 Q4",
+     "revenue": 227.7,
+     "cost_of_revenue": 154.2,
+     "operating_income": -95.6,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260330001698",
+     "computed": true
+    },
+    {
+     "period": "2026 Q1",
+     "revenue": 301.9,
+     "cost_of_revenue": 146.5,
+     "operating_income": 30.6,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260821000656"
+    },
+    {
+     "period": "2026 Q2",
+     "revenue": 321.4,
+     "cost_of_revenue": 167.6,
+     "operating_income": 26.5,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260821000661"
+    },
+    {
+     "period": "2026 Q3",
+     "revenue": 267.2,
+     "cost_of_revenue": 130.3,
+     "operating_income": 16.6,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000722"
+    }
+   ],
+   "annual": [
+    {
+     "period": "2024",
+     "revenue": 1142.8,
+     "cost_of_revenue": 610.7,
+     "operating_income": -4.5,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000812"
+    },
+    {
+     "period": "2025",
+     "revenue": 1142.5,
+     "cost_of_revenue": 647.3,
+     "operating_income": -104.1,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260330001698"
+    }
+   ]
+  },
+  {
+   "name": "바텍",
+   "code": "043150",
+   "group": "국내",
+   "unit": "억원",
+   "basis": "연결",
+   "source_name": "DART",
+   "quarters": [
+    {
+     "period": "2024 Q1",
+     "revenue": 942.3,
+     "cost_of_revenue": 438.7,
+     "operating_income": 143.8,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240516000477"
+    },
+    {
+     "period": "2024 Q2",
+     "revenue": 1019.8,
+     "cost_of_revenue": 480.5,
+     "operating_income": 168.4,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240814001811"
+    },
+    {
+     "period": "2024 Q3",
+     "revenue": 872.8,
+     "cost_of_revenue": 399.7,
+     "operating_income": 124.5,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114000345"
+    },
+    {
+     "period": "2024 Q4",
+     "revenue": 1017.1,
+     "cost_of_revenue": 491.3,
+     "operating_income": 102.9,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000546",
+     "computed": true
+    },
+    {
+     "period": "2025 Q1",
+     "revenue": 1013.2,
+     "cost_of_revenue": 476.8,
+     "operating_income": 132.1,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515000961"
+    },
+    {
+     "period": "2025 Q2",
+     "revenue": 1106.2,
+     "cost_of_revenue": 548.5,
+     "operating_income": 168.8,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814000817"
+    },
+    {
+     "period": "2025 Q3",
+     "revenue": 1001.1,
+     "cost_of_revenue": 484.6,
+     "operating_income": 124.0,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114000699"
+    },
+    {
+     "period": "2025 Q4",
+     "revenue": 1143.7,
+     "cost_of_revenue": 542.0,
+     "operating_income": 122.9,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000636",
+     "computed": true
+    },
+    {
+     "period": "2026 Q1",
+     "revenue": 1052.0,
+     "cost_of_revenue": 515.7,
+     "operating_income": 109.9,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260515000567"
+    },
+    {
+     "period": "2026 Q2",
+     "revenue": 1213.6,
+     "cost_of_revenue": 516.6,
+     "operating_income": 244.7,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814000680"
+    },
+    {
+     "period": "2026 Q3",
+     "revenue": 1109.0,
+     "cost_of_revenue": 515.8,
+     "operating_income": 155.7,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000267"
+    }
+   ],
+   "annual": [
+    {
+     "period": "2024",
+     "revenue": 3851.9,
+     "cost_of_revenue": 1810.2,
+     "operating_income": 539.6,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000546"
+    },
+    {
+     "period": "2025",
+     "revenue": 4264.2,
+     "cost_of_revenue": 2051.8,
+     "operating_income": 547.8,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000636"
+    }
+   ]
+  },
+  {
+   "name": "레이",
+   "code": "228670",
+   "group": "국내",
+   "unit": "억원",
+   "basis": "연결",
+   "source_name": "DART",
+   "quarters": [
+    {
+     "period": "2024 Q1",
+     "revenue": 173.7,
+     "cost_of_revenue": 89.6,
+     "operating_income": -67.2,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240516001129"
+    },
+    {
+     "period": "2024 Q2",
+     "revenue": 247.4,
+     "cost_of_revenue": 132.8,
+     "operating_income": -187.9,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240814002734"
+    },
+    {
+     "period": "2024 Q3",
+     "revenue": 224.7,
+     "cost_of_revenue": 115.1,
+     "operating_income": 3.4,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002768"
+    },
+    {
+     "period": "2024 Q4",
+     "revenue": 152.6,
+     "cost_of_revenue": 100.9,
+     "operating_income": -190.8,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250325000745",
+     "computed": true
+    },
+    {
+     "period": "2025 Q1",
+     "revenue": 244.6,
+     "cost_of_revenue": 134.6,
+     "operating_income": 2.1,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250519000244"
+    },
+    {
+     "period": "2025 Q2",
+     "revenue": 275.1,
+     "cost_of_revenue": 140.1,
+     "operating_income": -18.5,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814003960"
+    },
+    {
+     "period": "2025 Q3",
+     "revenue": 303.3,
+     "cost_of_revenue": 150.2,
+     "operating_income": 1.8,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251112000229"
+    },
+    {
+     "period": "2025 Q4",
+     "revenue": 290.2,
+     "cost_of_revenue": 160.8,
+     "operating_income": -83.4,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000289",
+     "computed": true
+    },
+    {
+     "period": "2026 Q1",
+     "revenue": 256.7,
+     "cost_of_revenue": 135.9,
+     "operating_income": -34.2,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260514001374"
+    },
+    {
+     "period": "2026 Q2",
+     "revenue": 341.5,
+     "cost_of_revenue": 152.4,
+     "operating_income": 56.5,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814001017"
+    },
+    {
+     "period": "2026 Q3",
+     "revenue": 252.0,
+     "cost_of_revenue": 111.0,
+     "operating_income": -6.1,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001827"
+    }
+   ],
+   "annual": [
+    {
+     "period": "2024",
+     "revenue": 798.4,
+     "cost_of_revenue": 438.4,
+     "operating_income": -442.5,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250325000745"
+    },
+    {
+     "period": "2025",
+     "revenue": 1113.2,
+     "cost_of_revenue": 585.7,
+     "operating_income": -97.9,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000289"
+    }
+   ]
+  },
+  {
+   "name": "그래피",
+   "code": "318060",
+   "group": "국내",
+   "unit": "억원",
+   "basis": "연결",
+   "source_name": "DART",
+   "quarters": [
+    {
+     "period": "2025 Q2",
+     "revenue": 43.8,
+     "cost_of_revenue": 19.9,
+     "operating_income": -25.2,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250829001821"
+    },
+    {
+     "period": "2025 Q3",
+     "revenue": 34.4,
+     "cost_of_revenue": 12.6,
+     "operating_income": -37.2,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114001336"
+    },
+    {
+     "period": "2025 Q4",
+     "revenue": 104.4,
+     "cost_of_revenue": 40.4,
+     "operating_income": -11.7,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001740",
+     "computed": true
+    },
+    {
+     "period": "2026 Q1",
+     "revenue": 33.5,
+     "cost_of_revenue": 7.6,
+     "operating_income": -31.9,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260514001267"
+    },
+    {
+     "period": "2026 Q2",
+     "revenue": 62.8,
+     "cost_of_revenue": 13.9,
+     "operating_income": -36.9,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814002396"
+    },
+    {
+     "period": "2026 Q3",
+     "revenue": 30.6,
+     "cost_of_revenue": 17.4,
+     "operating_income": -53.3,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000194"
+    }
+   ],
+   "annual": [
+    {
+     "period": "2025",
+     "revenue": 205.3,
+     "cost_of_revenue": 82.8,
+     "operating_income": -110.5,
+     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001740"
+    }
+   ]
+  },
+  {
+   "name": "Envista",
+   "code": "NVST",
+   "group": "해외",
+   "unit": "백만 USD",
+   "basis": "연결",
+   "source_name": "SEC",
+   "quarters": [
+    {
+     "period": "2024 Q1",
+     "revenue": 623.6,
+     "cost_of_revenue": 267.3,
+     "operating_income": 48.1,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707325000028/0001757073-25-000028-index.htm"
+    },
+    {
+     "period": "2024 Q2",
+     "revenue": 633.1,
+     "cost_of_revenue": 306.5,
+     "operating_income": -1153.3,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707325000044/0001757073-25-000044-index.htm"
+    },
+    {
+     "period": "2024 Q3",
+     "revenue": 601.0,
+     "cost_of_revenue": 283.7,
+     "operating_income": 20.9,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707325000058/0001757073-25-000058-index.htm"
+    },
+    {
+     "period": "2024 Q4",
+     "revenue": 652.9,
+     "cost_of_revenue": 280.4,
+     "operating_income": 46.1,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000011/0001757073-26-000011-index.htm",
+     "computed": true
+    },
+    {
+     "period": "2025 Q1",
+     "revenue": 616.9,
+     "cost_of_revenue": 280.9,
+     "operating_income": 39.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000042/0001757073-26-000042-index.htm"
+    },
+    {
+     "period": "2025 Q2",
+     "revenue": 682.1,
+     "cost_of_revenue": 312.2,
+     "operating_income": 46.3,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000066/0001757073-26-000066-index.htm"
+    },
+    {
+     "period": "2025 Q3",
+     "revenue": 669.9,
+     "cost_of_revenue": 299.7,
+     "operating_income": 57.5,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000087/0001757073-26-000087-index.htm"
+    },
+    {
+     "period": "2025 Q4",
+     "revenue": 750.6,
+     "cost_of_revenue": 340.0,
+     "operating_income": 73.3,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000011/0001757073-26-000011-index.htm",
+     "computed": true
+    },
+    {
+     "period": "2026 Q1",
+     "revenue": 705.5,
+     "cost_of_revenue": 315.4,
+     "operating_income": 62.5,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000042/0001757073-26-000042-index.htm"
+    },
+    {
+     "period": "2026 Q2",
+     "revenue": 730.5,
+     "cost_of_revenue": 323.5,
+     "operating_income": 80.3,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000066/0001757073-26-000066-index.htm"
+    },
+    {
+     "period": "2026 Q3",
+     "revenue": 691.5,
+     "cost_of_revenue": 290.9,
+     "operating_income": 515.2,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000087/0001757073-26-000087-index.htm"
+    }
+   ],
+   "annual": [
+    {
+     "period": "2024",
+     "revenue": 2510.6,
+     "cost_of_revenue": 1137.9,
+     "operating_income": -1038.2,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000011/0001757073-26-000011-index.htm"
+    },
+    {
+     "period": "2025",
+     "revenue": 2719.5,
+     "cost_of_revenue": 1232.8,
+     "operating_income": 216.1,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000011/0001757073-26-000011-index.htm"
+    }
+   ]
+  },
+  {
+   "name": "Dentsply Sirona",
+   "code": "XRAY",
+   "group": "해외",
+   "unit": "백만 USD",
+   "basis": "연결",
+   "source_name": "SEC",
+   "quarters": [
+    {
+     "period": "2024 Q1",
+     "revenue": 953.0,
+     "cost_of_revenue": 447.0,
+     "operating_income": 42.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847925000056/0000818479-25-000056-index.htm"
+    },
+    {
+     "period": "2024 Q2",
+     "revenue": 984.0,
+     "cost_of_revenue": 473.0,
+     "operating_income": 50.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847925000155/0000818479-25-000155-index.htm"
+    },
+    {
+     "period": "2024 Q3",
+     "revenue": 951.0,
+     "cost_of_revenue": 456.0,
+     "operating_income": -462.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847925000257/0000818479-25-000257-index.htm"
+    },
+    {
+     "period": "2024 Q4",
+     "revenue": 905.0,
+     "cost_of_revenue": 459.0,
+     "operating_income": -509.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/0000818479-26-000075-index.htm",
+     "computed": true
+    },
+    {
+     "period": "2025 Q1",
+     "revenue": 879.0,
+     "cost_of_revenue": 413.0,
+     "operating_income": 63.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000149/0000818479-26-000149-index.htm"
+    },
+    {
+     "period": "2025 Q2",
+     "revenue": 936.0,
+     "cost_of_revenue": 446.0,
+     "operating_income": -128.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000255/0000818479-26-000255-index.htm"
+    },
+    {
+     "period": "2025 Q3",
+     "revenue": 904.0,
+     "cost_of_revenue": 463.0,
+     "operating_income": -218.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000287/0000818479-26-000287-index.htm"
+    },
+    {
+     "period": "2025 Q4",
+     "revenue": 961.0,
+     "cost_of_revenue": 518.0,
+     "operating_income": -139.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/0000818479-26-000075-index.htm",
+     "computed": true
+    },
+    {
+     "period": "2026 Q1",
+     "revenue": 880.0,
+     "cost_of_revenue": 453.0,
+     "operating_income": -35.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000149/0000818479-26-000149-index.htm"
+    },
+    {
+     "period": "2026 Q2",
+     "revenue": 898.0,
+     "cost_of_revenue": 405.0,
+     "operating_income": 82.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000255/0000818479-26-000255-index.htm"
+    },
+    {
+     "period": "2026 Q3",
+     "revenue": 836.0,
+     "cost_of_revenue": 393.0,
+     "operating_income": 37.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000287/0000818479-26-000287-index.htm"
+    }
+   ],
+   "annual": [
+    {
+     "period": "2024",
+     "revenue": 3793.0,
+     "cost_of_revenue": 1835.0,
+     "operating_income": -879.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/0000818479-26-000075-index.htm"
+    },
+    {
+     "period": "2025",
+     "revenue": 3680.0,
+     "cost_of_revenue": 1840.0,
+     "operating_income": -422.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/0000818479-26-000075-index.htm"
+    }
+   ]
+  },
+  {
+   "name": "Henry Schein",
+   "code": "HSIC",
+   "group": "해외",
+   "unit": "백만 USD",
+   "basis": "연결",
+   "source_name": "SEC",
+   "quarters": [
+    {
+     "period": "2024 Q1",
+     "revenue": 3172.0,
+     "cost_of_revenue": 2160.0,
+     "operating_income": 150.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022825000025/0001000228-25-000025-index.htm"
+    },
+    {
+     "period": "2024 Q2",
+     "revenue": 3136.0,
+     "cost_of_revenue": 2118.0,
+     "operating_income": 159.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022825000045/0001000228-25-000045-index.htm"
+    },
+    {
+     "period": "2024 Q3",
+     "revenue": 3174.0,
+     "cost_of_revenue": 2181.0,
+     "operating_income": 157.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022825000066/0001000228-25-000066-index.htm"
+    },
+    {
+     "period": "2024 Q4",
+     "revenue": 3191.0,
+     "cost_of_revenue": 2198.0,
+     "operating_income": 155.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000013/0001000228-26-000013-index.htm",
+     "computed": true
+    },
+    {
+     "period": "2025 Q1",
+     "revenue": 3168.0,
+     "cost_of_revenue": 2168.0,
+     "operating_income": 175.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000024/0001000228-26-000024-index.htm"
+    },
+    {
+     "period": "2025 Q2",
+     "revenue": 3240.0,
+     "cost_of_revenue": 2224.0,
+     "operating_income": 151.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000045/0001000228-26-000045-index.htm"
+    },
+    {
+     "period": "2025 Q3",
+     "revenue": 3339.0,
+     "cost_of_revenue": 2313.0,
+     "operating_income": 164.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000062/0001000228-26-000062-index.htm"
+    },
+    {
+     "period": "2025 Q4",
+     "revenue": 3437.0,
+     "cost_of_revenue": 2374.0,
+     "operating_income": 163.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000013/0001000228-26-000013-index.htm",
+     "computed": true
+    },
+    {
+     "period": "2026 Q1",
+     "revenue": 3368.0,
+     "cost_of_revenue": 2298.0,
+     "operating_income": 182.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000024/0001000228-26-000024-index.htm"
+    },
+    {
+     "period": "2026 Q2",
+     "revenue": 3458.0,
+     "cost_of_revenue": 2357.0,
+     "operating_income": 171.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000045/0001000228-26-000045-index.htm"
+    },
+    {
+     "period": "2026 Q3",
+     "revenue": 3471.0,
+     "cost_of_revenue": 2366.0,
+     "operating_income": 193.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000062/0001000228-26-000062-index.htm"
+    }
+   ],
+   "annual": [
+    {
+     "period": "2024",
+     "revenue": 12673.0,
+     "cost_of_revenue": 8657.0,
+     "operating_income": 621.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000013/0001000228-26-000013-index.htm"
+    },
+    {
+     "period": "2025",
+     "revenue": 13184.0,
+     "cost_of_revenue": 9079.0,
+     "operating_income": 653.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000013/0001000228-26-000013-index.htm"
+    }
+   ]
+  },
+  {
+   "name": "Align Technology",
+   "code": "ALGN",
+   "group": "해외",
+   "unit": "백만 USD",
+   "basis": "연결",
+   "source_name": "SEC",
+   "quarters": [
+    {
+     "period": "2024 Q1",
+     "revenue": 997.4,
+     "cost_of_revenue": 299.6,
+     "operating_income": 154.1,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714925000034/0001097149-25-000034-index.htm"
+    },
+    {
+     "period": "2024 Q2",
+     "revenue": 1028.5,
+     "cost_of_revenue": 305.9,
+     "operating_income": 147.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714925000064/0001097149-25-000064-index.htm"
+    },
+    {
+     "period": "2024 Q3",
+     "revenue": 977.9,
+     "cost_of_revenue": 296.1,
+     "operating_income": 162.3,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714925000079/0001097149-25-000079-index.htm"
+    },
+    {
+     "period": "2024 Q4",
+     "revenue": 995.2,
+     "cost_of_revenue": 298.3,
+     "operating_income": 144.1,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000014/0001097149-26-000014-index.htm",
+     "computed": true
+    },
+    {
+     "period": "2025 Q1",
+     "revenue": 979.3,
+     "cost_of_revenue": 299.2,
+     "operating_income": 131.1,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000040/0001097149-26-000040-index.htm"
+    },
+    {
+     "period": "2025 Q2",
+     "revenue": 1012.4,
+     "cost_of_revenue": 304.3,
+     "operating_income": 163.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000060/0001097149-26-000060-index.htm"
+    },
+    {
+     "period": "2025 Q3",
+     "revenue": 995.7,
+     "cost_of_revenue": 356.5,
+     "operating_income": 96.3,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000081/0001097149-26-000081-index.htm"
+    },
+    {
+     "period": "2025 Q4",
+     "revenue": 1047.6,
+     "cost_of_revenue": 364.0,
+     "operating_income": 155.3,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000014/0001097149-26-000014-index.htm",
+     "computed": true
+    },
+    {
+     "period": "2026 Q1",
+     "revenue": 1040.1,
+     "cost_of_revenue": 303.5,
+     "operating_income": 142.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000040/0001097149-26-000040-index.htm"
+    },
+    {
+     "period": "2026 Q2",
+     "revenue": 1056.2,
+     "cost_of_revenue": 298.8,
+     "operating_income": 154.0,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000060/0001097149-26-000060-index.htm"
+    },
+    {
+     "period": "2026 Q3",
+     "revenue": 1014.8,
+     "cost_of_revenue": 317.3,
+     "operating_income": 169.2,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000081/0001097149-26-000081-index.htm"
+    }
+   ],
+   "annual": [
+    {
+     "period": "2024",
+     "revenue": 3999.0,
+     "cost_of_revenue": 1199.9,
+     "operating_income": 607.6,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000014/0001097149-26-000014-index.htm"
+    },
+    {
+     "period": "2025",
+     "revenue": 4035.0,
+     "cost_of_revenue": 1324.0,
+     "operating_income": 545.8,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000014/0001097149-26-000014-index.htm"
+    }
+   ]
+  }
+ ]
+}
