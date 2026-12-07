@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-04T10:58:00+09:00",
+  "last_updated": "2026-12-08T07:42:27+09:00",
   "articles": [
     {
       "id": "2a0cd35a1ea2",
@@ -157,6 +157,94 @@
       ],
       "collected_at": "2026-12-07T09:00:00+09:00",
       "manual": true
+    },
+    {
+      "id": "8a3d8c993756",
+      "title": "치협, 현안 해결 대정부 활동 박차…회원 피해 최소화 위해 최선",
+      "date": "2026-12-07",
+      "source": "치의신보",
+      "url": "https://www.dailydental.co.kr/news/article.html?no=139908",
+      "summary": "치협은 12월 3일 보건복지부와 만나 힐링 어버트먼트, 임플란트 핸드피스 연결 관수 튜빙, 플라스틱 석션팁, 생리식염수 분사용 플라스틱 주사기 등 4개 품목 재사용 관련 일회용 의료기기 행정처분에 대해 협의했다. 치협은 개별 일회용 기기의 사용 목적과 특성을 고려해 사안별로 처분 기준을 적용해야 한다고 주장했다. 복지부 주관 비대면진료 관리 협의체 첫 회의에도 참석해 치과 특성 반영을 요청했고, 2027년 전문의 자격시험 응시료는 70만원에서 85만원으로 오른다.",
+      "categories": [
+        {
+          "category": "덴탈사업",
+          "subcategory": "정책"
+        }
+      ],
+      "collected_at": "2026-12-08T07:42:27+09:00"
+    },
+    {
+      "id": "8b9260c76b73",
+      "title": "네오바이오텍, KDX 2026서 ‘SmileArch’ 및 AI·로봇 신기술 공개",
+      "date": "2026-12-06",
+      "source": "치과신문",
+      "url": "https://www.dentalnews.or.kr/news/article.html?no=48914",
+      "summary": "네오바이오텍은 12월 11~13일 코엑스에서 열리는 KDX 2026에서 ALX 임플란트 신규 라인업(Cuff 1·2·3mm), 시멘트리스 보철 CLA, 풀아치 디지털 솔루션 SmileArch를 선보인다. SmileArch는 전용 프린터 사용 시 싱글 크라운 5~8분, 풀아치 8~10분 만에 출력된다고 소개했다. AI 내비게이션과 로봇 임플란트 수술 시스템을 부스에서 시연하고, 신규 밀링장비 4종은 현장 사전계약으로 판매하며 최초 설치는 내년 2월 예정이다.",
+      "categories": [
+        {
+          "category": "국내경쟁사",
+          "subcategory": "네오바이오텍"
+        },
+        {
+          "category": "덴탈사업",
+          "subcategory": "디지털 덴티스트리"
+        },
+        {
+          "category": "덴탈사업",
+          "subcategory": "학회·전시회"
+        }
+      ],
+      "collected_at": "2026-12-08T07:42:27+09:00"
+    },
+    {
+      "id": "18475aaeeb6f",
+      "title": "덴티스 OF, 임플란트 베이직 ‘CTS 골드코스’ 오픈",
+      "date": "2026-12-07",
+      "source": "치과신문",
+      "url": "https://www.dentalnews.or.kr/news/article.html?no=48919",
+      "summary": "덴티스의 치과계 성장 플랫폼 OF가 임플란트 베이직 교육과정 ‘CTS 골드코스’의 참가 신청을 열었다. 2027년 2월 13일부터 3월 28일까지 총 6회, 덴티스 서울 문정 캠퍼스에서 열리며 전문가 8인(Team CTS)이 이론과 핸즈온 실습을 진행한다. 12월까지 얼리버드 할인과 1+1 할인이 제공된다.",
+      "categories": [
+        {
+          "category": "국내경쟁사",
+          "subcategory": "덴티스"
+        }
+      ],
+      "collected_at": "2026-12-08T07:42:27+09:00"
+    },
+    {
+      "id": "d963a5f6ff95",
+      "title": "DentalGEN: 생성형 AI 시스템, 크라운 설계 자동화 가능성 제시",
+      "title_original": "DentalGEN: Generative AI system shows promise in automating crown design",
+      "date": "2026-12-07",
+      "source": "Dental Tribune",
+      "url": "https://www.dental-tribune.com/news/dentalgen-generative-ai-system-shows-promise-in-automating-crown-design/",
+      "summary": "홍콩대 치의학부 연구진이 환자 스캔 데이터로 크라운의 3D 형상과 표면 색상 맵을 만드는 생성형 AI 시스템 DentalGEN을 개발했다. 3D 크라운 설계를 60초 이내에 생성했고, 기존 CAD/CAM 워크플로 대비 실제 설계 시간이 90% 넘게 줄었다고 연구진은 밝혔다. 치과의사 6명이 40개 단일 크라운 사례를 블라인드로 평가한 결과 AI 설계와 기공사 설계의 평균 점수는 비슷했다.",
+      "categories": [
+        {
+          "category": "AI·기타",
+          "subcategory": "덴탈·의료 AI"
+        },
+        {
+          "category": "덴탈사업",
+          "subcategory": "디지털 덴티스트리"
+        }
+      ],
+      "collected_at": "2026-12-08T07:42:27+09:00"
+    },
+    {
+      "id": "1b7efc9b0717",
+      "title": "그래피, ‘천만불 수출의 탑’ 3년 만에 3배 성장",
+      "date": "2026-12-07",
+      "source": "치과신문",
+      "url": "https://www.dentalnews.or.kr/news/article.html?no=48939",
+      "summary": "형상기억 투명교정장치(SMA)를 상용화한 그래피가 제63회 무역의 날 기념식에서 ‘천만불 수출의 탑’을 받아 4년 연속 수상했다. 수출 규모는 2023년 300만 달러에서 2026년 1,000만 달러로 늘었고, 올해 브라질 ANVISA 등록과 유럽 CE-MDR 인증을 완료했다. 내년 초 두바이 AEEDC와 3월 독일 IDS 참가를 계획하고 있다.",
+      "categories": [
+        {
+          "category": "덴탈사업",
+          "subcategory": "해외시장"
+        }
+      ],
+      "collected_at": "2026-12-08T07:42:27+09:00"
     }
   ]
 }
