@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T13:46+09:00",
+ "updated_at": "2026-12-07T13:51+09:00",
  "companies": [
   {
    "name": "덴티움",
@@ -589,6 +589,46 @@
    ]
   },
   {
+   "name": "Straumann",
+   "code": "STMN.SW",
+   "group": "해외",
+   "unit": "백만 CHF",
+   "basis": "연결(IFRS)",
+   "source_name": "Straumann 보고서",
+   "quarters": [
+    {
+     "period": "2025 H1",
+     "revenue": 1348.2,
+     "cost_of_revenue": 379.3,
+     "operating_income": 329.6,
+     "source_url": "https://www.straumann.com/content/dam/data/media-release/de/2026/21928121-0ef4-46ed-9f32-1134d927069b/20260819_DE_Straumann_Group_Medienmitteilung_H1_2026.pdf"
+    },
+    {
+     "period": "2026 H1",
+     "revenue": 1379.5,
+     "cost_of_revenue": 386.9,
+     "operating_income": 350.6,
+     "source_url": "https://www.straumann.com/content/dam/data/media-release/de/2026/21928121-0ef4-46ed-9f32-1134d927069b/20260819_DE_Straumann_Group_Medienmitteilung_H1_2026.pdf"
+    }
+   ],
+   "annual": [
+    {
+     "period": "2024",
+     "revenue": 2503.9,
+     "cost_of_revenue": 720.5,
+     "operating_income": 601.0,
+     "source_url": "https://www.straumann.com/content/dam/media-center/group/en/documents/annual-report/2025/Straumann_AR25_FinancialReport.pdf"
+    },
+    {
+     "period": "2025",
+     "revenue": 2605.4,
+     "cost_of_revenue": 818.5,
+     "operating_income": 549.2,
+     "source_url": "https://www.straumann.com/content/dam/media-center/group/en/documents/annual-report/2025/Straumann_AR25_FinancialReport.pdf"
+    }
+   ]
+  },
+  {
    "name": "Envista",
    "code": "NVST",
    "group": "해외",
@@ -1005,6 +1045,46 @@
      "cost_of_revenue": 1324.0,
      "operating_income": 545.8,
      "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000014/0001097149-26-000014-index.htm"
+    }
+   ]
+  },
+  {
+   "name": "Angelalign",
+   "code": "6699.HK",
+   "group": "해외",
+   "unit": "백만 USD",
+   "basis": "연결(IFRS)",
+   "source_name": "HKEX 공시",
+   "quarters": [
+    {
+     "period": "2025 H1",
+     "revenue": 161.4,
+     "cost_of_revenue": 60.7,
+     "operating_income": 14.9,
+     "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101563.pdf"
+    },
+    {
+     "period": "2026 H1",
+     "revenue": 230.7,
+     "cost_of_revenue": 86.0,
+     "operating_income": 35.5,
+     "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101563.pdf"
+    }
+   ],
+   "annual": [
+    {
+     "period": "2024",
+     "revenue": 268.8,
+     "cost_of_revenue": 100.6,
+     "operating_income": 6.3,
+     "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032703230.pdf"
+    },
+    {
+     "period": "2025",
+     "revenue": 370.3,
+     "cost_of_revenue": 137.4,
+     "operating_income": 30.6,
+     "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032703230.pdf"
     }
    ]
   }

@@ -15,4 +15,4 @@
 - 주가: `scripts/fetch_market.py`가 국내 상장사는 네이버증권, 해외 상장사는 Yahoo Finance에서 최근 1년 일별 종가를 받아 `data/market.json`에 저장한다. 대상 회사는 `config/market.json`.
 - 평일 07:00 KST에 `Validate and deploy` 워크플로가 주가를 갱신·커밋한 뒤 배포한다(Actions 탭에서 수동 실행도 가능). Claude 사용량은 들지 않는다.
 - 한 회사가 실패하면 그 회사는 직전 데이터를 유지한다. 모두 실패하면 파일을 바꾸지 않는다.
-- 재무(매출·매출원가율·영업이익·영업이익률): 국내 DART, 해외 SEC 및 회사 공시 — 연결 예정. `data/financials.json`이 생기면 화면에 표시된다.
+- 재무(매출·매출원가율·영업이익·영업이익률): `scripts/fetch_financials.py`가 국내 6곳은 DART(비밀값 DART_API_KEY), 미국 4곳은 SEC(비밀값 SEC_USER_AGENT)에서 받는다. Straumann·Angelalign은 반기 보고만 해서 `data/financials_manual.json`에 보고서 값을 출처와 함께 직접 적는다(새 보고서가 나오면 추가). 4분기는 연간 − 1~3분기 누적 계산값(* 표시).

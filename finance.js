@@ -133,7 +133,7 @@ function finTable(c) {
   const entry = ((state.fin && state.fin.companies) || []).find((f) => f.code === c.code);
   const list = entry ? (state.finMode === "연간" ? entry.annual : entry.quarters) || [] : [];
   const modes = el("div", { class: "fin-periods" }, ["분기", "연간"].map((m) => {
-    const b = el("button", { type: "button", class: "chip", "aria-pressed": String(state.finMode === m), text: m });
+    const b = el("button", { type: "button", class: "chip", "aria-pressed": String(state.finMode === m), text: m === "분기" ? "분기·반기" : m });
     b.addEventListener("click", () => { state.finMode = m; renderDetail(); });
     return b;
   }));
