@@ -131,20 +131,27 @@ function renderRows() {
 
 function finTable(c) {
   const entry = ((state.fin && state.fin.companies) || []).find((f) => f.code === c.code);
-  const list = entry ? (state.finMode === "연간" ? entry.annual : entry.quarters) || [] : [];
-  const modes = el("div", { class: "fin-periods" }, ["분기", "연간"].map((m) => {
-    const b = el("button", { type: "button", class: "chip", "aria-pressed": String(state.finMode === m), text: m === "분기" ? "분기·반기" : m });
+  const modeList = ["분기", ...(entry && entry.halves ? ["반기"] : []), "연간"];
+  const mode = modeList.includes(state.finMode) ? state.finMode : "분기";
+  const key = { "분기": "quarters", "반기": "halves", "연간": "annual" }[mode];
+  const list = entry ? entry[key] || [] : [];
+  const modes = el("div", { class: "fin-periods" }, modeList.map((m) => {
+    const b = el("button", { type: "button", class: "chip", "aria-pressed": String(mode === m), text: m });
     b.addEventListener("click", () => { state.finMode = m; renderDetail(); });
     return b;
   }));
-  if (!list.length) return el("div", {}, [modes, el("p", { class: "muted", text: "재무 데이터 준비 중입니다." })]);
-  const periods = list.slice(state.finMode === "연간" ? -3 : -6);
+  if (!list.length) {
+    const msg = mode === "분기" && entry && entry.quarter_note ? entry.quarter_note : "재무 데이터 준비 중입니다.";
+    return el("div", {}, [modes, el("p", { class: "muted", text: msg })]);
+  }
+  const periods = list.slice(mode === "분기" ? -6 : -3);
   const ratio = (a, b) => (typeof a === "number" && typeof b === "number" && b) ? (a / b * 100).toFixed(1) + "%" : "—";
   const amount = (v) => typeof v === "number" ? v.toLocaleString("ko-KR", { maximumFractionDigits: 1 }) : "—";
   const label = (p) => p.period + (p.computed ? "*" : "");
   const head = el("tr", {}, [el("th", { text: entry.unit || "" }), ...periods.map((p) => el("th", { class: "num" }, [link(p.source_url, label(p))]))]);
   const row = (name, f) => el("tr", {}, [el("th", { text: name }), ...periods.map((p) => el("td", { class: "num", text: f(p) }))]);
   const notes = [`${entry.source_name || ""} ${entry.basis || ""} 기준. 기간을 누르면 원문 공시로 이동합니다.`];
+  if (mode === "분기" && entry.quarter_note) notes.push(entry.quarter_note);
   if (periods.some((p) => p.computed)) notes.push("* 4분기는 연간 값에서 1~3분기 누적을 뺀 계산값입니다.");
   return el("div", {}, [
     modes,

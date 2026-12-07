@@ -1,41 +1,135 @@
 {
-  "_note": "DART·SEC로 자동 수집할 수 없는 회사. 회사 보고서의 손익계산서 값을 그대로 옮겨 적음(IFRS 보고 기준, core/adjusted 아님). 반기 보고만 하므로 분기 대신 반기(H1) 값.",
-  "companies": [
+ "_note": "DART·SEC로 자동 수집할 수 없는 회사. 회사 보고서 값을 그대로 옮겨 적음(IFRS 보고 기준, core/adjusted 아님). Straumann 분기는 매출만 공시.",
+ "companies": [
+  {
+   "code": "STMN.SW",
+   "unit": "백만 CHF",
+   "basis": "연결(IFRS)",
+   "source_name": "Straumann 보고서",
+   "annual": [
     {
-      "code": "STMN.SW",
-      "unit": "백만 CHF",
-      "basis": "연결(IFRS)",
-      "source_name": "Straumann 보고서",
-      "quarters": [
-        {"period": "2025 H1", "revenue": 1348.2, "cost_of_revenue": 379.3, "operating_income": 329.6,
-         "source_url": "https://www.straumann.com/content/dam/data/media-release/de/2026/21928121-0ef4-46ed-9f32-1134d927069b/20260819_DE_Straumann_Group_Medienmitteilung_H1_2026.pdf"},
-        {"period": "2026 H1", "revenue": 1379.5, "cost_of_revenue": 386.9, "operating_income": 350.6,
-         "source_url": "https://www.straumann.com/content/dam/data/media-release/de/2026/21928121-0ef4-46ed-9f32-1134d927069b/20260819_DE_Straumann_Group_Medienmitteilung_H1_2026.pdf"}
-      ],
-      "annual": [
-        {"period": "2024", "revenue": 2503.9, "cost_of_revenue": 720.5, "operating_income": 601.0,
-         "source_url": "https://www.straumann.com/content/dam/media-center/group/en/documents/annual-report/2025/Straumann_AR25_FinancialReport.pdf"},
-        {"period": "2025", "revenue": 2605.4, "cost_of_revenue": 818.5, "operating_income": 549.2,
-         "source_url": "https://www.straumann.com/content/dam/media-center/group/en/documents/annual-report/2025/Straumann_AR25_FinancialReport.pdf"}
-      ]
+     "period": "2024",
+     "revenue": 2503.9,
+     "cost_of_revenue": 720.5,
+     "operating_income": 601.0,
+     "source_url": "https://www.straumann.com/content/dam/media-center/group/en/documents/annual-report/2025/Straumann_AR25_FinancialReport.pdf"
     },
     {
-      "code": "6699.HK",
-      "unit": "백만 USD",
-      "basis": "연결(IFRS)",
-      "source_name": "HKEX 공시",
-      "quarters": [
-        {"period": "2025 H1", "revenue": 161.4, "cost_of_revenue": 60.7, "operating_income": 14.9,
-         "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101563.pdf"},
-        {"period": "2026 H1", "revenue": 230.7, "cost_of_revenue": 86.0, "operating_income": 35.5,
-         "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101563.pdf"}
-      ],
-      "annual": [
-        {"period": "2024", "revenue": 268.8, "cost_of_revenue": 100.6, "operating_income": 6.3,
-         "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032703230.pdf"},
-        {"period": "2025", "revenue": 370.3, "cost_of_revenue": 137.4, "operating_income": 30.6,
-         "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032703230.pdf"}
-      ]
+     "period": "2025",
+     "revenue": 2605.4,
+     "cost_of_revenue": 818.5,
+     "operating_income": 549.2,
+     "source_url": "https://www.straumann.com/content/dam/media-center/group/en/documents/annual-report/2025/Straumann_AR25_FinancialReport.pdf"
     }
-  ]
+   ],
+   "halves": [
+    {
+     "period": "2025 H1",
+     "revenue": 1348.2,
+     "cost_of_revenue": 379.3,
+     "operating_income": 329.6,
+     "source_url": "https://www.straumann.com/content/dam/data/media-release/de/2026/21928121-0ef4-46ed-9f32-1134d927069b/20260819_DE_Straumann_Group_Medienmitteilung_H1_2026.pdf"
+    },
+    {
+     "period": "2026 H1",
+     "revenue": 1379.5,
+     "cost_of_revenue": 386.9,
+     "operating_income": 350.6,
+     "source_url": "https://www.straumann.com/content/dam/data/media-release/de/2026/21928121-0ef4-46ed-9f32-1134d927069b/20260819_DE_Straumann_Group_Medienmitteilung_H1_2026.pdf"
+    }
+   ],
+   "quarters": [
+    {
+     "period": "2025 Q1",
+     "revenue": 680.7,
+     "cost_of_revenue": null,
+     "operating_income": null,
+     "source_url": "https://www.straumann.com/content/dam/media-center/group/en/documents/media-release/2026/20260429_EN_StraumannGroup_Press-Release_Q1_2026.pdf"
+    },
+    {
+     "period": "2025 Q2",
+     "revenue": 667.5,
+     "cost_of_revenue": null,
+     "operating_income": null,
+     "source_url": "https://www.straumann.com/content/dam/data/media-release/de/2026/21928121-0ef4-46ed-9f32-1134d927069b/20260819_DE_Straumann_Group_Medienmitteilung_H1_2026.pdf"
+    },
+    {
+     "period": "2025 Q3",
+     "revenue": 602.2,
+     "cost_of_revenue": null,
+     "operating_income": null,
+     "source_url": "https://www.straumann.com/content/dam/media-center/group/en/documents/media-release/2026/20261028_EN_Straumann-Group_press-release_Q3-2026.pdf"
+    },
+    {
+     "period": "2025 Q4",
+     "revenue": 655.0,
+     "cost_of_revenue": null,
+     "operating_income": null,
+     "source_url": "https://www.straumann.com/content/dam/data/media-release/en/2026/32053e54-7676-4f7e-9d3d-92d71b19e0ea/StraumannGroup_Press+Release_FY2025.pdf"
+    },
+    {
+     "period": "2026 Q1",
+     "revenue": 672.5,
+     "cost_of_revenue": null,
+     "operating_income": null,
+     "source_url": "https://www.straumann.com/content/dam/media-center/group/en/documents/media-release/2026/20260429_EN_StraumannGroup_Press-Release_Q1_2026.pdf"
+    },
+    {
+     "period": "2026 Q2",
+     "revenue": 707.0,
+     "cost_of_revenue": null,
+     "operating_income": null,
+     "source_url": "https://www.straumann.com/content/dam/data/media-release/de/2026/21928121-0ef4-46ed-9f32-1134d927069b/20260819_DE_Straumann_Group_Medienmitteilung_H1_2026.pdf"
+    },
+    {
+     "period": "2026 Q3",
+     "revenue": 667.1,
+     "cost_of_revenue": null,
+     "operating_income": null,
+     "source_url": "https://www.straumann.com/content/dam/media-center/group/en/documents/media-release/2026/20261028_EN_Straumann-Group_press-release_Q3-2026.pdf"
+    }
+   ],
+   "quarter_note": "분기 보고서는 매출만 공시합니다. 매출원가·영업이익은 반기·연간에서 확인하세요."
+  },
+  {
+   "code": "6699.HK",
+   "unit": "백만 USD",
+   "basis": "연결(IFRS)",
+   "source_name": "HKEX 공시",
+   "annual": [
+    {
+     "period": "2024",
+     "revenue": 268.8,
+     "cost_of_revenue": 100.6,
+     "operating_income": 6.3,
+     "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032703230.pdf"
+    },
+    {
+     "period": "2025",
+     "revenue": 370.3,
+     "cost_of_revenue": 137.4,
+     "operating_income": 30.6,
+     "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032703230.pdf"
+    }
+   ],
+   "halves": [
+    {
+     "period": "2025 H1",
+     "revenue": 161.4,
+     "cost_of_revenue": 60.7,
+     "operating_income": 14.9,
+     "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101563.pdf"
+    },
+    {
+     "period": "2026 H1",
+     "revenue": 230.7,
+     "cost_of_revenue": 86.0,
+     "operating_income": 35.5,
+     "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101563.pdf"
+    }
+   ],
+   "quarters": [],
+   "quarter_note": "분기 실적을 공시하지 않습니다(반기·연간만)."
+  }
+ ]
 }
