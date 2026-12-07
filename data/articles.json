@@ -137,6 +137,26 @@
         }
       ],
       "collected_at": "2026-12-04T10:58:00+09:00"
+    },
+    {
+      "id": "1b81f0980eef",
+      "title": "‘엔젤얼라이너’ 한국 시장 본격 공략",
+      "date": "2026-12-04",
+      "source": "치과의사신문",
+      "url": "https://www.dentistnews.kr/news/articleView.html?idxno=14423",
+      "summary": "엔젤얼라인 코리아(대표 최호세피나)가 11월 29일 서울 드래곤시티호텔 르시엘31에서 ‘Launch Symposium’을 열고 국내 시장 진출을 공식화했다. 국내 치과의사 200여 명이 참석했고 대한치과교정학회 유형석 회장 등이 내빈으로 자리했다. 최호세피나 대표는 가격 경쟁이 아닌 기술 혁신과 임상적 가치로 한국 교정시장에서 신뢰받는 브랜드로 성장하겠다고 밝혔다.",
+      "categories": [
+        {
+          "category": "해외경쟁사",
+          "subcategory": "Angel Align"
+        },
+        {
+          "category": "덴탈사업",
+          "subcategory": "해외시장"
+        }
+      ],
+      "collected_at": "2026-12-07T09:00:00+09:00",
+      "manual": true
     }
   ]
 }
