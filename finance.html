@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'">
+<title>주가·재무 | 덴탈 시장·경쟁사 뉴스</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css?v=10">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <h1>경쟁사 주가·재무</h1>
+    <div class="masthead-side">
+      <p class="updated" id="updated">불러오는 중…</p>
+      <nav class="mast-links" aria-label="바로가기">
+        <a href="index.html">← 뉴스 대시보드</a>
+        <a href="links.html">공시·IR 링크</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="fin-page">
+  <div class="fin-filters" id="group-filter" role="group" aria-label="지역"></div>
+
+  <section aria-labelledby="h-prices">
+    <h2 id="h-prices" class="fin-h">주가 <span class="muted">전 거래일 종가 · 회사를 누르면 아래에 상세가 나옵니다</span></h2>
+    <div class="fin-table-wrap">
+      <table class="fin-table">
+        <thead><tr><th>회사</th><th class="num">종가</th><th class="num">전일비</th><th>최근 3개월</th></tr></thead>
+        <tbody id="price-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="fin-detail" id="detail" aria-live="polite"></section>
+
+  <section aria-labelledby="h-compare">
+    <h2 id="h-compare" class="fin-h">수익률 비교 <span class="muted">기간 시작 = 100</span></h2>
+    <div class="fin-periods" id="compare-periods" role="group" aria-label="기간"></div>
+    <div class="fin-chart" id="compare-chart"></div>
+    <div class="fin-legend" id="compare-legend"></div>
+  </section>
+
+  <p class="muted fin-foot">주가: 국내 상장사는 네이버증권, 해외 상장사는 Yahoo Finance 기준(현지 통화). 평일 아침 자동 갱신.
+    재무: 국내는 DART, 해외는 SEC 및 각 회사 공시 기준. 비상장사(오스템, 메가젠, 네오바이오텍, 메디트, 3Shape, ZimVie)는 주가가 없습니다.</p>
+</main>
+<script src="finance.js?v=2"></script>
+</body>
+</html>

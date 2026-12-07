@@ -1,0 +1,217 @@
+"use strict";
+
+// 주가·재무 페이지. 데이터: data/market.json(주가), data/financials.json(재무, 없으면 "준비 중")
+const PERIODS = [["1M", 31], ["3M", 92], ["6M", 183], ["1Y", 366]];
+const COLORS = ["#0d5c6b", "#c2410c", "#2f5d9e", "#7a5a12", "#8a2f55", "#5b4bb0"];
+const SVGNS = "http://www.w3.org/2000/svg";
+
+const state = { market: null, fin: null, group: "전체", selected: null, detailPeriod: "1Y", comparePeriod: "3M", off: new Set() };
+
+function el(tag, props = {}, children = []) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "text") n.textContent = v;
+    else if (k === "class") n.className = v;
+    else n.setAttribute(k, v);
+  }
+  for (const c of children) if (c) n.appendChild(c);
+  return n;
+}
+function svg(tag, attrs = {}) {
+  const n = document.createElementNS(SVGNS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  return n;
+}
+function isWebUrl(u) { return typeof u === "string" && /^https?:\/\//i.test(u); }
+function link(url, text) {
+  return isWebUrl(url) ? el("a", { href: url, target: "_blank", rel: "noopener noreferrer", text }) : el("span", { text });
+}
+
+function fmtPrice(v, cur) {
+  if (typeof v !== "number") return "—";
+  const digits = cur === "KRW" ? 0 : 2;
+  return v.toLocaleString("ko-KR", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+}
+function fmtPct(v) {
+  if (typeof v !== "number") return "—";
+  return (v > 0 ? "+" : "") + v.toFixed(2) + "%";
+}
+function sinceDays(history, days) {
+  if (!history || !history.length) return [];
+  const last = new Date(history[history.length - 1][0]);
+  const from = new Date(last.getTime() - days * 86400000).toISOString().slice(0, 10);
+  return history.filter(([d]) => d >= from);
+}
+function visibleCompanies() {
+  const all = (state.market && state.market.companies) || [];
+  return state.group === "전체" ? all : all.filter((c) => c.group === state.group);
+}
+
+// 선 그래프 (series: [{name, color, points:[[date, value]]}])
+function lineChart(series, { width = 720, height = 220, baseline = null, fmt = (v) => v.toFixed(0) } = {}) {
+  const pad = { l: 52, r: 12, t: 10, b: 24 };
+  const pts = series.flatMap((s) => s.points);
+  const root = svg("svg", { viewBox: `0 0 ${width} ${height}`, class: "chart-svg", role: "img" });
+  if (!pts.length) return root;
+  const dates = [...new Set(pts.map((p) => p[0]))].sort();
+  const vals = pts.map((p) => p[1]).concat(baseline != null ? [baseline] : []);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (lo === hi) { lo -= 1; hi += 1; }
+  const span = hi - lo; lo -= span * 0.05; hi += span * 0.05;
+  const x = (d) => pad.l + (dates.indexOf(d) / Math.max(1, dates.length - 1)) * (width - pad.l - pad.r);
+  const y = (v) => pad.t + (1 - (v - lo) / (hi - lo)) * (height - pad.t - pad.b);
+  for (let i = 0; i <= 3; i++) {
+    const v = lo + ((hi - lo) * i) / 3;
+    root.appendChild(svg("line", { x1: pad.l, x2: width - pad.r, y1: y(v), y2: y(v), class: "grid" }));
+    const t = svg("text", { x: pad.l - 6, y: y(v) + 4, "text-anchor": "end", class: "axis" });
+    t.textContent = fmt(v); root.appendChild(t);
+  }
+  if (baseline != null) root.appendChild(svg("line", { x1: pad.l, x2: width - pad.r, y1: y(baseline), y2: y(baseline), class: "base" }));
+  [dates[0], dates[dates.length - 1]].forEach((d, i) => {
+    const t = svg("text", { x: i ? width - pad.r : pad.l, y: height - 6, "text-anchor": i ? "end" : "start", class: "axis" });
+    t.textContent = d; root.appendChild(t);
+  });
+  for (const s of series) {
+    if (s.points.length < 2) continue;
+    root.appendChild(svg("polyline", {
+      points: s.points.map(([d, v]) => `${x(d).toFixed(1)},${y(v).toFixed(1)}`).join(" "),
+      fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round",
+      ...(s.dash ? { "stroke-dasharray": "6 3" } : {}),
+    }));
+  }
+  return root;
+}
+
+function sparkline(history) {
+  const pts = sinceDays(history, 92).map((p) => p[1]);
+  const w = 120, h = 28, root = svg("svg", { viewBox: `0 0 ${w} ${h}`, class: "spark", "aria-hidden": "true" });
+  if (pts.length < 2) return root;
+  const lo = Math.min(...pts), hi = Math.max(...pts), r = hi - lo || 1;
+  const up = pts[pts.length - 1] >= pts[0];
+  root.appendChild(svg("polyline", {
+    points: pts.map((v, i) => `${((i / (pts.length - 1)) * w).toFixed(1)},${(h - 2 - ((v - lo) / r) * (h - 4)).toFixed(1)}`).join(" "),
+    fill: "none", "stroke-width": 1.5, class: up ? "up" : "down",
+  }));
+  return root;
+}
+
+function periodButtons(node, current, onPick) {
+  node.replaceChildren(...PERIODS.map(([label]) => {
+    const b = el("button", { type: "button", class: "chip", "aria-pressed": String(label === current), text: label });
+    b.addEventListener("click", () => onPick(label));
+    return b;
+  }));
+}
+
+function renderFilter() {
+  const node = document.getElementById("group-filter");
+  node.replaceChildren(...["전체", "국내", "해외"].map((g) => {
+    const b = el("button", { type: "button", class: "tab", "aria-pressed": String(state.group === g), text: g });
+    b.addEventListener("click", () => { state.group = g; state.off.clear(); render(); });
+    return b;
+  }));
+}
+
+function renderRows() {
+  const rows = visibleCompanies().map((c) => {
+    const ch = c.change_pct;
+    const tr = el("tr", { class: "row" + (state.selected === c.code ? " is-selected" : ""), tabindex: "0" }, [
+      el("td", {}, [el("span", { class: "co", text: c.name }), el("span", { class: "muted", text: ` ${c.exchange} ${c.code}` })]),
+      el("td", { class: "num" }, [el("span", { text: fmtPrice(c.close, c.currency) }), el("span", { class: "cur", text: ` ${c.currency}` })]),
+      el("td", { class: "num " + (ch > 0 ? "up" : ch < 0 ? "down" : ""), text: fmtPct(ch) }),
+      el("td", {}, [sparkline(c.history)]),
+    ]);
+    const pick = () => { state.selected = c.code; render(); document.getElementById("detail").scrollIntoView({ behavior: "smooth", block: "start" }); };
+    tr.addEventListener("click", pick);
+    tr.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    return tr;
+  });
+  document.getElementById("price-rows").replaceChildren(...rows);
+}
+
+function finTable(c) {
+  const entry = ((state.fin && state.fin.companies) || []).find((f) => f.code === c.code || f.name === c.name);
+  if (!entry || !(entry.periods || []).length) {
+    return el("p", { class: "muted", text: "재무 데이터 준비 중입니다. (국내: DART, 해외: SEC 및 회사 공시 연결 후 표시)" });
+  }
+  const periods = entry.periods.slice(-6);
+  const ratio = (a, b) => (typeof a === "number" && typeof b === "number" && b) ? (a / b * 100).toFixed(1) + "%" : "—";
+  const num = (v) => typeof v === "number" ? v.toLocaleString("ko-KR") : "—";
+  const head = el("tr", {}, [el("th", { text: `단위: ${entry.unit || ""}` }), ...periods.map((p) => el("th", { class: "num", text: p.period }))]);
+  const row = (label, f) => el("tr", {}, [el("th", { text: label }), ...periods.map((p) => el("td", { class: "num", text: f(p) }))]);
+  return el("div", {}, [
+    el("div", { class: "fin-table-wrap" }, [el("table", { class: "fin-table fin-num" }, [
+      el("thead", {}, [head]),
+      el("tbody", {}, [
+        row("매출", (p) => num(p.revenue)),
+        row("매출원가율", (p) => ratio(p.cost_of_revenue, p.revenue)),
+        row("영업이익", (p) => num(p.operating_income)),
+        row("영업이익률", (p) => ratio(p.operating_income, p.revenue)),
+      ]),
+    ])]),
+    el("p", { class: "muted" }, [document.createTextNode("출처: "),
+      ...periods.flatMap((p, i) => [i ? document.createTextNode(" · ") : null, link(p.source_url, p.period)]).filter(Boolean)]),
+  ]);
+}
+
+function renderDetail() {
+  const node = document.getElementById("detail");
+  const c = ((state.market && state.market.companies) || []).find((x) => x.code === state.selected);
+  if (!c) { node.replaceChildren(); return; }
+  const days = PERIODS.find(([l]) => l === state.detailPeriod)[1];
+  const periodsNode = el("div", { class: "fin-periods" });
+  periodButtons(periodsNode, state.detailPeriod, (l) => { state.detailPeriod = l; renderDetail(); });
+  node.replaceChildren(
+    el("div", { class: "fin-detail-head" }, [
+      el("h2", { class: "fin-h", text: c.name }),
+      el("span", { class: "muted", text: `${c.exchange} ${c.code} · ${c.close_date || ""} 종가 ${fmtPrice(c.close, c.currency)} ${c.currency} · ` }),
+      link(c.source_url, `${c.source_name}에서 보기 ↗`),
+    ]),
+    periodsNode,
+    el("div", { class: "fin-chart" }, [lineChart([{ name: c.name, color: COLORS[0], points: sinceDays(c.history, days) }],
+      { fmt: (v) => fmtPrice(v, c.currency) })]),
+    el("h3", { class: "fin-h3", text: "재무 (매출 · 매출원가율 · 영업이익 · 영업이익률)" }),
+    finTable(c),
+  );
+}
+
+function renderCompare() {
+  periodButtons(document.getElementById("compare-periods"), state.comparePeriod, (l) => { state.comparePeriod = l; renderCompare(); });
+  const days = PERIODS.find(([l]) => l === state.comparePeriod)[1];
+  const list = visibleCompanies();
+  const series = list.map((c, i) => {
+    const pts = sinceDays(c.history, days);
+    const base = pts.length ? pts[0][1] : 1;
+    return { code: c.code, name: c.name, color: COLORS[i % COLORS.length], dash: i >= COLORS.length,
+      points: pts.map(([d, v]) => [d, (v / base) * 100]) };
+  });
+  document.getElementById("compare-chart").replaceChildren(
+    lineChart(series.filter((s) => !state.off.has(s.code)), { baseline: 100, height: 260 }));
+  document.getElementById("compare-legend").replaceChildren(...series.map((s) => {
+    const last = s.points.length ? s.points[s.points.length - 1][1] - 100 : null;
+    const b = el("button", { type: "button", class: "legend-item", "aria-pressed": String(!state.off.has(s.code)) }, [
+      el("span", { class: "swatch" + (s.dash ? " dashed" : ""), style: `--sw:${s.color}` }),
+      document.createTextNode(s.name),
+      el("span", { class: "muted", text: " " + fmtPct(last == null ? null : Math.round(last * 100) / 100) }),
+    ]);
+    b.addEventListener("click", () => { state.off.has(s.code) ? state.off.delete(s.code) : state.off.add(s.code); renderCompare(); });
+    return b;
+  }));
+}
+
+function render() { renderFilter(); renderRows(); renderDetail(); renderCompare(); }
+
+async function init() {
+  const bust = `?v=${Date.now()}`;
+  try {
+    state.market = await fetch("data/market.json" + bust).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const t = state.market.updated_at || "";
+    document.getElementById("updated").textContent = `주가 갱신 ${t.slice(0, 10)} ${t.slice(11, 16)}`;
+  } catch (e) {
+    document.getElementById("updated").textContent = "주가 데이터를 불러오지 못했습니다.";
+    state.market = { companies: [] };
+  }
+  try { state.fin = await fetch("data/financials.json" + bust).then((r) => r.ok ? r.json() : null); } catch (e) { state.fin = null; }
+  render();
+}
+init();

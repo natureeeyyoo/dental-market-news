@@ -10,3 +10,9 @@
 **배포:** main에 올라오면 GitHub Actions(`.github/workflows/pages.yml`)가 테스트와 데이터 검증을 통과한 경우에만 사이트에 배포합니다. 실패하면 사이트는 직전 버전을 유지합니다.
 
 **수동 수정:** 요약이 잘못된 기사는 해당 항목의 `summary`를 고치거나 `"hidden": true`를 넣어 숨깁니다. 기존 기사를 바꾸는 커밋은 메시지에 `[수동수정]`을 넣어야 배포 검증의 '기존 기사 불변' 비교를 건너뜁니다(나머지 검사는 그대로 적용).
+
+## 주가·재무 페이지 (`finance.html`)
+- 주가: `scripts/fetch_market.py`가 국내 상장사는 네이버증권, 해외 상장사는 Yahoo Finance에서 최근 1년 일별 종가를 받아 `data/market.json`에 저장한다. 대상 회사는 `config/market.json`.
+- 평일 07:00 KST에 `Validate and deploy` 워크플로가 주가를 갱신·커밋한 뒤 배포한다(Actions 탭에서 수동 실행도 가능). Claude 사용량은 들지 않는다.
+- 한 회사가 실패하면 그 회사는 직전 데이터를 유지한다. 모두 실패하면 파일을 바꾸지 않는다.
+- 재무(매출·매출원가율·영업이익·영업이익률): 국내 DART, 해외 SEC 및 회사 공시 — 연결 예정. `data/financials.json`이 생기면 화면에 표시된다.

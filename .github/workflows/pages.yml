@@ -6,6 +6,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # 평일(월~금) 07:00 KST = 일~목 22:00 UTC. 주가를 갱신한 뒤 배포한다.
+  schedule:
+    - cron: "0 22 * * 0-4"
 
 permissions:
   contents: read
@@ -17,12 +20,38 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # 예약 실행·수동 실행 때만: 주가(네이버증권·Yahoo Finance)를 받아 data/market.json을 커밋한다.
+  market:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch prices
+        run: python scripts/fetch_market.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/market.json
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "data: 주가 갱신 $(TZ=Asia/Seoul date +%F)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
+          exit 1
+
   validate:
+    needs: market
+    if: always() && (needs.market.result == 'success' || needs.market.result == 'skipped')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -43,12 +72,15 @@ jobs:
 
   deploy:
     needs: validate
+    if: always() && needs.validate.result == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,0 +1,17 @@
+{
+  "_note": "주가 수집 대상. 국내는 네이버증권, 해외는 Yahoo Finance 기준. 상장 여부 출처는 links.html 참고.",
+  "companies": [
+    {"name": "덴티움", "group": "국내", "exchange": "KRX", "source": "naver", "code": "145720", "currency": "KRW"},
+    {"name": "디오", "group": "국내", "exchange": "코스닥", "source": "naver", "code": "039840", "currency": "KRW"},
+    {"name": "덴티스", "group": "국내", "exchange": "코스닥", "source": "naver", "code": "261200", "currency": "KRW"},
+    {"name": "바텍", "group": "국내", "exchange": "코스닥", "source": "naver", "code": "043150", "currency": "KRW"},
+    {"name": "레이", "group": "국내", "exchange": "코스닥", "source": "naver", "code": "228670", "currency": "KRW"},
+    {"name": "그래피", "group": "국내", "exchange": "코스닥", "source": "naver", "code": "318060", "currency": "KRW"},
+    {"name": "Straumann", "group": "해외", "exchange": "SIX", "source": "yahoo", "code": "STMN.SW", "currency": "CHF"},
+    {"name": "Envista", "group": "해외", "exchange": "NYSE", "source": "yahoo", "code": "NVST", "currency": "USD"},
+    {"name": "Dentsply Sirona", "group": "해외", "exchange": "Nasdaq", "source": "yahoo", "code": "XRAY", "currency": "USD"},
+    {"name": "Henry Schein", "group": "해외", "exchange": "Nasdaq", "source": "yahoo", "code": "HSIC", "currency": "USD"},
+    {"name": "Align Technology", "group": "해외", "exchange": "Nasdaq", "source": "yahoo", "code": "ALGN", "currency": "USD"},
+    {"name": "Angelalign", "group": "해외", "exchange": "HKEX", "source": "yahoo", "code": "6699.HK", "currency": "HKD"}
+  ]
+}
