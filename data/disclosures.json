@@ -1,5 +1,5 @@
 {
-"updated_at": "2026-12-08T18:35+09:00",
+"updated_at": "2026-12-09T08:01+09:00",
 "items": [
 {
 "id": "sec-0001140361-26-047041",
@@ -1010,36 +1010,6 @@
 "company": "Angelalign",
 "group": "해외경쟁사",
 "first_seen": "2026-09-11"
-},
-{
-"id": "dart-20260909000467",
-"date": "2026-09-09",
-"title": "주식등의대량보유상황보고서(약식)",
-"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260909000467",
-"source": "DART",
-"company": "바텍",
-"group": "국내경쟁사",
-"first_seen": "2026-09-09"
-},
-{
-"id": "dart-20260909900297",
-"date": "2026-09-09",
-"title": "[기재정정]최대주주변경을수반하는주식양수도계약체결",
-"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260909900297",
-"source": "DART",
-"company": "레이",
-"group": "국내경쟁사",
-"first_seen": "2026-09-09"
-},
-{
-"id": "sec-0002025230-26-000008",
-"date": "2026-09-09",
-"title": "4 임원·주요주주 지분 변동",
-"url": "https://www.sec.gov/Archives/edgar/data/1000228/000202523026000008/xslF345X06/ownership.xml",
-"source": "SEC",
-"company": "Henry Schein",
-"group": "해외경쟁사",
-"first_seen": "2026-09-09"
 }
 ],
 "not_covered": [
