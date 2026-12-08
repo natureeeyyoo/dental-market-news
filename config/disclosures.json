@@ -1,0 +1,22 @@
+{
+  "_note": "새 공시 확인 대상. dart: 상장사는 stock_code, 비상장사는 DART 회사명(corp_name). sec: 미국 종목코드.",
+  "companies": [
+    {"name": "덴티움", "group": "국내경쟁사", "source": "dart", "stock_code": "145720"},
+    {"name": "디오", "group": "국내경쟁사", "source": "dart", "stock_code": "039840"},
+    {"name": "덴티스", "group": "국내경쟁사", "source": "dart", "stock_code": "261200"},
+    {"name": "바텍", "group": "국내경쟁사", "source": "dart", "stock_code": "043150"},
+    {"name": "레이", "group": "국내경쟁사", "source": "dart", "stock_code": "228670"},
+    {"name": "그래피", "group": "국내경쟁사", "source": "dart", "stock_code": "318060"},
+    {"name": "메가젠임플란트", "group": "국내경쟁사", "source": "dart", "corp_name": "메가젠임플란트"},
+    {"name": "네오바이오텍", "group": "국내경쟁사", "source": "dart", "corp_name": "네오바이오텍"},
+    {"name": "메디트", "group": "국내경쟁사", "source": "dart", "corp_name": "메디트"},
+    {"name": "Envista", "group": "해외경쟁사", "source": "sec", "ticker": "NVST"},
+    {"name": "Dentsply Sirona", "group": "해외경쟁사", "source": "sec", "ticker": "XRAY"},
+    {"name": "Henry Schein", "group": "해외경쟁사", "source": "sec", "ticker": "HSIC"},
+    {"name": "Align Technology", "group": "해외경쟁사", "source": "sec", "ticker": "ALGN"}
+  ],
+  "not_covered": [
+    {"name": "Straumann", "reason": "회사 사이트가 자동 접근을 막고 있어 자동 확인 불가", "url": "https://www.straumann.com/group/en/home/media/newsroom.html"},
+    {"name": "Angelalign", "reason": "공시 목록이 외부 위젯으로만 제공돼 자동 확인 불가", "url": "https://ir.angelalign.com/en/announcements"}
+  ]
+}

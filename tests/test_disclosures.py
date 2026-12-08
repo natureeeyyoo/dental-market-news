@@ -1,0 +1,31 @@
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+from fetch_disclosures import find_corp, merge  # noqa: E402
+
+
+class TestDisclosures(unittest.TestCase):
+    def test_merge_keeps_first_seen_and_marks_new(self):
+        prev = [{"id": "a", "date": "2026-12-01", "first_seen": "2026-12-01T07:00+09:00"}]
+        fresh = [("디오", "국내경쟁사", [{"id": "a", "date": "2026-12-01"}, {"id": "b", "date": "2026-12-07"}])]
+        items = merge(prev, fresh, "2026-12-08T07:00+09:00", bootstrap=False)
+        by = {i["id"]: i for i in items}
+        self.assertEqual(by["a"]["first_seen"], "2026-12-01T07:00+09:00")
+        self.assertEqual(by["b"]["first_seen"], "2026-12-08T07:00+09:00")
+        self.assertEqual(items[0]["id"], "b")
+
+    def test_bootstrap_uses_filing_date(self):
+        items = merge([], [("디오", "국내경쟁사", [{"id": "a", "date": "2026-10-01"}])], "2026-12-08T07:00+09:00", True)
+        self.assertEqual(items[0]["first_seen"], "2026-10-01")
+
+    def test_find_corp_requires_single_exact_match(self):
+        corps = [{"corp_code": "1", "name": "메디트", "stock": ""}, {"corp_code": "2", "name": "메디트랩", "stock": ""}]
+        self.assertEqual(find_corp(corps, {"corp_name": "메디트"}), "1")
+        with self.assertRaises(RuntimeError):
+            find_corp(corps, {"corp_name": "없는회사"})
+
+
+if __name__ == "__main__":
+    unittest.main()

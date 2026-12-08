@@ -196,6 +196,20 @@ async function init() {
   document.getElementById("query").addEventListener("input", (e) => { state.query = e.target.value; renderFeed(); });
   document.getElementById("star-filter").addEventListener("click", () => { state.onlyStarred = !state.onlyStarred; renderFeed(); updateStarToggle(); });
   render();
+  markNewDisclosures();
+}
+
+// 상단 '공시·IR 링크' 버튼에 최근 3일 안에 새로 확인된 공시 수를 붙인다
+async function markNewDisclosures() {
+  try {
+    const d = await fetch("data/disclosures.json?v=" + Date.now()).then((r) => r.json());
+    const n = (d.items || []).filter((i) => {
+      const t = new Date(i.first_seen.length === 10 ? i.first_seen + "T00:00:00+09:00" : i.first_seen).getTime();
+      return Date.now() - t < 3 * 86400000;
+    }).length;
+    const a = document.querySelector('.mast-links a[href="links.html"]');
+    if (n && a) a.appendChild(el("span", { class: "mast-badge", text: `새 공시 ${n}` }));
+  } catch (e) { /* 공시 데이터가 없으면 표시하지 않음 */ }
 }
 
 window.sortArticles = sortArticles;
