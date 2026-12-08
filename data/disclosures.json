@@ -1,5 +1,5 @@
 {
-"updated_at": "2026-12-08T13:18+09:00",
+"updated_at": "2026-12-08T18:35+09:00",
 "items": [
 {
 "id": "sec-0001140361-26-047041",
@@ -28,6 +28,16 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1097149/000119312526487109/xslF345X06/ownership.xml",
 "source": "SEC",
 "company": "Align Technology",
+"group": "해외경쟁사",
+"first_seen": "2026-12-03"
+},
+{
+"id": "hkex-12441049",
+"date": "2026-12-03",
+"title": "[Monthly Returns] Monthly Return of Equity Issuer on Movements in Securities for the month ended 30 November 2026",
+"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301951.pdf",
+"source": "HKEX",
+"company": "Angelalign",
 "group": "해외경쟁사",
 "first_seen": "2026-12-03"
 },
@@ -512,6 +522,16 @@
 "first_seen": "2026-11-03"
 },
 {
+"id": "hkex-12397073",
+"date": "2026-11-03",
+"title": "[Monthly Returns] Monthly Return of Equity Issuer on Movements in Securities for the month ended 31 October 2026",
+"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1103/2026110301164.pdf",
+"source": "HKEX",
+"company": "Angelalign",
+"group": "해외경쟁사",
+"first_seen": "2026-11-03"
+},
+{
 "id": "dart-20261102800592",
 "date": "2026-11-02",
 "title": "최대주주등소유주식변동신고서",
@@ -652,6 +672,16 @@
 "first_seen": "2026-10-08"
 },
 {
+"id": "hkex-12366183",
+"date": "2026-10-07",
+"title": "[Monthly Returns] Monthly Return of Equity Issuer on Movements in Securities for the month ended 30 September 2026",
+"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1007/2026100701871.pdf",
+"source": "HKEX",
+"company": "Angelalign",
+"group": "해외경쟁사",
+"first_seen": "2026-10-07"
+},
+{
 "id": "dart-20261006900101",
 "date": "2026-10-06",
 "title": "기업설명회(IR)개최",
@@ -702,6 +732,26 @@
 "first_seen": "2026-09-30"
 },
 {
+"id": "hkex-12353761",
+"date": "2026-09-30",
+"title": "[Next Day Disclosure Returns] Next Day Disclosure Return",
+"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093001889.pdf",
+"source": "HKEX",
+"company": "Angelalign",
+"group": "해외경쟁사",
+"first_seen": "2026-09-30"
+},
+{
+"id": "hkex-12353516",
+"date": "2026-09-30",
+"title": "[Announcements and Notices] POLL RESULTS OF THE EXTRAORDINARY GENERAL MEETING HELD ON SEPTEMBER 30, 2026",
+"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093001644.pdf",
+"source": "HKEX",
+"company": "Angelalign",
+"group": "해외경쟁사",
+"first_seen": "2026-09-30"
+},
+{
 "id": "dart-20260928000355",
 "date": "2026-09-28",
 "title": "[기재정정]사업보고서 (2025.12)",
@@ -730,6 +780,26 @@
 "company": "레이",
 "group": "국내경쟁사",
 "first_seen": "2026-09-28"
+},
+{
+"id": "hkex-12342557",
+"date": "2026-09-23",
+"title": "[Circulars] Notification Letter to Non-registered Holder and Request Form",
+"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300426.pdf",
+"source": "HKEX",
+"company": "Angelalign",
+"group": "해외경쟁사",
+"first_seen": "2026-09-23"
+},
+{
+"id": "hkex-12342499",
+"date": "2026-09-23",
+"title": "[Financial Statements&#x2f;ESG Information] 2026 INTERIM REPORT",
+"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300368.pdf",
+"source": "HKEX",
+"company": "Angelalign",
+"group": "해외경쟁사",
+"first_seen": "2026-09-23"
 },
 {
 "id": "dart-20260922000484",
@@ -892,6 +962,56 @@
 "first_seen": "2026-09-15"
 },
 {
+"id": "hkex-12330221",
+"date": "2026-09-11",
+"title": "[Circulars] Notification Letter to Non-registered Holder and Request Form",
+"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0911/2026091101737.pdf",
+"source": "HKEX",
+"company": "Angelalign",
+"group": "해외경쟁사",
+"first_seen": "2026-09-11"
+},
+{
+"id": "hkex-12330209",
+"date": "2026-09-11",
+"title": "[Proxy Forms] FORM OF PROXY FOR USE AT EXTRAORDINARY GENERAL MEETING",
+"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0911/2026091101725.pdf",
+"source": "HKEX",
+"company": "Angelalign",
+"group": "해외경쟁사",
+"first_seen": "2026-09-11"
+},
+{
+"id": "hkex-12330191",
+"date": "2026-09-11",
+"title": "[Announcements and Notices] NOTICE OF EXTRAORDINARY GENERAL MEETING",
+"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0911/2026091101707.pdf",
+"source": "HKEX",
+"company": "Angelalign",
+"group": "해외경쟁사",
+"first_seen": "2026-09-11"
+},
+{
+"id": "hkex-12330167",
+"date": "2026-09-11",
+"title": "[Circulars] (1) GRANT OF RSUS TO EXECUTIVE DIRECTORS UNDER THE POST-IPO RSU SCHEME&#x3b; AND (2) NOTICE OF EXTRAORDINARY GENERAL MEETING",
+"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0911/2026091101683.pdf",
+"source": "HKEX",
+"company": "Angelalign",
+"group": "해외경쟁사",
+"first_seen": "2026-09-11"
+},
+{
+"id": "hkex-12330109",
+"date": "2026-09-11",
+"title": "[Announcements and Notices] GRANT OF RESTRICTED SHARE UNITS UNDER THE POST-IPO RSU SCHEME",
+"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0911/2026091101515.pdf",
+"source": "HKEX",
+"company": "Angelalign",
+"group": "해외경쟁사",
+"first_seen": "2026-09-11"
+},
+{
 "id": "dart-20260909000467",
 "date": "2026-09-09",
 "title": "주식등의대량보유상황보고서(약식)",
@@ -927,11 +1047,22 @@
 "name": "Straumann",
 "reason": "회사 사이트가 자동 접근을 막고 있어 자동 확인 불가",
 "url": "https://www.straumann.com/group/en/home/media/newsroom.html"
-},
-{
-"name": "Angelalign",
-"reason": "공시 목록이 외부 위젯으로만 제공돼 자동 확인 불가",
-"url": "https://ir.angelalign.com/en/announcements"
 }
+],
+"checked": [
+"Align Technology",
+"Angelalign",
+"Dentsply Sirona",
+"Envista",
+"Henry Schein",
+"그래피",
+"네오바이오텍",
+"덴티스",
+"덴티움",
+"디오",
+"레이",
+"메가젠임플란트",
+"메디트",
+"바텍"
 ]
 }
