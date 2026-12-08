@@ -242,3 +242,10 @@ a { color: inherit; }
   .disc-item a { grid-column: 1 / -1; }
   .disc-src { display: none; }
 }
+
+/* 새 공시가 있으면 상단 '공시·IR 링크' 버튼을 주황색으로 */
+.mast-links a.has-new { background: var(--new); border-color: var(--new); }
+.mast-links a.has-new:hover { background: #9a3412; }
+/* 공시·IR 페이지 탭 */
+.links-page > .fin-filters { margin-bottom: 4px; }
+.tab-panel > .link-note { margin-top: 16px; }

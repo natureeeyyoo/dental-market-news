@@ -2,6 +2,7 @@
 
 - 국내: DART 공시검색 API (DART_API_KEY). 상장사는 종목코드, 비상장사는 정확한 회사명으로 찾는다.
 - 미국: SEC submissions API (SEC_USER_AGENT).
+- 홍콩: 홍콩거래소 공시 사이트(HKEXnews) 제목 검색. 회사 사이트 위젯 대신 거래소 원본 목록을 쓴다.
 - 처음 본 공시에는 first_seen(처음 확인한 시각)을 기록해, 화면에서 최근 3일 안에 새로 뜬 것을 NEW로 보여준다.
 표준 라이브러리만 쓴다. 한 회사가 실패하면 그 회사의 직전 목록을 유지한다.
 """
@@ -9,6 +10,7 @@ import datetime as dt
 import io
 import json
 import os
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -85,13 +87,43 @@ def sec_items(ua, cik, today):
     return out
 
 
+def parse_hkex(raw, since):
+    """HKEXnews 제목 검색 응답(JSON 안에 JSON 문자열) -> 공시 목록. since: 'YYYY-MM-DD'"""
+    data = json.loads(raw)
+    rows = json.loads(data["result"]) if data.get("result") not in (None, "null") else []
+    out = []
+    for r in rows:
+        d, m, y = r["DATE_TIME"][:10].split("/")
+        date = f"{y}-{m}-{d}"
+        if date < since:
+            continue
+        kind = re.sub(r"<[^>]+>", " ", r.get("LONG_TEXT") or "").split(" - ")[0].strip()
+        title = " ".join(re.sub(r"<[^>]+>", " ", r["TITLE"]).split())
+        out.append({"id": "hkex-" + r["NEWS_ID"], "date": date,
+                    "title": (f"[{kind}] " if kind else "") + title,
+                    "url": "https://www1.hkexnews.hk" + r["FILE_LINK"], "source": "HKEX"})
+    return out
+
+
+def hkex_items(stock_id, today):
+    q = urllib.parse.urlencode({"sortDir": 0, "sortByOptions": "DateTime", "category": 0, "market": "SEHK",
+                                "stockId": stock_id, "documentType": -1,
+                                "fromDate": (today - dt.timedelta(days=DAYS)).strftime("%Y%m%d"),
+                                "toDate": today.strftime("%Y%m%d"), "title": "", "searchType": 0,
+                                "t1code": -2, "t2Gcode": -2, "t2code": -2, "rowRange": 200, "lang": "E"})
+    raw = http_get(f"https://www1.hkexnews.hk/search/titleSearchServlet.do?{q}")
+    return parse_hkex(raw, (today - dt.timedelta(days=DAYS)).isoformat())
+
+
 def merge(previous, fresh_by_company, now_iso, bootstrap):
-    """새 목록에 first_seen 을 붙인다. 이전에 본 공시는 기존 값 유지, 처음 실행이면 공시일로 채운다."""
+    """새 목록에 first_seen 을 붙인다. 이전에 본 공시는 기존 값 유지.
+    처음 확인하는 회사(bootstrap 이 True 이거나 bootstrap 집합에 든 회사)는 공시일로 채워 NEW 로 몰리지 않게 한다."""
     seen = {i["id"]: i.get("first_seen") for i in previous}
     items = []
     for company, group, lst in fresh_by_company:
         for i in lst:
-            fs = seen.get(i["id"]) or (i["date"] if bootstrap else now_iso)
+            first = bootstrap is True or (not isinstance(bootstrap, bool) and company in bootstrap)
+            fs = seen.get(i["id"]) or (i["date"] if first else now_iso)
             items.append({**i, "company": company, "group": group, "first_seen": fs})
     items.sort(key=lambda i: (i["date"], i["first_seen"]), reverse=True)
     return items
@@ -113,6 +145,8 @@ def main():
                     raise RuntimeError("DART_API_KEY 없음")
                 corps = corps or dart_corps(key)
                 lst = dart_items(key, find_corp(corps, c), today)
+            elif c["source"] == "hkex":
+                lst = hkex_items(c["stock_id"], today)
             else:
                 if not ua:
                     raise RuntimeError("SEC_USER_AGENT 없음")
@@ -130,8 +164,15 @@ def main():
     if len(failures) == len(config["companies"]):
         print("모든 회사 확인 실패 - 파일을 바꾸지 않음", file=sys.stderr)
         return 1
-    items = merge(previous, fresh, now_iso, bootstrap=prev_doc is None)
-    doc = {"updated_at": now_iso, "items": items, "not_covered": config.get("not_covered", [])}
+    # 예전 파일에는 checked 가 없다: 그때 확인하던 회사는 DART·SEC 대상뿐이었다
+    checked = set((prev_doc or {}).get("checked") or
+                  ([c["name"] for c in config["companies"] if c["source"] in ("dart", "sec")] if prev_doc else []))
+    failed = {f.split(":")[0] for f in failures}
+    bootstrap = {c["name"] for c in config["companies"]} - checked
+    items = merge(previous, fresh, now_iso, bootstrap=bootstrap)
+    checked |= {c["name"] for c in config["companies"]} - failed
+    doc = {"updated_at": now_iso, "items": items, "not_covered": config.get("not_covered", []),
+           "checked": sorted(checked)}
     with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=0)
         fh.write("\n")

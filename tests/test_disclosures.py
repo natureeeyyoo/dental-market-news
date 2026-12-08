@@ -3,7 +3,9 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
-from fetch_disclosures import find_corp, merge  # noqa: E402
+import json
+
+from fetch_disclosures import find_corp, merge, parse_hkex  # noqa: E402
 
 
 class TestDisclosures(unittest.TestCase):
@@ -19,6 +21,22 @@ class TestDisclosures(unittest.TestCase):
     def test_bootstrap_uses_filing_date(self):
         items = merge([], [("디오", "국내경쟁사", [{"id": "a", "date": "2026-10-01"}])], "2026-12-08T07:00+09:00", True)
         self.assertEqual(items[0]["first_seen"], "2026-10-01")
+
+    def test_bootstrap_only_for_newly_added_company(self):
+        fresh = [("디오", "국내경쟁사", [{"id": "a", "date": "2026-10-01"}]),
+                 ("Angelalign", "해외경쟁사", [{"id": "h", "date": "2026-10-02"}])]
+        by = {i["id"]: i for i in merge([], fresh, "2026-12-08T07:00+09:00", {"Angelalign"})}
+        self.assertEqual(by["a"]["first_seen"], "2026-12-08T07:00+09:00")
+        self.assertEqual(by["h"]["first_seen"], "2026-10-02")
+
+    def test_parse_hkex(self):
+        rows = [{"NEWS_ID": "1", "DATE_TIME": "03/12/2026 18:38", "TITLE": "Monthly Return<br/>",
+                 "LONG_TEXT": "Monthly Returns", "FILE_LINK": "/listedco/a.pdf"},
+                {"NEWS_ID": "2", "DATE_TIME": "01/08/2026 09:00", "TITLE": "Old", "LONG_TEXT": "", "FILE_LINK": "/b.pdf"}]
+        out = parse_hkex(json.dumps({"result": json.dumps(rows)}), "2026-09-09")
+        self.assertEqual(out, [{"id": "hkex-1", "date": "2026-12-03", "title": "[Monthly Returns] Monthly Return",
+                                "url": "https://www1.hkexnews.hk/listedco/a.pdf", "source": "HKEX"}])
+        self.assertEqual(parse_hkex('{"result":"null"}', "2026-01-01"), [])
 
     def test_find_corp_requires_single_exact_match(self):
         corps = [{"corp_code": "1", "name": "메디트", "stock": ""}, {"corp_code": "2", "name": "메디트랩", "stock": ""}]

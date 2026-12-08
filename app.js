@@ -208,7 +208,11 @@ async function markNewDisclosures() {
       return Date.now() - t < 3 * 86400000;
     }).length;
     const a = document.querySelector('.mast-links a[href="links.html"]');
-    if (n && a) a.appendChild(el("span", { class: "mast-badge", text: `새 공시 ${n}` }));
+    if (n && a) {
+      a.classList.add("has-new");
+      a.title = `최근 3일 안에 새로 확인된 공시 ${n}건`;
+      a.appendChild(el("span", { class: "mast-badge", text: `새 공시 ${n}` }));
+    }
   } catch (e) { /* 공시 데이터가 없으면 표시하지 않음 */ }
 }
 

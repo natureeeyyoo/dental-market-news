@@ -52,10 +52,25 @@ async function init() {
     const t = d.updated_at || "";
     document.getElementById("disc-meta").textContent = `확인 ${t.slice(0, 10)} ${t.slice(11, 16)} · 평일 아침 자동 확인`;
     const gaps = (d.not_covered || []).map((g) => `${g.name}(${g.reason})`).join(", ");
-    if (gaps) document.getElementById("disc-gaps").textContent = `자동 확인하지 않는 회사: ${gaps}. 아래 표의 IR 링크에서 직접 확인하세요.`;
+    if (gaps) document.getElementById("disc-gaps").textContent = `자동 확인하지 않는 회사: ${gaps}. '링크 정보' 탭의 IR 링크에서 직접 확인하세요.`;
     render();
+    const n = st.items.filter(isNew).length;
+    if (n) document.getElementById("tab-disc").appendChild(el("span", { class: "count is-new", text: `NEW ${n}` }));
   } catch (e) {
     document.getElementById("disc-list").replaceChildren(el("p", { class: "muted", text: "공시 목록을 불러오지 못했습니다." }));
   }
 }
+// 탭: 최근 공시 / 링크 정보 (주소 끝 #links 로 바로 열 수 있음)
+function showTab(name) {
+  for (const b of document.querySelectorAll('[role="tab"]')) {
+    const on = b.dataset.tab === name;
+    b.setAttribute("aria-selected", String(on));
+    b.tabIndex = on ? 0 : -1;
+    document.getElementById(b.getAttribute("aria-controls")).hidden = !on;
+  }
+}
+for (const b of document.querySelectorAll('[role="tab"]')) {
+  b.addEventListener("click", () => { showTab(b.dataset.tab); history.replaceState(null, "", "#" + b.dataset.tab); });
+}
+showTab(location.hash === "#links" ? "links" : "disclosures");
 init();
