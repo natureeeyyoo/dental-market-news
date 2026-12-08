@@ -4,7 +4,16 @@
 const CATEGORY_ORDER = ["해외경쟁사", "국내경쟁사", "당사", "덴탈사업", "AI·기타"];
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 
-const state = { articles: [], categories: {}, category: "전체", subcategory: null, query: "" };
+// 중요 표시(별표): 서버 없이 이 브라우저에만 저장한다
+const STAR_KEY = "dmn-starred";
+function loadStars() {
+  try { return new Set(JSON.parse(localStorage.getItem(STAR_KEY) || "[]")); } catch (e) { return new Set(); }
+}
+function saveStars() {
+  try { localStorage.setItem(STAR_KEY, JSON.stringify([...state.starred])); } catch (e) { /* 저장 불가 환경은 무시 */ }
+}
+
+const state = { articles: [], categories: {}, category: "전체", subcategory: null, query: "", onlyStarred: false, starred: loadStars() };
 
 function categoryRank(a) {
   const main = (a.categories || [])[0];
@@ -22,10 +31,11 @@ function sortArticles(list) {
   });
 }
 
-function filterArticles(list, { category, subcategory, query }) {
+function filterArticles(list, { category, subcategory, query, onlyStarred, starred }) {
   const q = (query || "").trim().toLowerCase();
   return list.filter((a) => {
     if (a.hidden) return false;
+    if (onlyStarred && !(starred && starred.has(a.id))) return false;
     if (category && category !== "전체") {
       const hit = (a.categories || []).some((c) =>
         c.category === category && (!subcategory || c.subcategory === subcategory));
@@ -100,7 +110,15 @@ function renderArticle(a, today) {
       el("span", { class: "badge", "data-cat": c.category, text: `${c.category} › ${c.subcategory}` })),
     kstDate(a.collected_at) === today ? el("span", { class: "is-new", text: "NEW" }) : null,
   ]);
-  return el("article", { class: "article" }, [
+  const on = state.starred.has(a.id);
+  const star = el("button", { type: "button", class: "star", "aria-pressed": String(on),
+    "aria-label": on ? "중요 표시 해제" : "중요 표시", title: on ? "중요 표시 해제" : "중요 표시", text: on ? "★" : "☆" });
+  star.addEventListener("click", () => {
+    state.starred.has(a.id) ? state.starred.delete(a.id) : state.starred.add(a.id);
+    saveStars(); renderFeed(); updateStarToggle();
+  });
+  return el("article", { class: "article" + (on ? " is-starred" : "") }, [
+    star,
     meta,
     el("h2", { class: "title" }, [
       // http(s) 주소만 링크로 만든다 (javascript: 등 차단)
@@ -117,7 +135,9 @@ function renderFeed() {
   const feed = document.getElementById("feed");
   const list = sortArticles(filterArticles(state.articles, state));
   if (!list.length) {
-    const msg = state.query || state.category !== "전체"
+    const msg = state.onlyStarred && !state.query && state.category === "전체"
+      ? "중요 표시한 기사가 없습니다. 기사 오른쪽 위 ☆를 눌러 표시하세요."
+      : state.query || state.category !== "전체" || state.onlyStarred
       ? "조건에 맞는 기사가 없습니다. 다른 분류나 검색어를 선택해 보세요."
       : "표시할 기사가 없습니다";
     feed.replaceChildren(el("p", { class: "empty", text: msg }));
@@ -148,7 +168,13 @@ function updateTabHint() {
   t.classList.toggle("has-more", t.scrollLeft + t.clientWidth < t.scrollWidth - 4);
 }
 
-function render() { renderTabs(); renderFeed(); updateTabHint(); }
+function updateStarToggle() {
+  const b = document.getElementById("star-filter");
+  b.setAttribute("aria-pressed", String(state.onlyStarred));
+  b.textContent = `★ 중요 ${state.starred.size}`;
+}
+
+function render() { renderTabs(); renderFeed(); updateTabHint(); updateStarToggle(); }
 
 async function init() {
   const params = new URLSearchParams(location.search);
@@ -168,6 +194,7 @@ async function init() {
   document.getElementById("tabs").addEventListener("scroll", updateTabHint, { passive: true });
   window.addEventListener("resize", updateTabHint);
   document.getElementById("query").addEventListener("input", (e) => { state.query = e.target.value; renderFeed(); });
+  document.getElementById("star-filter").addEventListener("click", () => { state.onlyStarred = !state.onlyStarred; renderFeed(); updateStarToggle(); });
   render();
 }
 

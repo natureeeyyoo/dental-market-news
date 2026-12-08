@@ -75,11 +75,59 @@ function lineChart(series, { width = 720, height = 220, baseline = null, fmt = (
     if (s.points.length < 2) continue;
     root.appendChild(svg("polyline", {
       points: s.points.map(([d, v]) => `${x(d).toFixed(1)},${y(v).toFixed(1)}`).join(" "),
-      fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round",
+      fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "data-code": s.code || "",
       ...(s.dash ? { "stroke-dasharray": "6 3" } : {}),
     }));
   }
+  root._scale = { x, y, dates, pad, width, height };
   return root;
+}
+
+// 비교 그래프: 마우스(손가락)를 올리면 가장 가까운 선을 강조하고 회사명·날짜·수익률을 보여준다
+function attachHover(box, chart, series) {
+  const sc = chart._scale;
+  if (!sc) return;
+  const tip = el("div", { class: "chart-tip", hidden: "" });
+  const guide = svg("line", { class: "hover-line", y1: sc.pad.t, y2: sc.height - sc.pad.b, visibility: "hidden" });
+  const dot = svg("circle", { r: 4, class: "hover-dot", visibility: "hidden" });
+  chart.append(guide, dot);
+  box.appendChild(tip);
+  const maps = series.map((s) => ({ s, m: new Map(s.points) }));
+  const clear = () => {
+    tip.hidden = true; guide.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden");
+    chart.querySelectorAll("polyline").forEach((l) => l.classList.remove("dim", "hot"));
+  };
+  chart.addEventListener("pointerleave", clear);
+  chart.addEventListener("pointermove", (e) => {
+    const r = chart.getBoundingClientRect();
+    const px = ((e.clientX - r.left) / r.width) * sc.width, py = ((e.clientY - r.top) / r.height) * sc.height;
+    const n = sc.dates.length;
+    const i = Math.round(((px - sc.pad.l) / (sc.width - sc.pad.l - sc.pad.r)) * (n - 1));
+    if (i < 0 || i >= n) { clear(); return; }
+    const d = sc.dates[i];
+    let best = null;
+    for (const { s, m } of maps) {
+      if (!m.has(d)) continue;
+      const dist = Math.abs(sc.y(m.get(d)) - py);
+      if (!best || dist < best.dist) best = { s, v: m.get(d), dist };
+    }
+    if (!best) { clear(); return; }
+    const gx = sc.x(d), gy = sc.y(best.v);
+    guide.setAttribute("x1", gx); guide.setAttribute("x2", gx); guide.setAttribute("visibility", "visible");
+    dot.setAttribute("cx", gx); dot.setAttribute("cy", gy); dot.setAttribute("fill", best.s.color); dot.setAttribute("visibility", "visible");
+    chart.querySelectorAll("polyline").forEach((l) => {
+      const hot = l.dataset.code === best.s.code;
+      l.classList.toggle("hot", hot); l.classList.toggle("dim", !hot);
+    });
+    const ch = best.v - 100;
+    tip.replaceChildren(
+      el("strong", { text: best.s.name }),
+      el("span", { text: ` ${d} · ${ch > 0 ? "+" : ""}${ch.toFixed(1)}%` }));
+    tip.hidden = false;
+    const left = (gx / sc.width) * r.width, top = (gy / sc.height) * r.height;
+    tip.style.left = Math.min(Math.max(left, 70), r.width - 70) + "px";
+    tip.style.top = Math.max(top - 40, 0) + "px";
+  });
 }
 
 function sparkline(history) {
@@ -199,8 +247,11 @@ function renderCompare() {
     return { code: c.code, name: c.name, color: COLORS[i % COLORS.length], dash: i >= COLORS.length,
       points: pts.map(([d, v]) => [d, (v / base) * 100]) };
   });
-  document.getElementById("compare-chart").replaceChildren(
-    lineChart(series.filter((s) => !state.off.has(s.code)), { baseline: 100, height: 260 }));
+  const shown = series.filter((s) => !state.off.has(s.code));
+  const chart = lineChart(shown, { baseline: 100, height: 260 });
+  const box = document.getElementById("compare-chart");
+  box.replaceChildren(chart);
+  attachHover(box, chart, shown);
   document.getElementById("compare-legend").replaceChildren(...series.map((s) => {
     const last = s.points.length ? s.points[s.points.length - 1][1] - 100 : null;
     const b = el("button", { type: "button", class: "legend-item", "aria-pressed": String(!state.off.has(s.code)) }, [
@@ -209,6 +260,9 @@ function renderCompare() {
       el("span", { class: "muted", text: " " + fmtPct(last == null ? null : Math.round(last * 100) / 100) }),
     ]);
     b.addEventListener("click", () => { state.off.has(s.code) ? state.off.delete(s.code) : state.off.add(s.code); renderCompare(); });
+    const lines = () => document.querySelectorAll("#compare-chart polyline");
+    b.addEventListener("mouseenter", () => lines().forEach((l) => { const hot = l.dataset.code === s.code; l.classList.toggle("hot", hot); l.classList.toggle("dim", !hot); }));
+    b.addEventListener("mouseleave", () => lines().forEach((l) => l.classList.remove("hot", "dim")));
     return b;
   }));
 }
