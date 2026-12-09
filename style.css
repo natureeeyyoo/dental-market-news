@@ -252,3 +252,26 @@ a { color: inherit; }
 
 /* 매체 접속 실패 안내 */
 .source-alert { margin: 0; padding: 8px 20px; background: #fff4e5; color: #7c2d12; font-size: 0.875rem; text-align: center; }
+
+/* 조사 아카이브 */
+.rs-filters { display: grid; gap: 4px; margin-bottom: 8px; }
+.rs-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.rs-label { flex: none; width: 34px; font-size: 0.8125rem; font-weight: 700; color: var(--ink-soft); }
+.rs-row .chips { flex: 1; flex-wrap: wrap; padding: 4px 0; }
+.chip .count { opacity: 0.7; font-variant-numeric: tabular-nums; }
+.rs-search input { width: 100%; max-width: 360px; margin-top: 6px; }
+.rs-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 10px 0; }
+.rs-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.rs-date { font-size: 0.8125rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.rs-title { margin: 0; font-size: 1.0625rem; overflow-wrap: anywhere; }
+.rs-tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.rs-tag { font-size: 0.75rem; padding: 1px 8px; border-radius: 999px; background: var(--paper); color: var(--ink-soft); border: 1px solid var(--line); }
+.rs-tag.co { background: var(--teal-tint); color: var(--teal); border-color: transparent; font-weight: 600; }
+.rs-memo { margin: 6px 0 2px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
+.rs-memo.clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.link-btn { border: 0; background: none; padding: 0; color: var(--teal); font: inherit; font-size: 0.8125rem; cursor: pointer; }
+.rs-att { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 0.875rem; }
+.rs-att a { overflow-wrap: anywhere; }
+.rs-edit { display: inline-block; margin-top: 8px; font-size: 0.8125rem; color: var(--ink-soft); }
+.rs-help { margin-top: 28px; font-size: 0.8125rem; border-top: 1px solid var(--line); padding-top: 12px; }
+.rs-help p { margin: 4px 0; }
