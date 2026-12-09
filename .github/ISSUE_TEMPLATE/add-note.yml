@@ -1,0 +1,31 @@
+name: 기사 메모
+description: 대시보드 기사에 공유 메모를 남깁니다(공개). 대시보드의 '사이트에 공유 저장' 버튼으로 여는 양식입니다.
+title: "기사 메모"
+labels: ["기사메모"]
+body:
+  - type: input
+    id: article_id
+    attributes:
+      label: 기사 ID
+      description: 자동으로 채워집니다. 고치지 마세요.
+    validations:
+      required: true
+  - type: input
+    id: article_title
+    attributes:
+      label: 기사 제목
+      description: 확인용(자동으로 채워짐)
+  - type: textarea
+    id: memo
+    attributes:
+      label: 메모
+      description: 이 메모는 사이트에 공개됩니다.
+    validations:
+      required: true
+  - type: checkboxes
+    id: delete
+    attributes:
+      label: 삭제
+      description: 처음 올릴 때는 비워 두세요. 나중에 체크하면 메모가 지워지고, 체크를 풀면 되살아납니다.
+      options:
+        - label: 체크하면 메모 삭제

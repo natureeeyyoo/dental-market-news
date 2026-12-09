@@ -1,0 +1,89 @@
+name: 조사 추가
+description: 조사 아카이브에 자료를 올립니다. 저장소 관리자가 올린 글만 반영됩니다. 첨부 파일은 공개됩니다.
+title: "조사 제목을 적어주세요"
+labels: ["조사추가"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **주의:** 이 사이트와 첨부 파일은 공개됩니다(주소를 알면 누구나 볼 수 있음). 민감한 자료는 파일 대신 회사 드라이브 링크로 올려 주세요.
+        제출 후 1~2분 뒤 조사 아카이브에 보입니다. 고치려면 이 글을 편집하고, 지우려면 맨 아래 "삭제"를 체크하세요.
+  - type: input
+    id: date
+    attributes:
+      label: 조사일
+      description: YYYY-MM-DD. 비우면 오늘 날짜로 저장합니다.
+      placeholder: 2026-12-09
+  - type: checkboxes
+    id: companies
+    attributes:
+      label: 회사
+      description: 해당하는 회사를 모두 고르세요.
+      options:
+        - label: 오스템임플란트(당사)
+        - label: 메가젠임플란트
+        - label: 덴티움
+        - label: 디오
+        - label: 덴티스
+        - label: 네오바이오텍
+        - label: 바텍
+        - label: 레이
+        - label: 메디트
+        - label: 그래피
+        - label: Straumann
+        - label: Envista
+        - label: Dentsply Sirona
+        - label: Henry Schein
+        - label: Align Technology
+        - label: Angelalign
+        - label: ZimVie
+        - label: 3Shape
+        - label: 업계 전반
+  - type: input
+    id: other_companies
+    attributes:
+      label: 회사 직접 입력
+      description: 목록에 없는 회사. 여러 곳이면 쉼표로 구분.
+  - type: checkboxes
+    id: topics
+    attributes:
+      label: 주제
+      description: 해당하는 주제를 모두 고르세요.
+      options:
+        - label: 실적·재무
+        - label: 제품·기술
+        - label: 가격·영업
+        - label: 중국 VBP
+        - label: 해외시장
+        - label: 규제·인허가
+        - label: M&A·투자
+        - label: 디지털 덴티스트리
+        - label: 당사 비교
+        - label: 학회·전시회
+  - type: input
+    id: new_topics
+    attributes:
+      label: 새 주제
+      description: 목록에 없는 주제. 여러 개면 쉼표로 구분. 다음부터 위 선택지에 자동으로 추가됩니다.
+  - type: textarea
+    id: memo
+    attributes:
+      label: 메모
+      description: 조사 내용, 요점, 당사 비교 등
+  - type: textarea
+    id: files
+    attributes:
+      label: 첨부 파일
+      description: 엑셀·PDF·PPT 등을 이 칸에 끌어다 놓으세요(파일당 25MB까지). 첨부 파일은 공개됩니다.
+  - type: textarea
+    id: links
+    attributes:
+      label: 링크
+      description: 회사 드라이브, IR 자료, 기사 주소 등. 한 줄에 하나씩.
+  - type: checkboxes
+    id: delete
+    attributes:
+      label: 삭제
+      description: 처음 올릴 때는 비워 두세요. 나중에 체크하면 아카이브에서 빠지고, 체크를 풀면 되살아납니다.
+      options:
+        - label: 체크하면 아카이브에서 삭제
