@@ -116,6 +116,8 @@ def validate(new: dict, old, categories: dict) -> list:
             if not (isinstance(st, dict) and _valid_date(st.get("failing_since"))
                     and isinstance(st.get("fails"), int) and st["fails"] >= 1):
                 errs.append(f"source_status[{name}]에는 failing_since(YYYY-MM-DD)와 fails(1 이상)가 있어야 함")
+            elif "known_blocked" in st and not (st["known_blocked"] is True and _valid_date(st.get("checked"))):
+                errs.append(f"source_status[{name}]의 known_blocked는 true, checked는 YYYY-MM-DD여야 함")
     seen = set()
     seen_keys = {}
     for a in articles:

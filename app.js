@@ -105,7 +105,8 @@ function renderUpdated(lastUpdated) {
 
 // 매체 목록이 2회 연속 열리지 않으면 상단에 안내 (수집 작업이 source_status 에 기록)
 function renderSourceAlert(status) {
-  const bad = Object.entries(status).filter(([, v]) => v && v.fails >= 2);
+  // known_blocked: 해외 접속을 사이트가 막는 것으로 확인된 매체 — 웹 검색으로 수집 중이라 경고하지 않음
+  const bad = Object.entries(status).filter(([, v]) => v && v.fails >= 2 && !v.known_blocked);
   if (!bad.length) return;
   const text = bad.map(([name, v]) => `${name}(${String(v.failing_since).slice(5).replace("-", ".")}부터 ${v.fails}회)`).join(", ");
   const node = el("p", { class: "source-alert", role: "status",

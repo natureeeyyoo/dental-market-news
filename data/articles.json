@@ -362,7 +362,9 @@
     "덴탈아리랑": {
       "failing_since": "2026-12-09",
       "fails": 2,
-      "url": "https://www.dentalarirang.com/news/articleList.html?view_type=sm"
+      "url": "https://www.dentalarirang.com/news/articleList.html?view_type=sm",
+      "known_blocked": true,
+      "checked": "2026-12-09"
     },
     "Dental Tribune": {
       "failing_since": "2026-12-09",

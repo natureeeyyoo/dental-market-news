@@ -66,6 +66,13 @@ class TestValidate(unittest.TestCase):
         self.assertEqual(validate(new, self.old, CATS), [])
         new["source_status"] = {"덴탈아리랑": {"fails": 0}}
         self.assertEqual(len(validate(new, self.old, CATS)), 1)
+        new["source_status"] = {"덴탈아리랑": {"failing_since": "2026-12-09", "fails": 2, "url": "https://x.com",
+                                          "known_blocked": True, "checked": "2026-12-09"}}
+        self.assertEqual(validate(new, self.old, CATS), [])
+        new["source_status"]["덴탈아리랑"]["checked"] = "지난주"
+        self.assertEqual(len(validate(new, self.old, CATS)), 1)
+        new["source_status"]["덴탈아리랑"] = {"failing_since": "2026-12-09", "fails": 2, "known_blocked": "yes", "checked": "2026-12-09"}
+        self.assertEqual(len(validate(new, self.old, CATS)), 1)
         new["source_status"] = {}
         new["last_run"] = "어제"
         self.assertEqual(len(validate(new, self.old, CATS)), 1)
