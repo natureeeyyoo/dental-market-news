@@ -80,6 +80,15 @@ class TestParse(unittest.TestCase):
         self.assertEqual(it["files"], [])
         self.assertIs(it["deleted"], True)
 
+    def test_plain_body_without_form_sections(self):
+        body = ('<img width="1282" alt="image" src="https://github.com/user-attachments/assets/9691-abc" />\n'
+                '매출 구조 정리\n![표](https://github.com/user-attachments/assets/77-x)')
+        it = parse_research(issue(body=body, title="코웰메디 기업개요"))
+        self.assertEqual(it["files"], [{"name": "image", "url": "https://github.com/user-attachments/assets/9691-abc"},
+                                       {"name": "표", "url": "https://github.com/user-attachments/assets/77-x"}])
+        self.assertEqual(it["memo"], "매출 구조 정리")
+        self.assertIs(it["deleted"], False)
+
     def test_parse_note(self):
         body = "### 기사 ID\n\nabc123def456\n\n### 기사 제목\n\n제목\n\n### 메모\n\n중요\n\n### 삭제\n\n- [X] 체크하면 메모 삭제"
         self.assertEqual(parse_note(issue(body=body, label="기사메모")),

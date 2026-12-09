@@ -11,7 +11,7 @@ on:
     - cron: "0 22 * * 0-4"
   # 조사 추가·기사 메모 양식(이슈)을 data/research.json·notes.json 에 반영한 뒤 배포한다.
   issues:
-    types: [opened, edited, closed, reopened]
+    types: [opened, edited, closed, reopened, labeled]
 
 permissions:
   contents: read

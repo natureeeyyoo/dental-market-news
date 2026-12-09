@@ -52,8 +52,13 @@ function card(i) {
       kids.push(more);
     }
   }
+  // 붙여 넣은 이미지(assets)는 작은 미리보기로, 나머지 파일은 링크로
+  const isImg = (f) => /\/user-attachments\/assets\//.test(f.url);
+  const imgs = i.files.filter((f) => safeUrl(f.url) && isImg(f));
+  if (imgs.length) kids.push(el("div", { class: "rs-imgs" }, imgs.map((f) =>
+    el("a", { href: f.url, target: "_blank", rel: "noopener noreferrer", title: f.name }, [el("img", { src: f.url, alt: f.name, loading: "lazy" })]))));
   const att = [
-    ...i.files.filter((f) => safeUrl(f.url)).map((f) => el("a", { href: f.url, target: "_blank", rel: "noopener noreferrer", text: "📎 " + f.name })),
+    ...i.files.filter((f) => safeUrl(f.url) && !isImg(f)).map((f) => el("a", { href: f.url, target: "_blank", rel: "noopener noreferrer", text: "📎 " + f.name })),
     ...i.links.filter(safeUrl).map((u) => el("a", { href: u, target: "_blank", rel: "noopener noreferrer", text: "🔗 " + u.replace(/^https?:\/\//, "").slice(0, 60) })),
   ];
   if (att.length) kids.push(el("div", { class: "rs-att" }, att));

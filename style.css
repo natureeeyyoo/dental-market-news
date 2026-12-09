@@ -292,3 +292,5 @@ a { color: inherit; }
 .memo-hint { margin: 4px 0 0; font-size: 0.75rem; }
 .memo-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 10px; font-size: 0.8125rem; }
 .memo-import-label { cursor: pointer; }
+.rs-imgs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.rs-imgs img { display: block; max-width: 220px; max-height: 140px; border: 1px solid var(--line); border-radius: 6px; object-fit: cover; }

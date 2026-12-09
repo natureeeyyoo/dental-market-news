@@ -49,15 +49,34 @@ def split_list(text):
     return out
 
 
+ATTACH_RE = re.compile(
+    r'<img\b[^>]*>'                                             # 붙여 넣은 이미지 태그
+    r'|!?\[([^\]]*)\]\((https://github\.com/user-attachments/[^)\s]+)\)'  # [이름](주소), ![이름](주소)
+    r'|(https://github\.com/user-attachments/[^\s"\'<>)]+)')    # 주소만
+
+
 def extract_files(text):
+    """첨부(GitHub user-attachments) 목록. 태그·마크다운·맨 주소 모두 순서대로 인식한다."""
     out = []
-    for name, url in re.findall(r"\[([^\]]+)\]\((https://[^)\s]+)\)", text or ""):
-        if url.startswith(ATTACH_PREFIX):
-            out.append({"name": name.strip(), "url": url})
-    for url in re.findall(r"(?<![(\[])(https://github\.com/user-attachments/\S+)", text or ""):
+    for m in ATTACH_RE.finditer(text or ""):
+        if m.group(0).startswith("<img"):
+            src = re.search(r'src="(https://github\.com/user-attachments/[^"]+)"', m.group(0))
+            alt = re.search(r'alt="([^"]*)"', m.group(0))
+            if not src:
+                continue
+            name, url = (alt.group(1) if alt else "") or "이미지", src.group(1)
+        elif m.group(2):
+            name, url = m.group(1).strip() or "이미지", m.group(2)
+        else:
+            url = m.group(3)
+            name = url.rsplit("/", 1)[-1]
         if not any(f["url"] == url for f in out):
-            out.append({"name": url.rsplit("/", 1)[-1], "url": url})
+            out.append({"name": name, "url": url})
     return out
+
+
+def strip_attachments(text):
+    return "\n".join(l for l in ATTACH_RE.sub("", text or "").split("\n") if l.strip()).strip()
 
 
 def extract_links(text):
@@ -82,6 +101,9 @@ def _date_or(text, fallback):
 
 def parse_research(issue):
     s = parse_sections(issue.get("body"))
+    if not s:  # 양식 없이 빈 이슈로 올린 경우: 본문 전체를 메모·첨부로 본다
+        body = issue.get("body") or ""
+        s = {"메모": strip_attachments(body), "첨부 파일": body, "링크": strip_attachments(body)}
     companies = split_list("\n".join(checked(s.get("회사", "")) + [s.get("회사 직접 입력", "")]))
     topics = split_list("\n".join(checked(s.get("주제", "")) + [s.get("새 주제", "")]))
     return {
