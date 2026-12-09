@@ -16,6 +16,7 @@ CONFIG = os.path.join(ROOT, "config", "market.json")
 OUT = os.path.join(ROOT, "data", "market.json")
 UA = {"User-Agent": "dental-market-news/1.0 (+https://github.com/natureeeyyoo/dental-market-news)"}
 KST = dt.timezone(dt.timedelta(hours=9))
+YEARS = 5  # 수익률 비교 최대 기간. 최근 1년은 매일, 그 전은 주마다 마지막 거래일만 남긴다
 
 
 def http_get(url):
@@ -42,7 +43,7 @@ def parse_naver(text):
 
 
 def fetch_naver(code, today):
-    start = (today - dt.timedelta(days=370)).strftime("%Y%m%d")
+    start = (today - dt.timedelta(days=YEARS * 366 + 5)).strftime("%Y%m%d")
     end = today.strftime("%Y%m%d")
     url = ("https://api.finance.naver.com/siseJson.naver?"
            + urllib.parse.urlencode({"symbol": code, "requestType": 1, "startTime": start,
@@ -66,7 +67,7 @@ def parse_yahoo(obj):
 
 def fetch_yahoo(symbol, _today):
     url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?"
-           + urllib.parse.urlencode({"range": "1y", "interval": "1d"}))
+           + urllib.parse.urlencode({"range": f"{YEARS}y", "interval": "1d"}))
     return parse_yahoo(json.loads(http_get(url)))
 
 
@@ -77,6 +78,16 @@ def clean_history(rows, today):
         if close > 0 and day < today.isoformat():
             by_day[day] = close
     return [[d, by_day[d]] for d in sorted(by_day)]
+
+
+def thin_history(rows, today):
+    """1년보다 오래된 구간은 주(월~일)마다 마지막 거래일 종가만 남겨 파일 크기를 줄인다."""
+    cut = (today - dt.timedelta(days=366)).isoformat()
+    weekly = {}
+    for day, close in rows:
+        if day < cut:
+            weekly[dt.date.fromisoformat(day).isocalendar()[:2]] = [day, close]
+    return sorted(weekly.values()) + [r for r in rows if r[0] >= cut]
 
 
 def summarize(history):
@@ -100,7 +111,7 @@ def build(config, previous, today, fetchers=FETCHERS):
         entry["source_name"] = "네이버증권" if c["source"] == "naver" else "Yahoo Finance"
         entry["source_url"] = page_url(c)
         try:
-            hist = clean_history(fetchers[c["source"]](c["code"], today), today)
+            hist = thin_history(clean_history(fetchers[c["source"]](c["code"], today), today), today)
             if len(hist) < 2:
                 raise ValueError("종가 데이터가 2일치 미만")
             entry.update(summarize(hist))

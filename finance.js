@@ -1,7 +1,7 @@
 "use strict";
 
 // 주가·재무 페이지. 데이터: data/market.json(주가), data/financials.json(재무, 없으면 "준비 중")
-const PERIODS = [["1M", 31], ["3M", 92], ["6M", 183], ["1Y", 366]];
+const PERIODS = [["1M", 31], ["3M", 92], ["6M", 183], ["1Y", 366], ["3Y", 1097], ["5Y", 1828]];
 const COLORS = ["#0d5c6b", "#c2410c", "#2f5d9e", "#7a5a12", "#8a2f55", "#5b4bb0"];
 const SVGNS = "http://www.w3.org/2000/svg";
 
@@ -58,7 +58,9 @@ function lineChart(series, { width = 720, height = 220, baseline = null, fmt = (
   let lo = Math.min(...vals), hi = Math.max(...vals);
   if (lo === hi) { lo -= 1; hi += 1; }
   const span = hi - lo; lo -= span * 0.05; hi += span * 0.05;
-  const x = (d) => pad.l + (dates.indexOf(d) / Math.max(1, dates.length - 1)) * (width - pad.l - pad.r);
+  // 가로축은 실제 날짜 간격 (1년보다 오래된 구간은 주 단위 데이터라 순번으로 놓으면 기간이 찌그러진다)
+  const t0 = Date.parse(dates[0]), t1 = Math.max(Date.parse(dates[dates.length - 1]), t0 + 1);
+  const x = (d) => pad.l + ((Date.parse(d) - t0) / (t1 - t0)) * (width - pad.l - pad.r);
   const y = (v) => pad.t + (1 - (v - lo) / (hi - lo)) * (height - pad.t - pad.b);
   for (let i = 0; i <= 3; i++) {
     const v = lo + ((hi - lo) * i) / 3;
@@ -79,11 +81,11 @@ function lineChart(series, { width = 720, height = 220, baseline = null, fmt = (
       ...(s.dash ? { "stroke-dasharray": "6 3" } : {}),
     }));
   }
-  root._scale = { x, y, dates, pad, width, height };
+  root._scale = { x, y, dates, pad, width, height, t0, t1 };
   return root;
 }
 
-// 비교 그래프: 마우스(손가락)를 올리면 가장 가까운 선을 강조하고 회사명·날짜·수익률을 보여준다
+// 비교 그래프: 마우스(손가락)를 올리면 가장 가까운 선을 강조하고 회사명·날짜·등락률을 보여준다
 function attachHover(box, chart, series) {
   const sc = chart._scale;
   if (!sc) return;
@@ -92,7 +94,7 @@ function attachHover(box, chart, series) {
   const dot = svg("circle", { r: 4, class: "hover-dot", visibility: "hidden" });
   chart.append(guide, dot);
   box.appendChild(tip);
-  const maps = series.map((s) => ({ s, m: new Map(s.points) }));
+  const times = series.map((s) => ({ s, ts: s.points.map(([d]) => Date.parse(d)) }));
   const clear = () => {
     tip.hidden = true; guide.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden");
     chart.querySelectorAll("polyline").forEach((l) => l.classList.remove("dim", "hot"));
@@ -101,17 +103,20 @@ function attachHover(box, chart, series) {
   chart.addEventListener("pointermove", (e) => {
     const r = chart.getBoundingClientRect();
     const px = ((e.clientX - r.left) / r.width) * sc.width, py = ((e.clientY - r.top) / r.height) * sc.height;
-    const n = sc.dates.length;
-    const i = Math.round(((px - sc.pad.l) / (sc.width - sc.pad.l - sc.pad.r)) * (n - 1));
-    if (i < 0 || i >= n) { clear(); return; }
-    const d = sc.dates[i];
+    const frac = (px - sc.pad.l) / (sc.width - sc.pad.l - sc.pad.r);
+    if (frac < 0 || frac > 1) { clear(); return; }
+    const tm = sc.t0 + frac * (sc.t1 - sc.t0);
     let best = null;
-    for (const { s, m } of maps) {
-      if (!m.has(d)) continue;
-      const dist = Math.abs(sc.y(m.get(d)) - py);
-      if (!best || dist < best.dist) best = { s, v: m.get(d), dist };
+    for (const { s, ts } of times) {
+      let j = -1, gap = Infinity;  // 이 회사에서 마우스 위치와 날짜가 가장 가까운 점 (8일 안쪽만)
+      ts.forEach((t, k) => { const g = Math.abs(t - tm); if (g < gap) { gap = g; j = k; } });
+      if (j < 0 || gap > 8 * 86400000) continue;
+      const [pd, pv] = s.points[j];
+      const dist = Math.abs(sc.y(pv) - py);
+      if (!best || dist < best.dist) best = { s, d: pd, v: pv, dist };
     }
     if (!best) { clear(); return; }
+    const d = best.d;
     const gx = sc.x(d), gy = sc.y(best.v);
     guide.setAttribute("x1", gx); guide.setAttribute("x2", gx); guide.setAttribute("visibility", "visible");
     dot.setAttribute("cx", gx); dot.setAttribute("cy", gy); dot.setAttribute("fill", best.s.color); dot.setAttribute("visibility", "visible");
@@ -244,7 +249,10 @@ function renderCompare() {
   const series = list.map((c, i) => {
     const pts = sinceDays(c.history, days);
     const base = pts.length ? pts[0][1] : 1;
+    // 상장한 지 얼마 안 돼 기간 첫날 데이터가 없는 회사는 범례에 "(시작일부터)"를 붙인다
+    const late = pts.length > 0 && Date.parse(pts[0][0]) - (Date.parse(pts[pts.length - 1][0]) - days * 86400000) > 14 * 86400000;
     return { code: c.code, name: c.name, color: COLORS[i % COLORS.length], dash: i >= COLORS.length,
+      since: late ? pts[0][0] : null,
       points: pts.map(([d, v]) => [d, (v / base) * 100]) };
   });
   const shown = series.filter((s) => !state.off.has(s.code));
@@ -256,7 +264,7 @@ function renderCompare() {
     const last = s.points.length ? s.points[s.points.length - 1][1] - 100 : null;
     const b = el("button", { type: "button", class: "legend-item", "aria-pressed": String(!state.off.has(s.code)) }, [
       el("span", { class: "swatch" + (s.dash ? " dashed" : ""), style: `--sw:${s.color}` }),
-      document.createTextNode(s.name),
+      document.createTextNode(s.name + (s.since ? ` (${s.since}부터)` : "")),
       el("span", { class: "muted", text: " " + fmtPct(last == null ? null : Math.round(last * 100) / 100) }),
     ]);
     b.addEventListener("click", () => { state.off.has(s.code) ? state.off.delete(s.code) : state.off.add(s.code); renderCompare(); });

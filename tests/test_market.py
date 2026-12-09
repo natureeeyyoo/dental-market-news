@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
-from fetch_market import build, clean_history, parse_naver, parse_yahoo, summarize  # noqa: E402
+from fetch_market import build, clean_history, thin_history, parse_naver, parse_yahoo, summarize  # noqa: E402
 
 TODAY = dt.date(2026, 12, 7)
 NAVER_TEXT = """
@@ -25,6 +25,10 @@ class TestParse(unittest.TestCase):
         rows = parse_yahoo(obj)
         self.assertEqual(len(rows), 2)
         self.assertEqual(rows[0][1], 93.5)
+
+    def test_thin_history_keeps_last_day_of_old_weeks(self):
+        rows = [["2024-01-08", 1], ["2024-01-10", 2], ["2024-01-12", 3], ["2024-01-15", 4], ["2026-12-01", 5], ["2026-12-02", 6]]
+        self.assertEqual(thin_history(rows, TODAY), [["2024-01-12", 3], ["2024-01-15", 4], ["2026-12-01", 5], ["2026-12-02", 6]])
 
     def test_clean_history_drops_today_and_bad_values(self):
         rows = [["2026-12-04", 10], ["2026-12-03", 9], ["2026-12-07", 11], ["2026-12-02", 0]]
