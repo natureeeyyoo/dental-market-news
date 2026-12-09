@@ -23,5 +23,5 @@
 
 ## 고장 확인 순서
 1. 사이트 상단 "마지막 업데이트"가 며칠째 그대로 → 기사 수집 예약 작업의 실행 기록 확인.
-2. 주가·공시가 안 바뀜 → GitHub Actions `pages.yml` 실패 로그 확인. 배포 단계만 "artifact" 오류로 실패하면 GitHub 쪽 일시 오류이므로 `gh workflow run pages.yml`로 새로 실행(재실행 `rerun`은 중복 artifact로 또 실패함).
+2. 주가·공시가 안 바뀜 → GitHub Actions `pages.yml` 실패 로그 확인. 배포 단계는 "artifact" 일시 오류가 나면 60초 뒤 자동으로 한 번 더 시도한다. 그래도 실패하면 `gh workflow run pages.yml`로 새로 실행(재실행 `rerun`은 중복 artifact로 또 실패함).
 3. 설계 배경은 `docs/design/` 참고.
