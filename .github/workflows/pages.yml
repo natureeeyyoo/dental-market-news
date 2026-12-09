@@ -9,6 +9,9 @@ on:
   # 평일(월~금) 07:00 KST = 일~목 22:00 UTC. 주가를 갱신한 뒤 배포한다.
   schedule:
     - cron: "0 22 * * 0-4"
+  # 조사 추가·기사 메모 양식(이슈)을 data/research.json·notes.json 에 반영한 뒤 배포한다.
+  issues:
+    types: [opened, edited, closed, reopened]
 
 permissions:
   contents: read
@@ -22,7 +25,7 @@ concurrency:
 jobs:
   # 예약 실행·수동 실행 때만: 주가(네이버증권·Yahoo Finance)를 받아 data/market.json을 커밋한다.
   market:
-    if: github.event_name != 'push'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -53,9 +56,54 @@ jobs:
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
           exit 1
 
+  # 이슈 이벤트 때만: 저장소 주인이 올린 '조사추가'·'기사메모' 이슈를 반영하고 결과를 댓글로 남긴다.
+  # 이슈 본문은 셸에 넣지 않는다(파이썬이 이벤트 JSON 파일을 직접 읽음).
+  issue_data:
+    if: >-
+      github.event_name == 'issues' && github.event.issue.user.login == github.repository_owner &&
+      (contains(github.event.issue.labels.*.name, '조사추가') || contains(github.event.issue.labels.*.name, '기사메모'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      changed: ${{ steps.process.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: process
+        env:
+          REPO_OWNER: ${{ github.repository_owner }}
+        run: python scripts/process_issue.py
+      - name: Commit
+        if: steps.process.outputs.changed == 'true'
+        env:
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/research.json data/notes.json .github/ISSUE_TEMPLATE/add-research.yml
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "data: 조사·메모 반영 #$NUMBER"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
+          exit 1
+      - name: Comment result
+        if: steps.process.outputs.message != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          MESSAGE: ${{ steps.process.outputs.message }}
+        run: gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "$MESSAGE"
+
   validate:
-    needs: market
-    if: always() && (needs.market.result == 'success' || needs.market.result == 'skipped')
+    needs: [market, issue_data]
+    if: >-
+      always() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') &&
+      (github.event_name != 'issues' || needs.issue_data.outputs.changed == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
