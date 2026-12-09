@@ -113,8 +113,22 @@ class TestApply(unittest.TestCase):
     def test_add_topics_dedup(self):
         yml = "body:\n  - type: checkboxes\n    id: topics\n    attributes:\n      label: 주제\n      options:\n        - label: 실적·재무\n  - type: textarea\n    id: new_topics\n"
         out = add_topics_to_form(yml, [" 실적·재무 ", "中 시장"])
-        self.assertIn("        - label: 실적·재무\n        - label: 中 시장\n  - type: textarea", out)
+        self.assertIn('        - label: 실적·재무\n        - label: "中 시장"\n  - type: textarea', out)
         self.assertEqual(out.count("실적·재무"), 1)
+
+
+class TestFormSafety(unittest.TestCase):
+    def test_special_topic_keeps_form_valid_yaml(self):
+        try:
+            import yaml
+        except ImportError:
+            self.skipTest("PyYAML 없음")
+        yml = Path(__file__).resolve().parent.parent.joinpath(".github/ISSUE_TEMPLATE/add-research.yml").read_text(encoding="utf-8")
+        weird = ["[신규] 제품", "- 리스크", "가격: 할인", "'인용'", "*강조*", "#태그"]
+        out = add_topics_to_form(yml, weird)
+        labels = [o["label"] for b in yaml.safe_load(out)["body"] if b.get("id") == "topics" for o in b["attributes"]["options"]]
+        self.assertEqual(labels[-len(weird):], weird)
+        self.assertEqual(add_topics_to_form(out, weird), out)  # 두 번째는 이미 있으니 그대로
 
 
 class TestHandle(unittest.TestCase):
@@ -136,7 +150,7 @@ class TestHandle(unittest.TestCase):
         d = self.research()
         self.assertEqual(len(d["items"]), 1)
         self.assertEqual(d["topics"], ["실적·재무", "中 시장", "가격 전략"])
-        self.assertIn("- label: 中 시장", (self.root / ".github/ISSUE_TEMPLATE/add-research.yml").read_text(encoding="utf-8"))
+        self.assertIn('- label: "中 시장"', (self.root / ".github/ISSUE_TEMPLATE/add-research.yml").read_text(encoding="utf-8"))
 
     def test_closed_removes(self):
         handle({"action": "opened", "issue": issue()}, "owner", self.root)

@@ -122,27 +122,38 @@ def apply_note(doc, note, removed):
     return {**doc, "notes": notes}
 
 
+def _label_value(raw):
+    raw = raw.strip()
+    if raw.startswith('"'):
+        try:
+            return json.loads(raw)
+        except ValueError:
+            return raw
+    return raw.strip("'")
+
+
 def add_topics_to_form(yml, new):
-    """주제 체크박스 선택지 끝에 새 주제를 붙인다(공백·대소문자만 다른 것은 건너뜀)."""
+    """주제 체크박스 선택지 끝에 새 주제를 붙인다(공백·대소문자만 다른 것은 건너뜀).
+    새 주제는 항상 큰따옴표 문자열(JSON 표기 = 올바른 YAML)로 써서 [ - : # 같은 글자가 있어도 양식이 깨지지 않게 한다."""
     lines = yml.split("\n")
+    prefix = "        - label: "
     try:
         start = next(i for i, l in enumerate(lines) if l.strip() == "id: topics")
     except StopIteration:
         return yml
-    opts = [i for i in range(start, len(lines)) if lines[i].startswith("        - label: ")]
-    end = start
+    end, existing = start, set()
     for i in range(start + 1, len(lines)):
         if lines[i].startswith("  - type:"):
             break
-        if lines[i].startswith("        - label: "):
+        if lines[i].startswith(prefix):
             end = i
-    existing = {lines[i][len("        - label: "):].strip().casefold() for i in opts if i <= end}
+            existing.add(_label_value(lines[i][len(prefix):]).casefold())
     add = []
     for t in new:
         t = " ".join(t.split())
         if t and t.casefold() not in existing:
             existing.add(t.casefold())
-            add.append(f"        - label: {json.dumps(t, ensure_ascii=False)}" if ":" in t or "#" in t else f"        - label: {t}")
+            add.append(prefix + json.dumps(t, ensure_ascii=False))
     return "\n".join(lines[:end + 1] + add + lines[end + 1:]) if add else yml
 
 
