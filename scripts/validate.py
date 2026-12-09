@@ -97,6 +97,17 @@ def _check_article(a: dict, categories: dict) -> list:
     return errs
 
 
+UNREAD = "원문 확인 필요"
+
+
+def _fills_unread_summary(old_a: dict, new_a: dict) -> bool:
+    """요약이 "원문 확인 필요"였던 기사에 요약만 채운 경우는 허용(다른 칸은 그대로여야 함)."""
+    if old_a.get("summary") != UNREAD:
+        return False
+    rest = lambda x: {k: v for k, v in x.items() if k != "summary"}
+    return rest(old_a) == rest(new_a)
+
+
 def validate(new: dict, old, categories: dict) -> list:
     errs = []
     articles = new.get("articles")
@@ -137,7 +148,7 @@ def validate(new: dict, old, categories: dict) -> list:
     for aid, a in old_arts.items():
         if aid not in new_arts:
             errs.append(f"[{aid}] 기존 기사가 삭제됨")
-        elif new_arts[aid] != a:
+        elif new_arts[aid] != a and not _fills_unread_summary(a, new_arts[aid]):
             errs.append(f"[{aid}] 기존 기사가 수정됨")
 
     if old is None:

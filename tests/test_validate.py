@@ -108,6 +108,14 @@ class TestValidate(unittest.TestCase):
         errs = validate(doc(changed), self.old, CATS)
         self.assertTrue(any(make_id("https://a.com/1") in e for e in errs))
 
+    def test_fill_unread_summary_allowed(self):
+        old = doc(art("https://a.com/1", summary="원문 확인 필요"))
+        filled = art("https://a.com/1", summary="채운 요약")
+        self.assertEqual(validate(doc(filled), old, CATS), [])
+        # 요약 말고 다른 칸까지 바꾸면 여전히 거부
+        other = art("https://a.com/1", summary="채운 요약", title="바뀐 제목")
+        self.assertNotEqual(validate(doc(other), old, CATS), [])
+
     def test_deleted_existing_rejected(self):
         self.assertNotEqual(validate(doc(art("https://a.com/2")), self.old, CATS), [])
 
