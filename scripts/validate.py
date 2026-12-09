@@ -105,6 +105,17 @@ def validate(new: dict, old, categories: dict) -> list:
     lu = new.get("last_updated")
     if lu is not None and not _valid_timestamp(lu):
         errs.append(f"last_updated는 시간대가 있는 ISO 시각이어야 함: {lu}")
+    lr = new.get("last_run")
+    if lr is not None and not _valid_timestamp(lr):
+        errs.append(f"last_run은 시간대가 있는 ISO 시각이어야 함: {lr}")
+    ss = new.get("source_status", {})
+    if not isinstance(ss, dict):
+        errs.append("source_status는 {매체명: {...}} 형식이어야 함")
+    else:
+        for name, st in ss.items():
+            if not (isinstance(st, dict) and _valid_date(st.get("failing_since"))
+                    and isinstance(st.get("fails"), int) and st["fails"] >= 1):
+                errs.append(f"source_status[{name}]에는 failing_since(YYYY-MM-DD)와 fails(1 이상)가 있어야 함")
     seen = set()
     seen_keys = {}
     for a in articles:

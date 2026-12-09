@@ -59,6 +59,17 @@ class TestValidate(unittest.TestCase):
         new["last_updated"] = "2026-11-28T07:52:00+09:00"
         self.assertEqual(validate(new, self.old, CATS), [])
 
+    def test_run_status_fields(self):
+        new = copy.deepcopy(self.old)
+        new["last_run"] = "2026-11-28T07:52:00+09:00"
+        new["source_status"] = {"덴탈아리랑": {"failing_since": "2026-11-28", "fails": 2, "url": "https://x.com"}}
+        self.assertEqual(validate(new, self.old, CATS), [])
+        new["source_status"] = {"덴탈아리랑": {"fails": 0}}
+        self.assertEqual(len(validate(new, self.old, CATS)), 1)
+        new["source_status"] = {}
+        new["last_run"] = "어제"
+        self.assertEqual(len(validate(new, self.old, CATS)), 1)
+
     def test_missing_field_rejected(self):
         a = art("https://a.com/2")
         del a["summary"]

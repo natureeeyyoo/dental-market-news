@@ -76,6 +76,16 @@ function renderUpdated(lastUpdated) {
   node.textContent = `마지막 업데이트 ${t.slice(0, 10)} ${t.slice(11, 16)}`;
 }
 
+// 매체 목록이 2회 연속 열리지 않으면 상단에 안내 (수집 작업이 source_status 에 기록)
+function renderSourceAlert(status) {
+  const bad = Object.entries(status).filter(([, v]) => v && v.fails >= 2);
+  if (!bad.length) return;
+  const text = bad.map(([name, v]) => `${name}(${String(v.failing_since).slice(5).replace("-", ".")}부터 ${v.fails}회)`).join(", ");
+  const node = el("p", { class: "source-alert", role: "status",
+    text: `접속 안 되는 매체: ${text} — 이 매체 기사는 빠질 수 있습니다. 웹 검색으로는 계속 수집합니다.` });
+  document.querySelector(".masthead").after(node);
+}
+
 function renderTabs() {
   const visible = state.articles.filter((a) => !a.hidden);
   const count = (cat) => cat === "전체" ? visible.length
@@ -187,7 +197,8 @@ async function init() {
     ]);
     state.articles = data.articles || [];
     state.categories = cats;
-    renderUpdated(data.last_updated);
+    renderUpdated(data.last_run || data.last_updated);
+    renderSourceAlert(data.source_status || {});
   } catch (e) {
     document.getElementById("updated").textContent = "기사 데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.";
   }
