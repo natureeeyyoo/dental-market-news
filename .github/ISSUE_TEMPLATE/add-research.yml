@@ -60,6 +60,7 @@ body:
         - label: 디지털 덴티스트리
         - label: 당사 비교
         - label: 학회·전시회
+        - label: "기업 개요"
   - type: input
     id: new_topics
     attributes:

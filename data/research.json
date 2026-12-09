@@ -1,5 +1,5 @@
 {
- "updated_at": null,
+ "updated_at": "2026-12-09T11:21+09:00",
  "topics": [
   "실적·재무",
   "제품·기술",
@@ -10,7 +10,29 @@
   "M&A·투자",
   "디지털 덴티스트리",
   "당사 비교",
-  "학회·전시회"
+  "학회·전시회",
+  "기업 개요"
  ],
- "items": []
+ "items": [
+  {
+   "id": 3,
+   "title": "코웰메디 기업개요",
+   "date": "2026-12-09",
+   "companies": [
+    "코웰메디"
+   ],
+   "topics": [
+    "기업 개요"
+   ],
+   "memo": "",
+   "files": [
+    {
+     "name": "image",
+     "url": "https://github.com/user-attachments/assets/96910255-b519-43ce-9086-1338801b1c64"
+    }
+   ],
+   "links": [],
+   "issue_url": "https://github.com/natureeeyyoo/dental-market-news/issues/3"
+  }
+ ]
 }
