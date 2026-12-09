@@ -13,7 +13,33 @@ function saveStars() {
   try { localStorage.setItem(STAR_KEY, JSON.stringify([...state.starred])); } catch (e) { /* 저장 불가 환경은 무시 */ }
 }
 
-const state = { articles: [], categories: {}, category: "전체", subcategory: null, query: "", onlyStarred: false, starred: loadStars() };
+// 기사 메모(기본: 이 브라우저에만 저장). {기사id: {text, updated}}
+const NOTE_KEY = "dmn-notes";
+function loadNotes() {
+  try { const v = JSON.parse(localStorage.getItem(NOTE_KEY) || "{}"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch (e) { return {}; }
+}
+function saveNotes() {
+  try { localStorage.setItem(NOTE_KEY, JSON.stringify(state.notes)); } catch (e) { /* 저장 불가 환경은 무시 */ }
+}
+// 불러온 메모 합치기: 같은 기사는 updated 가 더 최근인 쪽. 파일 형식이 틀리면 null
+function mergeNotes(mine, incoming) {
+  if (!incoming || typeof incoming !== "object" || Array.isArray(incoming)) return null;
+  const out = { ...mine };
+  for (const [id, n] of Object.entries(incoming)) {
+    if (!n || typeof n.text !== "string" || typeof n.updated !== "string") continue;
+    if (!out[id] || String(out[id].updated) < n.updated) out[id] = { text: n.text, updated: n.updated };
+  }
+  return out;
+}
+const REPO = "https://github.com/natureeeyyoo/dental-market-news";
+// 사이트에 공유 저장: 기사 정보가 채워진 '기사 메모' 양식 주소
+function noteIssueUrl(a, text) {
+  const q = new URLSearchParams({ template: "add-note.yml", title: "기사 메모", article_id: a.id, article_title: a.title || "", memo: text || "" });
+  return `${REPO}/issues/new?${q}`;
+}
+
+const state = { articles: [], categories: {}, category: "전체", subcategory: null, query: "", onlyStarred: false,
+  starred: loadStars(), notes: loadNotes(), shared: {}, editing: null };
 
 function categoryRank(a) {
   const main = (a.categories || [])[0];
@@ -31,7 +57,7 @@ function sortArticles(list) {
   });
 }
 
-function filterArticles(list, { category, subcategory, query, onlyStarred, starred }) {
+function filterArticles(list, { category, subcategory, query, onlyStarred, starred, notes = {}, shared = {} }) {
   const q = (query || "").trim().toLowerCase();
   return list.filter((a) => {
     if (a.hidden) return false;
@@ -42,7 +68,8 @@ function filterArticles(list, { category, subcategory, query, onlyStarred, starr
       if (!hit) return false;
     }
     if (q) {
-      const hay = [a.title, a.title_original, a.summary, a.source].join(" ").toLowerCase();
+      const hay = [a.title, a.title_original, a.summary, a.source, notes[a.id] && notes[a.id].text,
+        ...(shared[a.id] || []).map((n) => n.text)].join(" ").toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -127,6 +154,9 @@ function renderArticle(a, today) {
     state.starred.has(a.id) ? state.starred.delete(a.id) : state.starred.add(a.id);
     saveStars(); renderFeed(); updateStarToggle();
   });
+  const mine = state.notes[a.id];
+  const memoBtn = el("button", { type: "button", class: "memo-btn" + (mine ? " has-memo" : ""), text: mine ? "📝 메모" : "메모" });
+  memoBtn.addEventListener("click", () => { state.editing = state.editing === a.id ? null : a.id; renderFeed(); });
   return el("article", { class: "article" + (on ? " is-starred" : "") }, [
     star,
     meta,
@@ -138,7 +168,54 @@ function renderArticle(a, today) {
     ]),
     a.title_original ? el("p", { class: "title-original", text: a.title_original }) : null,
     el("p", { class: "summary", text: a.summary }),
+    ...(state.shared[a.id] || []).map((n) => el("div", { class: "memo shared" }, [
+      el("span", { class: "memo-label", text: `공유 메모 · ${n.date || ""}` }),
+      el("p", { class: "memo-text", text: n.text }),
+      isWebUrl(n.issue_url) ? el("a", { class: "memo-link", href: n.issue_url, target: "_blank", rel: "noopener noreferrer", text: "수정·삭제 ↗" }) : null,
+    ])),
+    mine && state.editing !== a.id ? el("div", { class: "memo" }, [
+      el("span", { class: "memo-label", text: "내 메모 (이 브라우저)" }),
+      el("p", { class: "memo-text", text: mine.text }),
+    ]) : null,
+    state.editing === a.id ? memoEditor(a) : null,
+    el("div", { class: "memo-row" }, [memoBtn]),
   ]);
+}
+
+function memoEditor(a) {
+  const box = el("textarea", { class: "memo-input", rows: "3", "aria-label": "메모", placeholder: "이 기사에 대한 메모 (이 브라우저에만 저장)" });
+  box.value = (state.notes[a.id] && state.notes[a.id].text) || "";
+  const save = el("button", { type: "button", class: "chip", text: "저장" });
+  save.addEventListener("click", () => {
+    const t = box.value.trim();
+    if (t) state.notes[a.id] = { text: t, updated: new Date().toISOString() }; else delete state.notes[a.id];
+    saveNotes(); state.editing = null; renderFeed();
+  });
+  const del = el("button", { type: "button", class: "chip", text: "삭제" });
+  del.addEventListener("click", () => { delete state.notes[a.id]; saveNotes(); state.editing = null; renderFeed(); });
+  const share = el("button", { type: "button", class: "chip", text: "사이트에 공유 저장 ↗", title: "GitHub 양식이 열립니다. 공유 메모는 공개됩니다." });
+  share.addEventListener("click", () => window.open(noteIssueUrl(a, box.value.trim()), "_blank", "noopener"));
+  setTimeout(() => box.focus(), 0);
+  return el("div", { class: "memo-edit" }, [box, el("div", { class: "memo-actions" }, [save, del, share]),
+    el("p", { class: "muted memo-hint", text: "공유 저장한 메모는 사이트에 공개되며 1~2분 뒤 '공유 메모'로 보입니다." })]);
+}
+
+// 메모 내보내기·불러오기: 다른 기기로 옮길 때 파일로 주고받는다
+function exportNotes() {
+  const blob = new Blob([JSON.stringify(state.notes, null, 1)], { type: "application/json" });
+  const a = el("a", { href: URL.createObjectURL(blob), download: `dental-news-memo-${kstDate()}.json` });
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function importNotes(file) {
+  const msg = document.getElementById("memo-msg");
+  file.text().then((t) => {
+    const merged = mergeNotes(state.notes, JSON.parse(t));
+    if (!merged) throw new Error("format");
+    const before = Object.keys(state.notes).length;
+    state.notes = merged; saveNotes(); renderFeed();
+    msg.textContent = `메모를 불러왔습니다 (${before}건 → ${Object.keys(merged).length}건).`;
+  }).catch(() => { msg.textContent = "불러올 수 없는 파일입니다. '메모 내보내기'로 만든 파일을 골라 주세요."; });
 }
 
 function renderFeed() {
@@ -198,6 +275,9 @@ async function init() {
     state.articles = data.articles || [];
     state.categories = cats;
     renderUpdated(data.last_run || data.last_updated);
+    fetch("data/notes.json" + bust).then((r) => (r.ok ? r.json() : {})).then((d) => {
+      state.shared = (d && d.notes) || {}; renderFeed();
+    }).catch(() => { /* 공유 메모가 없으면 표시하지 않음 */ });
     renderSourceAlert(data.source_status || {});
   } catch (e) {
     document.getElementById("updated").textContent = "기사 데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.";
@@ -205,6 +285,8 @@ async function init() {
   document.getElementById("tabs").addEventListener("scroll", updateTabHint, { passive: true });
   window.addEventListener("resize", updateTabHint);
   document.getElementById("query").addEventListener("input", (e) => { state.query = e.target.value; renderFeed(); });
+  document.getElementById("memo-export").addEventListener("click", exportNotes);
+  document.getElementById("memo-import").addEventListener("change", (e) => { if (e.target.files[0]) importNotes(e.target.files[0]); e.target.value = ""; });
   document.getElementById("star-filter").addEventListener("click", () => { state.onlyStarred = !state.onlyStarred; renderFeed(); updateStarToggle(); });
   render();
   markNewDisclosures();

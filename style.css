@@ -275,3 +275,20 @@ a { color: inherit; }
 .rs-edit { display: inline-block; margin-top: 8px; font-size: 0.8125rem; color: var(--ink-soft); }
 .rs-help { margin-top: 28px; font-size: 0.8125rem; border-top: 1px solid var(--line); padding-top: 12px; }
 .rs-help p { margin: 4px 0; }
+
+/* 기사 메모 */
+.memo-row { display: flex; justify-content: flex-end; margin-top: 4px; }
+.memo-btn { border: 0; background: none; padding: 2px 0; font: inherit; font-size: 0.8125rem; color: var(--ink-soft); cursor: pointer; }
+.memo-btn:hover, .memo-btn.has-memo { color: var(--teal); font-weight: 600; }
+.memo { margin-top: 8px; padding: 8px 12px; border-left: 3px solid var(--teal); background: var(--teal-tint); border-radius: 0 6px 6px 0; }
+.memo.shared { border-left-color: var(--new); background: #fff4e5; }
+.memo-label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--ink-soft); }
+.memo-text { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.9375rem; }
+.memo-link { font-size: 0.75rem; color: var(--ink-soft); }
+.memo-edit { margin-top: 8px; }
+.memo-input { width: 100%; box-sizing: border-box; font: inherit; font-size: 0.9375rem; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+.memo-input:focus { outline: none; border-color: var(--teal); }
+.memo-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.memo-hint { margin: 4px 0 0; font-size: 0.75rem; }
+.memo-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 10px; font-size: 0.8125rem; }
+.memo-import-label { cursor: pointer; }

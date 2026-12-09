@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="script-src 'self'">
 <title>덴탈 시장·경쟁사 뉴스</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <header class="masthead">
@@ -40,8 +40,14 @@
 <main class="feed" id="feed" aria-live="polite"></main>
 
 <footer class="foot">
+  <div class="memo-tools">
+    <span>기사 메모는 이 브라우저에만 저장됩니다. 다른 기기로 옮기려면</span>
+    <button type="button" class="chip" id="memo-export">메모 내보내기</button>
+    <label class="chip memo-import-label">메모 불러오기<input type="file" id="memo-import" accept="application/json,.json" hidden></label>
+    <span class="muted" id="memo-msg" role="status"></span>
+  </div>
   <p>평일 오전 7시 30분에 새 기사를 모아 8시 30분까지 반영합니다. 요약은 기사 원문 내용만 담으며, 자세한 내용은 제목을 눌러 원문에서 확인하세요.</p>
 </footer>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
