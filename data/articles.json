@@ -307,16 +307,16 @@
       "collected_at": "2026-12-09T09:25:26+09:00"
     }
   ],
-  "last_run": "2026-12-09T09:25:26+09:00",
+  "last_run": "2026-12-09T16:35:06+09:00",
   "source_status": {
     "덴탈아리랑": {
       "failing_since": "2026-12-09",
-      "fails": 1,
+      "fails": 2,
       "url": "https://www.dentalarirang.com/news/articleList.html?view_type=sm"
     },
     "Dental Tribune": {
       "failing_since": "2026-12-09",
-      "fails": 1,
+      "fails": 2,
       "url": "https://www.dental-tribune.com/news/"
     }
   }
