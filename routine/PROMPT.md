@@ -98,7 +98,8 @@
 - `git diff --name-only` 결과가 `data/articles.json` 하나뿐인지 확인한다. 다른 파일이 바뀌었으면 `git checkout -- <그 파일>`로 되돌린다.
 - `python3 scripts/validate.py --base HEAD` 를 실행한다.
 - 통과(exit 0)하면: `git add data/articles.json && git commit -m "data: YYYY-MM-DD 기사 N건"` 후 `git push origin main`. 새 기사가 0건이어도 `last_run`·`source_status`가 바뀌었으면 커밋한다.
-- 실패하면 `data/articles.json`의 새 항목만 고쳐 다시 검증한다(검증 스크립트·설정 파일은 고치지 않는다). 그래도 실패하면 **커밋하지 말고** 오류 내용을 보고하고 끝낸다.
+- 실패하면 `data/articles.json`의 새 항목만 고쳐 다시 검증한다(검증 스크립트·설정 파일은 고치지 않는다). 그래도 실패하면 **커밋하지 말고** 푸시 알림(PushNotification)으로 "덴탈 뉴스: 오늘 기사 저장 실패 — 검증 오류(첫 오류 한 줄)"을 보낸 뒤 오류 내용을 보고하고 끝낸다.
+- `git push`가 두 번(사이에 `git pull --rebase` 1회) 모두 실패해도 같은 방식으로 "덴탈 뉴스: 오늘 기사 저장 실패 — push 오류" 알림을 보낸다.
 
 ## 8. 보고
 - 추가한 기사 제목 목록과 각 분류(목록에서 찾았는지 웹 검색에서 찾았는지 함께), 건너뛴 이유가 있으면 한 줄씩 남긴다.
