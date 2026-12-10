@@ -20,7 +20,7 @@
 - `last_updated`가 `null`이면 **오늘(KST) 발행 기사만**.
 
 ## 2. 후보 찾기 (원문은 아직 열지 않는다)
-후보는 **(가) 매체 목록과 (나) 웹 검색 두 길로 모두** 찾는다. 한쪽이 막혀도 다른 쪽은 계속한다.
+후보는 **(가) 매체 목록, (나) 웹 검색, (다) 뉴스 피드 세 길로 모두** 찾는다. 하나가 막혀도 나머지는 계속한다. 경쟁사 후보는 주로 (다)에서 나온다.
 
 ### (가) 매체 목록 4곳
 - 아래 매체의 최신 기사 목록 페이지를 연다(원문 열기 횟수와 별도). 목록을 열 때 "기사 제목, 날짜·시각, URL을 최신순으로 전부 나열하라"고 요청한다.
@@ -51,6 +51,18 @@
 - 추가 검색은 **최대 4회**, **경쟁사에만** 쓴다: 경쟁사 후보가 3건 미만이면 `config/keywords.md`의 회사·하위 브랜드 검색어(예: Neodent, Nobel Biocare, 메가젠 해외)로 더 찾는다. 정책·시장 주제로는 추가 검색하지 않는다.
 - **발행일을 확인할 수 없는 검색 결과는 후보에서 뺀다.** 기간 판단은 검색 결과나 목록에 적힌 날짜로 한다.
 
+### (다) 뉴스 피드 5개 — 경쟁사 후보의 주된 출처
+- 아래 구글 뉴스 RSS를 모두 연다(매체 목록처럼 원문 열기 횟수와 별도). 열 때 "각 항목의 pubDate, 제목, source(매체명·주소)를 전부 나열하라"고 요청한다.
+  - 국내 경쟁사 1: https://news.google.com/rss/search?q=%EB%8D%B4%ED%8B%B0%EC%9B%80+OR+%EB%A9%94%EA%B0%80%EC%A0%A0%EC%9E%84%ED%94%8C%EB%9E%80%ED%8A%B8+OR+%EB%94%94%EC%98%A4%EC%9E%84%ED%94%8C%EB%9E%80%ED%8A%B8+OR+%EB%8D%B4%ED%8B%B0%EC%8A%A4+OR+%EB%84%A4%EC%98%A4%EB%B0%94%EC%9D%B4%EC%98%A4%ED%85%8D+when%3A7d&hl=ko&gl=KR&ceid=KR:ko
+  - 국내 경쟁사 2·당사: https://news.google.com/rss/search?q=%EB%B0%94%ED%85%8D+OR+%EB%A9%94%EB%94%94%ED%8A%B8+OR+%22%EB%A0%88%EC%9D%B4+%EC%B9%98%EA%B3%BC%22+OR+%EC%98%A4%EC%8A%A4%ED%85%9C%EC%9E%84%ED%94%8C%EB%9E%80%ED%8A%B8+when%3A7d&hl=ko&gl=KR&ceid=KR:ko
+  - 해외 경쟁사(국내 보도): https://news.google.com/rss/search?q=%EC%8A%A4%ED%8A%B8%EB%9D%BC%EC%9A%B0%EB%A7%8C+OR+%EC%9D%B8%EB%B9%84%EC%A0%88%EB%9D%BC%EC%9D%B8+OR+%EB%8D%B4%EC%B8%A0%ED%94%8C%EB%9D%BC%EC%9D%B4+OR+%EC%97%94%EC%A0%A4%EC%96%BC%EB%9D%BC%EC%9D%B8+OR+%EB%85%B8%EB%B2%A8%EB%B0%94%EC%9D%B4%EC%98%A4%EC%BC%80%EC%96%B4+OR+%ED%97%A8%EB%A6%AC%EC%83%A4%EC%9D%B8+when%3A7d&hl=ko&gl=KR&ceid=KR:ko
+  - 해외 경쟁사(영문): https://news.google.com/rss/search?q=Straumann+OR+Envista+OR+%22Dentsply+Sirona%22+OR+%22Henry+Schein%22+OR+%22Align+Technology%22+OR+Angelalign+OR+ZimVie+OR+3Shape+when%3A7d&hl=en-US&gl=US&ceid=US:en
+  - 임플란트 업계·중국 VBP: https://news.google.com/rss/search?q=%EC%9E%84%ED%94%8C%EB%9E%80%ED%8A%B8+%EC%97%85%EC%B2%B4+OR+%EC%9E%84%ED%94%8C%EB%9E%80%ED%8A%B8+%EC%88%98%EC%B6%9C+OR+%EC%9E%84%ED%94%8C%EB%9E%80%ED%8A%B8+%EC%A7%91%EC%A4%91%EA%B5%AC%EB%A7%A4+when%3A7d&hl=ko&gl=KR&ceid=KR:ko
+- `pubDate`는 GMT다. KST(+9시간)로 바꿔 수집 기간 안인지 판단한다.
+- 제목 끝의 " - 매체명"은 떼고 쓴다. 광고·주가 시황 나열·채용·장학금·봉사 같은 기사는 버린다.
+- 피드의 `link`는 구글 중계 주소라 **기사 `url`로 쓰지 않는다**(검증이 막는다). 5단계에서 원문 주소를 찾는다.
+- 피드를 못 열면 실패 매체처럼 기록하지 않고, 최종 보고에만 적은 뒤 (나) 웹 검색으로 대신한다.
+
 ### 공통
 - 이 단계에서는 **목록·검색 결과의 제목·매체·날짜만 보고** 판단한다. 기사 원문은 열지 않는다.
 - 기간 밖 기사, 광고성·보도자료 재탕, 덴탈과 무관한 기사는 버린다(AI·기타 제외).
@@ -74,6 +86,7 @@
 - `id` 계산: `python3 scripts/validate.py --id "<URL>"` (URL은 큰따옴표로 감싼 하나의 인자로 넘긴다). 출력에 `DUPLICATE` 줄이 있으면 이미 올라간 기사(주소 표기만 다른 경우 포함)이므로 제외한다.
 
 ## 5. 원문 읽고 요약
+- **피드에서 고른 기사의 원문 주소 찾기**: 웹 검색으로 기사 제목(따옴표 없이 핵심 어구)을 검색하되 `allowed_domains`에 피드의 source 주소 도메인을 넣는다. 제목이 같은 결과의 주소를 `url`로 쓴다. 못 찾으면 그 기사는 버리고 다음 후보로 넘어간다(검색은 기사당 1회).
 - 3~4단계에서 고른 **최종 후보 최대 7건만** 원문을 열어 읽는다(읽어 보니 부적합하면 다음 후보로 대체, 원문 열기는 총 10회 이내).
 - `summary`: 한국어 2~3문장. **원문에 있는 내용만**, 숫자는 **원문에 나온 숫자만**. 추측·전망·자체 해석 금지.
 - 원문을 읽지 못하면(유료벽, 접속 불가) `summary`를 `"원문 확인 필요"`로 쓴다.

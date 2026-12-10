@@ -163,6 +163,11 @@ class TestReviewFixes(unittest.TestCase):
         a = art("data:text/html,<script>x</script>")
         self.assertNotEqual(validate(doc(art("https://a.com/1"), a), self.old, CATS), [])
 
+    def test_google_news_redirect_url_rejected(self):
+        a = art("https://news.google.com/rss/articles/CBMiV0FVX3lx?oc=5")
+        errs = validate(doc(art("https://a.com/1"), a), self.old, CATS)
+        self.assertTrue(any("원문 주소" in e for e in errs))
+
     def test_bad_collected_at_rejected(self):
         a = art("https://a.com/2", collected_at="어제 아침")
         errs = validate(doc(art("https://a.com/1"), a), self.old, CATS)

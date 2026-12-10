@@ -84,6 +84,8 @@ def _check_article(a: dict, categories: dict) -> list:
         errs.append(f"[{aid}] manual은 true/false만 허용")
     if not _valid_url(a["url"]):
         errs.append(f"[{aid}] url은 http(s) 주소만 허용: {a['url'][:60]}")
+    elif urlsplit(a["url"]).netloc.lower() == "news.google.com":
+        errs.append(f"[{aid}] 구글 뉴스 중계 주소가 아닌 원문 주소를 써야 함: {a['url'][:60]}")
     if not _valid_timestamp(a["collected_at"]):
         errs.append(f"[{aid}] collected_at은 시간대가 있는 ISO 시각이어야 함: {a['collected_at']}")
     if a["id"] != make_id(a["url"]):
