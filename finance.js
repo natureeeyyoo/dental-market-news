@@ -231,7 +231,10 @@ function segTable(c) {
     b.addEventListener("click", () => { state.segKind = k; renderDetail(); });
     return b;
   }));
-  const all = entry ? entry[kind] || [] : [];
+  // 저장 순서와 상관없이 시간순(연도 → Q1 < Q2 < H1 < Q3 < 1~3Q < Q4 < H2 < 연간)
+  const ORDER = { Q1: 1, Q2: 2, H1: 2.5, Q3: 3, "1~2Q": 2.6, "1~3Q": 3.5, "1~4Q": 4.5, Q4: 4, H2: 4.6 };
+  const key = (p) => { const [y, sub] = p.period.split(" "); return Number(y) * 10 + (sub ? ORDER[sub] || 0 : 5); };
+  const all = (entry ? entry[kind] || [] : []).slice().sort((a, b) => key(a) - key(b));
   // 연간 보기: 연도·누적(1~3Q) / 분기 보기: 단일 분기(없으면 반기)
   const isQ = (p) => / Q[1-4]$/.test(p.period), isH = (p) => / H[12]$/.test(p.period);
   const qList = all.some(isQ) ? all.filter(isQ) : all.filter(isH);
