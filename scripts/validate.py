@@ -22,6 +22,8 @@ TRACKING = {"fbclid", "gclid"}
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 # 1회 실행에 각각 최대 1건만 허용하는 분류
 CAPPED_ONE_PER_RUN = [("AI·기타", "AI 업계 전반"), ("AI·기타", "주요 거시 뉴스")]
+# 대표(첫 번째) 분류 기준 1회 상한 — 경쟁사 기사 비중을 늘리려고 정책 기사는 하루 1건까지
+PRIMARY_CAPPED_ONE_PER_RUN = [("덴탈사업", "정책")]
 
 
 def normalize_url(url: str) -> str:
@@ -162,6 +164,11 @@ def validate(new: dict, old, categories: dict) -> list:
         )
         if n > 1:
             errs.append(f"{capped[1]} 기사는 1회 최대 1건 (이번 {n}건)")
+    for capped in PRIMARY_CAPPED_ONE_PER_RUN:
+        n = sum(1 for a in added if a.get("categories")
+                and (a["categories"][0].get("category"), a["categories"][0].get("subcategory")) == capped)
+        if n > 1:
+            errs.append(f"대표 분류가 {capped[1]}인 기사는 1회 최대 1건 (이번 {n}건)")
     return errs
 
 

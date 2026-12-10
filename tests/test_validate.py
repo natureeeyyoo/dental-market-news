@@ -9,7 +9,7 @@ from validate import make_id, normalize_url, validate  # noqa: E402
 CATS = {
     "해외경쟁사": ["Straumann", "기타"],
     "국내경쟁사": ["덴티움", "기타"],
-    "덴탈사업": ["중국 VBP", "기타"],
+    "덴탈사업": ["중국 VBP", "정책", "기타"],
     "당사": ["당사 직접 언급", "MBK", "거시경제"],
     "AI·기타": ["AI 업계 전반", "덴탈·의료 AI", "주요 거시 뉴스"],
 }
@@ -123,6 +123,20 @@ class TestValidate(unittest.TestCase):
         ai = ("AI·기타", "AI 업계 전반")
         new = doc(art("https://a.com/1"), art("https://a.com/2", sub=ai), art("https://a.com/3", sub=ai))
         self.assertNotEqual(validate(new, self.old, CATS), [])
+
+    def test_policy_primary_capped_one_per_run(self):
+        pol = ("덴탈사업", "정책")
+        new = doc(art("https://a.com/1"), art("https://a.com/2", sub=pol), art("https://a.com/3", sub=pol))
+        errs = validate(new, self.old, CATS)
+        self.assertEqual(len(errs), 1)
+        self.assertIn("정책", errs[0])
+        # 대표 분류가 경쟁사이고 정책이 둘째 분류인 기사는 상한에 세지 않는다
+        b = art("https://a.com/3")
+        b["categories"].append({"category": "덴탈사업", "subcategory": "정책"})
+        self.assertEqual(validate(doc(art("https://a.com/1"), art("https://a.com/2", sub=pol), b), self.old, CATS), [])
+        # 직접 추가(manual)는 제외
+        m = art("https://a.com/3", sub=pol, manual=True)
+        self.assertEqual(validate(doc(art("https://a.com/1"), art("https://a.com/2", sub=pol), m), self.old, CATS), [])
 
     def test_more_than_one_macro_per_run(self):
         m = ("AI·기타", "주요 거시 뉴스")
