@@ -429,7 +429,9 @@
     "Dental Tribune": {
       "failing_since": "2026-12-09",
       "fails": 4,
-      "url": "https://www.dental-tribune.com/news/"
+      "url": "https://www.dental-tribune.com/news/",
+      "known_blocked": true,
+      "checked": "2026-12-10"
     }
   }
 }

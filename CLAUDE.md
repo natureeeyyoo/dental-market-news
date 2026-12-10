@@ -19,7 +19,7 @@
 
 - 예약 작업 관리: https://claude.ai/code/routines (사용자 개인 Claude 계정)
 - 알림: 매체 2회 연속 접속 실패, 기사 저장 실패 시 Claude 앱 푸시 알림.
-- `data/articles.json`의 `source_status`에서 `known_blocked: true`는 사람이 정한 "알려진 차단 매체"(현재 덴탈아리랑 — 해외 접속 차단). 7일마다 자동 재확인.
+- `data/articles.json`의 `source_status`에서 `known_blocked: true`는 사람이 정한 "알려진 차단 매체"(현재 덴탈아리랑 — 해외 접속 차단, Dental Tribune — 클라우드 접속 시 봇 확인 화면). 7일마다 자동 재확인.
 
 ## 고장 확인 순서
 1. 사이트 상단 "마지막 업데이트"가 며칠째 그대로 → 기사 수집 예약 작업의 실행 기록 확인.
