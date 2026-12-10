@@ -1,6 +1,26 @@
 {
-"updated_at": "2026-12-10T10:23+09:00",
+"updated_at": "2026-12-11T08:18+09:00",
 "items": [
+{
+"id": "sec-0001193125-26-493300",
+"date": "2026-12-10",
+"title": "4 임원·주요주주 지분 변동",
+"url": "https://www.sec.gov/Archives/edgar/data/1000228/000119312526493300/xslF345X06/ownership.xml",
+"source": "SEC",
+"company": "Henry Schein",
+"group": "해외경쟁사",
+"first_seen": "2026-12-11T08:18+09:00"
+},
+{
+"id": "sec-0001193125-26-493350",
+"date": "2026-12-10",
+"title": "3 임원·주요주주 최초 지분 보고",
+"url": "https://www.sec.gov/Archives/edgar/data/1097149/000119312526493350/xslF345X06/ownership.xml",
+"source": "SEC",
+"company": "Align Technology",
+"group": "해외경쟁사",
+"first_seen": "2026-12-11T08:18+09:00"
+},
 {
 "id": "sec-0001140361-26-047041",
 "date": "2026-12-04",
@@ -960,56 +980,6 @@
 "company": "레이",
 "group": "국내경쟁사",
 "first_seen": "2026-09-15"
-},
-{
-"id": "hkex-12330221",
-"date": "2026-09-11",
-"title": "[Circulars] Notification Letter to Non-registered Holder and Request Form",
-"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0911/2026091101737.pdf",
-"source": "HKEX",
-"company": "Angelalign",
-"group": "해외경쟁사",
-"first_seen": "2026-09-11"
-},
-{
-"id": "hkex-12330209",
-"date": "2026-09-11",
-"title": "[Proxy Forms] FORM OF PROXY FOR USE AT EXTRAORDINARY GENERAL MEETING",
-"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0911/2026091101725.pdf",
-"source": "HKEX",
-"company": "Angelalign",
-"group": "해외경쟁사",
-"first_seen": "2026-09-11"
-},
-{
-"id": "hkex-12330191",
-"date": "2026-09-11",
-"title": "[Announcements and Notices] NOTICE OF EXTRAORDINARY GENERAL MEETING",
-"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0911/2026091101707.pdf",
-"source": "HKEX",
-"company": "Angelalign",
-"group": "해외경쟁사",
-"first_seen": "2026-09-11"
-},
-{
-"id": "hkex-12330167",
-"date": "2026-09-11",
-"title": "[Circulars] (1) GRANT OF RSUS TO EXECUTIVE DIRECTORS UNDER THE POST-IPO RSU SCHEME&#x3b; AND (2) NOTICE OF EXTRAORDINARY GENERAL MEETING",
-"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0911/2026091101683.pdf",
-"source": "HKEX",
-"company": "Angelalign",
-"group": "해외경쟁사",
-"first_seen": "2026-09-11"
-},
-{
-"id": "hkex-12330109",
-"date": "2026-09-11",
-"title": "[Announcements and Notices] GRANT OF RESTRICTED SHARE UNITS UNDER THE POST-IPO RSU SCHEME",
-"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0911/2026091101515.pdf",
-"source": "HKEX",
-"company": "Angelalign",
-"group": "해외경쟁사",
-"first_seen": "2026-09-11"
 }
 ],
 "not_covered": [
