@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T10:02:01+09:00",
+  "updated_at": "2026-12-10T10:31:32+09:00",
   "companies": [
     {
       "code": "145720",
@@ -1098,44 +1098,1487 @@
       "name": "Envista",
       "unit": "백만 USD",
       "notes": {
-        "region": "SEC 원문(www.sec.gov)이 자동 접속을 차단해(Undeclared Automated Tool) 원문 표를 열 수 없었음. XBRL API(data.sec.gov)는 지역·부문 구분 값을 제공하지 않아 이번에는 비워 둠(공개 자료 없음으로 처리하지 않고 다음 갱신에서 재시도).",
-        "business": "SEC 원문(www.sec.gov)이 자동 접속을 차단해(Undeclared Automated Tool) 원문 표를 열 수 없었음. XBRL API(data.sec.gov)는 지역·부문 구분 값을 제공하지 않아 이번에는 비워 둠(공개 자료 없음으로 처리하지 않고 다음 갱신에서 재시도)."
+        "region": "원문 표 \"Revenue - Disaggregation by Revenue Type and Geographical Region\". 2025 Q4는 연간에서 1~3Q 누적을 뺀 값(computed). 2023 지역별은 2024 10-K 수치.",
+        "business": "두 보고 부문(Specialty Products & Technologies, Equipment & Consumables)의 매출. 2025 Q4는 연간 − 1~3Q 누적(computed)."
       },
-      "region": [],
-      "business": []
+      "region": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "북미",
+              "revenue": 1312.5
+            },
+            {
+              "name": "서유럽",
+              "revenue": 569.4
+            },
+            {
+              "name": "기타 선진시장",
+              "revenue": 127.3
+            },
+            {
+              "name": "신흥시장",
+              "revenue": 557.3
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707325000007/R110.htm"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "북미",
+              "revenue": 1305.3
+            },
+            {
+              "name": "서유럽",
+              "revenue": 546.0
+            },
+            {
+              "name": "기타 선진시장",
+              "revenue": 120.3
+            },
+            {
+              "name": "신흥시장",
+              "revenue": 539.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000011/R102.htm"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "북미",
+              "revenue": 1395.2
+            },
+            {
+              "name": "서유럽",
+              "revenue": 615.3
+            },
+            {
+              "name": "기타 선진시장",
+              "revenue": 122.8
+            },
+            {
+              "name": "신흥시장",
+              "revenue": 586.2
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000011/R102.htm"
+        },
+        {
+          "period": "2026 1~3Q",
+          "items": [
+            {
+              "name": "북미",
+              "revenue": 1089.7
+            },
+            {
+              "name": "서유럽",
+              "revenue": 493.0
+            },
+            {
+              "name": "기타 선진시장",
+              "revenue": 98.0
+            },
+            {
+              "name": "신흥시장",
+              "revenue": 446.8
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000087/R64.htm"
+        },
+        {
+          "period": "2025 Q1",
+          "items": [
+            {
+              "name": "북미",
+              "revenue": 324.4
+            },
+            {
+              "name": "서유럽",
+              "revenue": 143.3
+            },
+            {
+              "name": "기타 선진시장",
+              "revenue": 30.4
+            },
+            {
+              "name": "신흥시장",
+              "revenue": 118.8
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707325000028/R64.htm"
+        },
+        {
+          "period": "2025 Q2",
+          "items": [
+            {
+              "name": "북미",
+              "revenue": 347.9
+            },
+            {
+              "name": "서유럽",
+              "revenue": 154.1
+            },
+            {
+              "name": "기타 선진시장",
+              "revenue": 29.7
+            },
+            {
+              "name": "신흥시장",
+              "revenue": 150.4
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707325000044/R64.htm"
+        },
+        {
+          "period": "2025 Q3",
+          "items": [
+            {
+              "name": "북미",
+              "revenue": 348.1
+            },
+            {
+              "name": "서유럽",
+              "revenue": 139.1
+            },
+            {
+              "name": "기타 선진시장",
+              "revenue": 30.7
+            },
+            {
+              "name": "신흥시장",
+              "revenue": 152.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707325000058/R63.htm"
+        },
+        {
+          "period": "2025 Q4",
+          "items": [
+            {
+              "name": "북미",
+              "revenue": 374.8
+            },
+            {
+              "name": "서유럽",
+              "revenue": 178.8
+            },
+            {
+              "name": "기타 선진시장",
+              "revenue": 32.0
+            },
+            {
+              "name": "신흥시장",
+              "revenue": 165.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000011/R102.htm",
+          "computed": true
+        },
+        {
+          "period": "2026 Q1",
+          "items": [
+            {
+              "name": "북미",
+              "revenue": 364.2
+            },
+            {
+              "name": "서유럽",
+              "revenue": 184.8
+            },
+            {
+              "name": "기타 선진시장",
+              "revenue": 31.5
+            },
+            {
+              "name": "신흥시장",
+              "revenue": 125.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000042/R66.htm"
+        },
+        {
+          "period": "2026 Q2",
+          "items": [
+            {
+              "name": "북미",
+              "revenue": 364.7
+            },
+            {
+              "name": "서유럽",
+              "revenue": 165.3
+            },
+            {
+              "name": "기타 선진시장",
+              "revenue": 34.5
+            },
+            {
+              "name": "신흥시장",
+              "revenue": 166.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000066/R64.htm"
+        },
+        {
+          "period": "2026 Q3",
+          "items": [
+            {
+              "name": "북미",
+              "revenue": 360.7
+            },
+            {
+              "name": "서유럽",
+              "revenue": 142.9
+            },
+            {
+              "name": "기타 선진시장",
+              "revenue": 32.1
+            },
+            {
+              "name": "신흥시장",
+              "revenue": 155.8
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000087/R64.htm"
+        }
+      ],
+      "business": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "전문제품·기술(Specialty Products & Technologies)",
+              "revenue": 1642.4
+            },
+            {
+              "name": "장비·소모품(Equipment & Consumables)",
+              "revenue": 924.1
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707325000007/R110.htm"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "전문제품·기술(Specialty Products & Technologies)",
+              "revenue": 1616.4
+            },
+            {
+              "name": "장비·소모품(Equipment & Consumables)",
+              "revenue": 894.2
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000011/R102.htm"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "전문제품·기술(Specialty Products & Technologies)",
+              "revenue": 1752.8
+            },
+            {
+              "name": "장비·소모품(Equipment & Consumables)",
+              "revenue": 966.7
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000011/R102.htm"
+        },
+        {
+          "period": "2026 1~3Q",
+          "items": [
+            {
+              "name": "전문제품·기술(Specialty Products & Technologies)",
+              "revenue": 1372.5
+            },
+            {
+              "name": "장비·소모품(Equipment & Consumables)",
+              "revenue": 755.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000087/R64.htm"
+        },
+        {
+          "period": "2025 Q1",
+          "items": [
+            {
+              "name": "전문제품·기술(Specialty Products & Technologies)",
+              "revenue": 400.3
+            },
+            {
+              "name": "장비·소모품(Equipment & Consumables)",
+              "revenue": 216.6
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707325000028/R64.htm"
+        },
+        {
+          "period": "2025 Q2",
+          "items": [
+            {
+              "name": "전문제품·기술(Specialty Products & Technologies)",
+              "revenue": 445.1
+            },
+            {
+              "name": "장비·소모품(Equipment & Consumables)",
+              "revenue": 237.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707325000044/R64.htm"
+        },
+        {
+          "period": "2025 Q3",
+          "items": [
+            {
+              "name": "전문제품·기술(Specialty Products & Technologies)",
+              "revenue": 431.5
+            },
+            {
+              "name": "장비·소모품(Equipment & Consumables)",
+              "revenue": 238.4
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707325000058/R63.htm"
+        },
+        {
+          "period": "2025 Q4",
+          "items": [
+            {
+              "name": "전문제품·기술(Specialty Products & Technologies)",
+              "revenue": 475.9
+            },
+            {
+              "name": "장비·소모품(Equipment & Consumables)",
+              "revenue": 274.7
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000011/R102.htm",
+          "computed": true
+        },
+        {
+          "period": "2026 Q1",
+          "items": [
+            {
+              "name": "전문제품·기술(Specialty Products & Technologies)",
+              "revenue": 457.8
+            },
+            {
+              "name": "장비·소모품(Equipment & Consumables)",
+              "revenue": 247.7
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000042/R66.htm"
+        },
+        {
+          "period": "2026 Q2",
+          "items": [
+            {
+              "name": "전문제품·기술(Specialty Products & Technologies)",
+              "revenue": 471.0
+            },
+            {
+              "name": "장비·소모품(Equipment & Consumables)",
+              "revenue": 259.5
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000066/R64.htm"
+        },
+        {
+          "period": "2026 Q3",
+          "items": [
+            {
+              "name": "전문제품·기술(Specialty Products & Technologies)",
+              "revenue": 443.7
+            },
+            {
+              "name": "장비·소모품(Equipment & Consumables)",
+              "revenue": 247.8
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000087/R64.htm"
+        }
+      ]
     },
     {
       "code": "XRAY",
       "name": "Dentsply Sirona",
       "unit": "백만 USD",
       "notes": {
-        "region": "SEC 원문(www.sec.gov)이 자동 접속을 차단해(Undeclared Automated Tool) 원문 표를 열 수 없었음. XBRL API(data.sec.gov)는 지역·부문 구분 값을 제공하지 않아 이번에는 비워 둠(공개 자료 없음으로 처리하지 않고 다음 갱신에서 재시도).",
-        "business": "SEC 원문(www.sec.gov)이 자동 접속을 차단해(Undeclared Automated Tool) 원문 표를 열 수 없었음. XBRL API(data.sec.gov)는 지역·부문 구분 값을 제공하지 않아 이번에는 비워 둠(공개 자료 없음으로 처리하지 않고 다음 갱신에서 재시도)."
+        "region": "2025년 연간·분기는 미국/유럽/기타 지역(Rest of World) 구분, 2026년 분기·누적은 보고서의 지역 구분이 아메리카/EMEA/APAC로 바뀌어 그대로 표기(두 구분은 비교 불가). 2025 Q4는 연간 − 1~3Q 누적(computed).",
+        "business": "보고 부문 4개(Connected Technology Solutions 등)의 순매출. 2025 Q4는 연간 − 1~3Q 누적(computed)."
       },
-      "region": [],
-      "business": []
+      "region": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "미국",
+              "revenue": 1437.0
+            },
+            {
+              "name": "유럽",
+              "revenue": 1550.0
+            },
+            {
+              "name": "기타 지역(Rest of World)",
+              "revenue": 978.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/R64.htm"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "미국",
+              "revenue": 1348.0
+            },
+            {
+              "name": "유럽",
+              "revenue": 1518.0
+            },
+            {
+              "name": "기타 지역(Rest of World)",
+              "revenue": 927.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/R64.htm"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "미국",
+              "revenue": 1182.0
+            },
+            {
+              "name": "유럽",
+              "revenue": 1576.0
+            },
+            {
+              "name": "기타 지역(Rest of World)",
+              "revenue": 922.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/R64.htm"
+        },
+        {
+          "period": "2026 1~3Q",
+          "items": [
+            {
+              "name": "아메리카",
+              "revenue": 965.0
+            },
+            {
+              "name": "EMEA",
+              "revenue": 1284.0
+            },
+            {
+              "name": "APAC",
+              "revenue": 365.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000287/R39.htm"
+        },
+        {
+          "period": "2025 Q1",
+          "items": [
+            {
+              "name": "미국",
+              "revenue": 302.0
+            },
+            {
+              "name": "유럽",
+              "revenue": 362.0
+            },
+            {
+              "name": "기타 지역(Rest of World)",
+              "revenue": 215.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847925000056/R38.htm"
+        },
+        {
+          "period": "2025 Q2",
+          "items": [
+            {
+              "name": "미국",
+              "revenue": 293.0
+            },
+            {
+              "name": "유럽",
+              "revenue": 404.0
+            },
+            {
+              "name": "기타 지역(Rest of World)",
+              "revenue": 239.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847925000155/R37.htm"
+        },
+        {
+          "period": "2025 Q3",
+          "items": [
+            {
+              "name": "미국",
+              "revenue": 291.0
+            },
+            {
+              "name": "유럽",
+              "revenue": 382.0
+            },
+            {
+              "name": "기타 지역(Rest of World)",
+              "revenue": 231.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847925000257/R37.htm"
+        },
+        {
+          "period": "2025 Q4",
+          "items": [
+            {
+              "name": "미국",
+              "revenue": 296.0
+            },
+            {
+              "name": "유럽",
+              "revenue": 428.0
+            },
+            {
+              "name": "기타 지역(Rest of World)",
+              "revenue": 237.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/R64.htm",
+          "computed": true
+        },
+        {
+          "period": "2026 Q1",
+          "items": [
+            {
+              "name": "아메리카",
+              "revenue": 330.0
+            },
+            {
+              "name": "EMEA",
+              "revenue": 435.0
+            },
+            {
+              "name": "APAC",
+              "revenue": 115.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000149/R37.htm"
+        },
+        {
+          "period": "2026 Q2",
+          "items": [
+            {
+              "name": "아메리카",
+              "revenue": 316.0
+            },
+            {
+              "name": "EMEA",
+              "revenue": 452.0
+            },
+            {
+              "name": "APAC",
+              "revenue": 130.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000255/R37.htm"
+        },
+        {
+          "period": "2026 Q3",
+          "items": [
+            {
+              "name": "아메리카",
+              "revenue": 319.0
+            },
+            {
+              "name": "EMEA",
+              "revenue": 397.0
+            },
+            {
+              "name": "APAC",
+              "revenue": 120.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000287/R39.htm"
+        }
+      ],
+      "business": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "커넥티드 테크놀로지 솔루션",
+              "revenue": 1169.0
+            },
+            {
+              "name": "에센셜 덴탈 솔루션",
+              "revenue": 1468.0
+            },
+            {
+              "name": "교정·임플란트 솔루션",
+              "revenue": 1040.0
+            },
+            {
+              "name": "웰스펙트 헬스케어",
+              "revenue": 288.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/R63.htm"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "커넥티드 테크놀로지 솔루션",
+              "revenue": 1062.0
+            },
+            {
+              "name": "에센셜 덴탈 솔루션",
+              "revenue": 1454.0
+            },
+            {
+              "name": "교정·임플란트 솔루션",
+              "revenue": 973.0
+            },
+            {
+              "name": "웰스펙트 헬스케어",
+              "revenue": 304.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/R63.htm"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "커넥티드 테크놀로지 솔루션",
+              "revenue": 1036.0
+            },
+            {
+              "name": "에센셜 덴탈 솔루션",
+              "revenue": 1469.0
+            },
+            {
+              "name": "교정·임플란트 솔루션",
+              "revenue": 850.0
+            },
+            {
+              "name": "웰스펙트 헬스케어",
+              "revenue": 325.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/R63.htm"
+        },
+        {
+          "period": "2026 1~3Q",
+          "items": [
+            {
+              "name": "커넥티드 테크놀로지 솔루션",
+              "revenue": 715.0
+            },
+            {
+              "name": "에센셜 덴탈 솔루션",
+              "revenue": 1069.0
+            },
+            {
+              "name": "교정·임플란트 솔루션",
+              "revenue": 567.0
+            },
+            {
+              "name": "웰스펙트 헬스케어",
+              "revenue": 263.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000287/R38.htm"
+        },
+        {
+          "period": "2025 Q1",
+          "items": [
+            {
+              "name": "커넥티드 테크놀로지 솔루션",
+              "revenue": 235.0
+            },
+            {
+              "name": "에센셜 덴탈 솔루션",
+              "revenue": 353.0
+            },
+            {
+              "name": "교정·임플란트 솔루션",
+              "revenue": 217.0
+            },
+            {
+              "name": "웰스펙트 헬스케어",
+              "revenue": 74.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847925000056/R37.htm"
+        },
+        {
+          "period": "2025 Q2",
+          "items": [
+            {
+              "name": "커넥티드 테크놀로지 솔루션",
+              "revenue": 243.0
+            },
+            {
+              "name": "에센셜 덴탈 솔루션",
+              "revenue": 387.0
+            },
+            {
+              "name": "교정·임플란트 솔루션",
+              "revenue": 226.0
+            },
+            {
+              "name": "웰스펙트 헬스케어",
+              "revenue": 80.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847925000155/R36.htm"
+        },
+        {
+          "period": "2025 Q3",
+          "items": [
+            {
+              "name": "커넥티드 테크놀로지 솔루션",
+              "revenue": 259.0
+            },
+            {
+              "name": "에센셜 덴탈 솔루션",
+              "revenue": 357.0
+            },
+            {
+              "name": "교정·임플란트 솔루션",
+              "revenue": 205.0
+            },
+            {
+              "name": "웰스펙트 헬스케어",
+              "revenue": 83.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847925000257/R36.htm"
+        },
+        {
+          "period": "2025 Q4",
+          "items": [
+            {
+              "name": "커넥티드 테크놀로지 솔루션",
+              "revenue": 299.0
+            },
+            {
+              "name": "에센셜 덴탈 솔루션",
+              "revenue": 372.0
+            },
+            {
+              "name": "교정·임플란트 솔루션",
+              "revenue": 202.0
+            },
+            {
+              "name": "웰스펙트 헬스케어",
+              "revenue": 88.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/R63.htm",
+          "computed": true
+        },
+        {
+          "period": "2026 Q1",
+          "items": [
+            {
+              "name": "커넥티드 테크놀로지 솔루션",
+              "revenue": 246.0
+            },
+            {
+              "name": "에센셜 덴탈 솔루션",
+              "revenue": 350.0
+            },
+            {
+              "name": "교정·임플란트 솔루션",
+              "revenue": 199.0
+            },
+            {
+              "name": "웰스펙트 헬스케어",
+              "revenue": 85.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000149/R36.htm"
+        },
+        {
+          "period": "2026 Q2",
+          "items": [
+            {
+              "name": "커넥티드 테크놀로지 솔루션",
+              "revenue": 239.0
+            },
+            {
+              "name": "에센셜 덴탈 솔루션",
+              "revenue": 376.0
+            },
+            {
+              "name": "교정·임플란트 솔루션",
+              "revenue": 197.0
+            },
+            {
+              "name": "웰스펙트 헬스케어",
+              "revenue": 86.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000255/R36.htm"
+        },
+        {
+          "period": "2026 Q3",
+          "items": [
+            {
+              "name": "커넥티드 테크놀로지 솔루션",
+              "revenue": 230.0
+            },
+            {
+              "name": "에센셜 덴탈 솔루션",
+              "revenue": 343.0
+            },
+            {
+              "name": "교정·임플란트 솔루션",
+              "revenue": 171.0
+            },
+            {
+              "name": "웰스펙트 헬스케어",
+              "revenue": 92.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000287/R38.htm"
+        }
+      ]
     },
     {
       "code": "HSIC",
       "name": "Henry Schein",
       "unit": "백만 USD",
       "notes": {
-        "region": "SEC 원문(www.sec.gov)이 자동 접속을 차단해(Undeclared Automated Tool) 원문 표를 열 수 없었음. XBRL API(data.sec.gov)는 지역·부문 구분 값을 제공하지 않아 이번에는 비워 둠(공개 자료 없음으로 처리하지 않고 다음 갱신에서 재시도).",
-        "business": "SEC 원문(www.sec.gov)이 자동 접속을 차단해(Undeclared Automated Tool) 원문 표를 열 수 없었음. XBRL API(data.sec.gov)는 지역·부문 구분 값을 제공하지 않아 이번에는 비워 둠(공개 자료 없음으로 처리하지 않고 다음 갱신에서 재시도)."
+        "region": "지역별(미국/기타)은 10-K 연간 표에만 있고 10-Q(분기·누적)에는 공시 자료 없어 연간만 기재. 1~3Q·분기 지역별은 공개 자료 없음.",
+        "business": "세 보고 부문의 외부 고객 대상 순매출(합계 = 연결 순매출). 부문 간 내부거래 포함 값과 하위 품목(Global Dental 등)은 넣지 않음. 2025 Q4는 연간 − 1~3Q 누적(computed)."
       },
-      "region": [],
-      "business": []
+      "region": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "미국",
+              "revenue": 8662.0
+            },
+            {
+              "name": "미국 외(Other)",
+              "revenue": 3677.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000013/R66.htm"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "미국",
+              "revenue": 8825.0
+            },
+            {
+              "name": "미국 외(Other)",
+              "revenue": 3848.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000013/R66.htm"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "미국",
+              "revenue": 9096.0
+            },
+            {
+              "name": "미국 외(Other)",
+              "revenue": 4088.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000013/R66.htm"
+        }
+      ],
+      "business": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "글로벌 유통·부가서비스(Global Distribution and Value-Added Services)",
+              "revenue": 10525.0
+            },
+            {
+              "name": "글로벌 전문제품(Global Specialty Products)",
+              "revenue": 1212.0
+            },
+            {
+              "name": "글로벌 기술(Global Technology)",
+              "revenue": 602.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000013/R62.htm"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "글로벌 유통·부가서비스(Global Distribution and Value-Added Services)",
+              "revenue": 10729.0
+            },
+            {
+              "name": "글로벌 전문제품(Global Specialty Products)",
+              "revenue": 1314.0
+            },
+            {
+              "name": "글로벌 기술(Global Technology)",
+              "revenue": 630.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000013/R62.htm"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "글로벌 유통·부가서비스(Global Distribution and Value-Added Services)",
+              "revenue": 11120.0
+            },
+            {
+              "name": "글로벌 전문제품(Global Specialty Products)",
+              "revenue": 1389.0
+            },
+            {
+              "name": "글로벌 기술(Global Technology)",
+              "revenue": 675.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000013/R62.htm"
+        },
+        {
+          "period": "2026 1~3Q",
+          "items": [
+            {
+              "name": "글로벌 유통·부가서비스(Global Distribution and Value-Added Services)",
+              "revenue": 8681.0
+            },
+            {
+              "name": "글로벌 전문제품(Global Specialty Products)",
+              "revenue": 1081.0
+            },
+            {
+              "name": "글로벌 기술(Global Technology)",
+              "revenue": 535.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000062/R41.htm"
+        },
+        {
+          "period": "2025 Q1",
+          "items": [
+            {
+              "name": "글로벌 유통·부가서비스(Global Distribution and Value-Added Services)",
+              "revenue": 2672.0
+            },
+            {
+              "name": "글로벌 전문제품(Global Specialty Products)",
+              "revenue": 334.0
+            },
+            {
+              "name": "글로벌 기술(Global Technology)",
+              "revenue": 162.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022825000025/R43.htm"
+        },
+        {
+          "period": "2025 Q2",
+          "items": [
+            {
+              "name": "글로벌 유통·부가서비스(Global Distribution and Value-Added Services)",
+              "revenue": 2727.0
+            },
+            {
+              "name": "글로벌 전문제품(Global Specialty Products)",
+              "revenue": 346.0
+            },
+            {
+              "name": "글로벌 기술(Global Technology)",
+              "revenue": 167.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022825000045/R43.htm"
+        },
+        {
+          "period": "2025 Q3",
+          "items": [
+            {
+              "name": "글로벌 유통·부가서비스(Global Distribution and Value-Added Services)",
+              "revenue": 2835.0
+            },
+            {
+              "name": "글로벌 전문제품(Global Specialty Products)",
+              "revenue": 331.0
+            },
+            {
+              "name": "글로벌 기술(Global Technology)",
+              "revenue": 173.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022825000066/R44.htm"
+        },
+        {
+          "period": "2025 Q4",
+          "items": [
+            {
+              "name": "글로벌 유통·부가서비스(Global Distribution and Value-Added Services)",
+              "revenue": 2886.0
+            },
+            {
+              "name": "글로벌 전문제품(Global Specialty Products)",
+              "revenue": 378.0
+            },
+            {
+              "name": "글로벌 기술(Global Technology)",
+              "revenue": 173.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000013/R62.htm",
+          "computed": true
+        },
+        {
+          "period": "2026 Q1",
+          "items": [
+            {
+              "name": "글로벌 유통·부가서비스(Global Distribution and Value-Added Services)",
+              "revenue": 2836.0
+            },
+            {
+              "name": "글로벌 전문제품(Global Specialty Products)",
+              "revenue": 359.0
+            },
+            {
+              "name": "글로벌 기술(Global Technology)",
+              "revenue": 173.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000024/R41.htm"
+        },
+        {
+          "period": "2026 Q2",
+          "items": [
+            {
+              "name": "글로벌 유통·부가서비스(Global Distribution and Value-Added Services)",
+              "revenue": 2905.0
+            },
+            {
+              "name": "글로벌 전문제품(Global Specialty Products)",
+              "revenue": 372.0
+            },
+            {
+              "name": "글로벌 기술(Global Technology)",
+              "revenue": 181.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000045/R41.htm"
+        },
+        {
+          "period": "2026 Q3",
+          "items": [
+            {
+              "name": "글로벌 유통·부가서비스(Global Distribution and Value-Added Services)",
+              "revenue": 2940.0
+            },
+            {
+              "name": "글로벌 전문제품(Global Specialty Products)",
+              "revenue": 350.0
+            },
+            {
+              "name": "글로벌 기술(Global Technology)",
+              "revenue": 181.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000062/R41.htm"
+        }
+      ]
     },
     {
       "code": "ALGN",
       "name": "Align Technology",
       "unit": "백만 USD",
       "notes": {
-        "region": "SEC 원문(www.sec.gov)이 자동 접속을 차단해(Undeclared Automated Tool) 원문 표를 열 수 없었음. XBRL API(data.sec.gov)는 지역·부문 구분 값을 제공하지 않아 이번에는 비워 둠(공개 자료 없음으로 처리하지 않고 다음 갱신에서 재시도).",
-        "business": "SEC 원문(www.sec.gov)이 자동 접속을 차단해(Undeclared Automated Tool) 원문 표를 열 수 없었음. XBRL API(data.sec.gov)는 지역·부문 구분 값을 제공하지 않아 이번에는 비워 둠(공개 자료 없음으로 처리하지 않고 다음 갱신에서 재시도)."
+        "region": "보고서 표기 지역 구분(U.S., Switzerland, Other International). 천 USD를 백만 USD로 환산. 2025 Q4는 연간 − 1~3Q 누적(computed).",
+        "business": "보고 부문 Clear Aligner / Systems and Services 순매출. 천 USD를 백만 USD로 환산. 2025 Q4는 연간 − 1~3Q 누적(computed)."
       },
-      "region": [],
-      "business": []
+      "region": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "미국",
+              "revenue": 1665.9
+            },
+            {
+              "name": "스위스",
+              "revenue": 1168.3
+            },
+            {
+              "name": "기타 해외",
+              "revenue": 1028.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000014/R97.htm"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "미국",
+              "revenue": 1695.7
+            },
+            {
+              "name": "스위스",
+              "revenue": 983.6
+            },
+            {
+              "name": "기타 해외",
+              "revenue": 1319.7
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000014/R97.htm"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "미국",
+              "revenue": 1661.2
+            },
+            {
+              "name": "스위스",
+              "revenue": 920.6
+            },
+            {
+              "name": "기타 해외",
+              "revenue": 1453.2
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000014/R97.htm"
+        },
+        {
+          "period": "2026 1~3Q",
+          "items": [
+            {
+              "name": "미국",
+              "revenue": 1183.9
+            },
+            {
+              "name": "스위스",
+              "revenue": 714.3
+            },
+            {
+              "name": "기타 해외",
+              "revenue": 1212.8
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000081/R73.htm"
+        },
+        {
+          "period": "2025 Q1",
+          "items": [
+            {
+              "name": "미국",
+              "revenue": 423.3
+            },
+            {
+              "name": "스위스",
+              "revenue": 224.1
+            },
+            {
+              "name": "기타 해외",
+              "revenue": 331.8
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714925000034/R70.htm"
+        },
+        {
+          "period": "2025 Q2",
+          "items": [
+            {
+              "name": "미국",
+              "revenue": 422.8
+            },
+            {
+              "name": "스위스",
+              "revenue": 235.2
+            },
+            {
+              "name": "기타 해외",
+              "revenue": 354.4
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714925000064/R69.htm"
+        },
+        {
+          "period": "2025 Q3",
+          "items": [
+            {
+              "name": "미국",
+              "revenue": 410.6
+            },
+            {
+              "name": "스위스",
+              "revenue": 210.8
+            },
+            {
+              "name": "기타 해외",
+              "revenue": 374.3
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714925000079/R71.htm"
+        },
+        {
+          "period": "2025 Q4",
+          "items": [
+            {
+              "name": "미국",
+              "revenue": 404.5
+            },
+            {
+              "name": "스위스",
+              "revenue": 250.4
+            },
+            {
+              "name": "기타 해외",
+              "revenue": 392.7
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000014/R97.htm",
+          "computed": true
+        },
+        {
+          "period": "2026 Q1",
+          "items": [
+            {
+              "name": "미국",
+              "revenue": 404.5
+            },
+            {
+              "name": "스위스",
+              "revenue": 245.1
+            },
+            {
+              "name": "기타 해외",
+              "revenue": 390.5
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000040/R66.htm"
+        },
+        {
+          "period": "2026 Q2",
+          "items": [
+            {
+              "name": "미국",
+              "revenue": 395.2
+            },
+            {
+              "name": "스위스",
+              "revenue": 248.6
+            },
+            {
+              "name": "기타 해외",
+              "revenue": 412.4
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000060/R66.htm"
+        },
+        {
+          "period": "2026 Q3",
+          "items": [
+            {
+              "name": "미국",
+              "revenue": 384.3
+            },
+            {
+              "name": "스위스",
+              "revenue": 220.5
+            },
+            {
+              "name": "기타 해외",
+              "revenue": 410.0
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000081/R73.htm"
+        }
+      ],
+      "business": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "클리어 얼라이너",
+              "revenue": 3199.3
+            },
+            {
+              "name": "시스템·서비스",
+              "revenue": 662.9
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000014/R94.htm"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "클리어 얼라이너",
+              "revenue": 3230.1
+            },
+            {
+              "name": "시스템·서비스",
+              "revenue": 768.9
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000014/R94.htm"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "클리어 얼라이너",
+              "revenue": 3245.4
+            },
+            {
+              "name": "시스템·서비스",
+              "revenue": 789.6
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000014/R94.htm"
+        },
+        {
+          "period": "2026 1~3Q",
+          "items": [
+            {
+              "name": "클리어 얼라이너",
+              "revenue": 2566.2
+            },
+            {
+              "name": "시스템·서비스",
+              "revenue": 544.9
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000081/R70.htm"
+        },
+        {
+          "period": "2025 Q1",
+          "items": [
+            {
+              "name": "클리어 얼라이너",
+              "revenue": 796.8
+            },
+            {
+              "name": "시스템·서비스",
+              "revenue": 182.4
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714925000034/R67.htm"
+        },
+        {
+          "period": "2025 Q2",
+          "items": [
+            {
+              "name": "클리어 얼라이너",
+              "revenue": 804.6
+            },
+            {
+              "name": "시스템·서비스",
+              "revenue": 207.8
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714925000064/R66.htm"
+        },
+        {
+          "period": "2025 Q3",
+          "items": [
+            {
+              "name": "클리어 얼라이너",
+              "revenue": 805.8
+            },
+            {
+              "name": "시스템·서비스",
+              "revenue": 189.9
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714925000079/R68.htm"
+        },
+        {
+          "period": "2025 Q4",
+          "items": [
+            {
+              "name": "클리어 얼라이너",
+              "revenue": 838.1
+            },
+            {
+              "name": "시스템·서비스",
+              "revenue": 209.4
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000014/R94.htm",
+          "computed": true
+        },
+        {
+          "period": "2026 Q1",
+          "items": [
+            {
+              "name": "클리어 얼라이너",
+              "revenue": 856.0
+            },
+            {
+              "name": "시스템·서비스",
+              "revenue": 184.1
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000040/R63.htm"
+        },
+        {
+          "period": "2026 Q2",
+          "items": [
+            {
+              "name": "클리어 얼라이너",
+              "revenue": 870.9
+            },
+            {
+              "name": "시스템·서비스",
+              "revenue": 185.3
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000060/R63.htm"
+        },
+        {
+          "period": "2026 Q3",
+          "items": [
+            {
+              "name": "클리어 얼라이너",
+              "revenue": 839.3
+            },
+            {
+              "name": "시스템·서비스",
+              "revenue": 175.5
+            }
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000081/R70.htm"
+        }
+      ]
     },
     {
       "code": "6699.HK",
