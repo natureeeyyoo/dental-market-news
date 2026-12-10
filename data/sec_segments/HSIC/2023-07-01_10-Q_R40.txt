@@ -1,0 +1,87 @@
+source_url: https://www.sec.gov/Archives/edgar/data/1000228/000100022823000043/R40.htm
+form: 10-Q
+report_date: 2023-07-01
+title: Segment Data (Details)
+
+Segment Data (Details) $ in Millions | 3 Months Ended | 6 Months Ended
+Jul. 01, 2023 USD ($) countries | Jun. 25, 2022 USD ($) | Jul. 01, 2023 USD ($) segments countries | Jun. 25, 2022 USD ($)
+Segment Data [Abstract]
+Number of reportable segments | segments | 2
+Segment Reporting Information [Line Items]
+Net sales | $ 3,100 | $ 3,030 | $ 6,160 | $ 6,209
+Operating income | 201 | 220 | 376 | 464
+Health Care Distribution [Member]
+Segment Reporting Information [Line Items]
+Net sales | 2,907 | 2,849 | 5,776 | 5,849
+Operating income | $ 166 | 189 | $ 311 | 400
+Number of countries served globally | countries | 33 | 33
+Health Care Distribution [Member] | Dental [Member]
+Segment Reporting Information [Line Items]
+Net sales | $ 1,957 | 1,853 | $ 3,855 | 3,681
+Health Care Distribution [Member] | Medical [Member]
+Segment Reporting Information [Line Items]
+Net sales | 950 | 996 | 1,921 | 2,168
+Technology and Value-Added Services [Member]
+Segment Reporting Information [Line Items]
+Net sales | 193 | 181 | 384 | 360
+Operating income | $ 35 | $ 31 | $ 65 | $ 64
+X
+- Definition The number of countries in which the entity operates as of balance sheet date. + References No definition available. + Details Name: | us-gaap_NumberOfCountriesInWhichEntityOperates
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:integerItemType
+Balance Type: | na
+Period Type: | instant
+X
+- Definition Number of segments reported by the entity. A reportable segment is a component of an entity for which there is an accounting requirement to report separate financial information on that component in the entity's financial statements. + References Reference 1: http://www.xbrl.org/2009/role/commonPracticeRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 18 -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e8672-108599 + Details Name: | us-gaap_NumberOfReportableSegments
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:integerItemType
+Balance Type: | na
+Period Type: | duration
+X
+- Definition The net result for the period of deducting operating expenses from operating revenues. + References Reference 1: http://www.xbrl.org/2003/role/exampleRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 31 -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e8924-108599 Reference 2: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 30 -Subparagraph (b) -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e8906-108599 Reference 3: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 32 -Subparagraph (c) -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e8933-108599 Reference 4: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 32 -Subparagraph (f) -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e8933-108599 Reference 5: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 22 -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e8736-108599 + Details Name: | us-gaap_OperatingIncomeLoss
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | credit
+Period Type: | duration
+X
+- Definition Amount, excluding tax collected from customer, of revenue from satisfaction of performance obligation by transferring promised good or service to customer. Tax collected from customer is tax assessed by governmental authority that is both imposed on and concurrent with specific revenue-producing transaction, including, but not limited to, sales, use, value added and excise. + References Reference 1: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 30 -Subparagraph (a) -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e8906-108599 Reference 2: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 40 -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e9031-108599 Reference 3: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 41 -Subparagraph (a) -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e9038-108599 Reference 4: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 32 -Subparagraph (b) -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e8933-108599 Reference 5: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 32 -Subparagraph (a) -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e8933-108599 Reference 6: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 606 -SubTopic 10 -Section 50 -Paragraph 4 -Subparagraph (a) -URI https://asc.fasb.org/extlink&oid=126920106&loc=SL49130543-203045 Reference 7: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 22 -Subparagraph (b) -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e8736-108599 Reference 8: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 22 -Subparagraph (a) -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e8736-108599 Reference 9: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 42 -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e9054-108599 Reference 10: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 606 -SubTopic 10 -Section 50 -Paragraph 5 -URI https://asc.fasb.org/extlink&oid=126920106&loc=SL49130545-203045 Reference 11: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 924 -SubTopic 10 -Section S99 -Paragraph 1 -Subparagraph (SAB Topic 11.L) -URI https://asc.fasb.org/extlink&oid=6472922&loc=d3e499488-122856 + Details Name: | us-gaap_RevenueFromContractWithCustomerExcludingAssessedTax
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | credit
+Period Type: | duration
+X
+- References No definition available. + Details Name: | us-gaap_SegmentReportingAbstract
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:stringItemType
+Balance Type: | na
+Period Type: | duration
+X
+- Definition Line items represent financial concepts included in a table. These concepts are used to disclose reportable information associated with domain members defined in one or many axes to the table. + References No definition available. + Details Name: | us-gaap_SegmentReportingInformationLineItems
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:stringItemType
+Balance Type: | na
+Period Type: | duration
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=hsic_HealthCareDistributionMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_SubsegmentsAxis=hsic_DentalMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_SubsegmentsAxis=hsic_MedicalMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=hsic_TechnologyAndValueAddedServicesMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:

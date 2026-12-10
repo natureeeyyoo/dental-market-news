@@ -1,0 +1,39 @@
+source_url: https://www.sec.gov/Archives/edgar/data/818479/000081847923000034/R44.htm
+form: 10-Q
+report_date: 2023-03-31
+title: SEGMENT INFORMATION - THIRD PARTY NET SALES (Details)
+
+SEGMENT INFORMATION - THIRD PARTY NET SALES (Details) - USD ($) $ in Millions | 3 Months Ended
+Mar. 31, 2023 | Mar. 31, 2022
+Revenue, Major Customer [Line Items]
+Net sales | $ 978 | $ 969
+Technologies & Equipment
+Revenue, Major Customer [Line Items]
+Net sales | 548 | 565
+Consumables
+Revenue, Major Customer [Line Items]
+Net sales | $ 430 | $ 404
+X
+- Definition Line items represent financial concepts included in a table. These concepts are used to disclose reportable information associated with domain members defined in one or many axes to the table. + References No definition available. + Details Name: | us-gaap_EntityWideRevenueMajorCustomerLineItems
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:stringItemType
+Balance Type: | na
+Period Type: | duration
+X
+- Definition Amount, excluding tax collected from customer, of revenue from satisfaction of performance obligation by transferring promised good or service to customer. Tax collected from customer is tax assessed by governmental authority that is both imposed on and concurrent with specific revenue-producing transaction, including, but not limited to, sales, use, value added and excise. + References Reference 1: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 30 -Subparagraph (a) -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e8906-108599 Reference 2: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 40 -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e9031-108599 Reference 3: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 41 -Subparagraph (a) -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e9038-108599 Reference 4: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 32 -Subparagraph (b) -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e8933-108599 Reference 5: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 32 -Subparagraph (a) -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e8933-108599 Reference 6: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 606 -SubTopic 10 -Section 50 -Paragraph 4 -Subparagraph (a) -URI https://asc.fasb.org/extlink&oid=126920106&loc=SL49130543-203045 Reference 7: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 22 -Subparagraph (b) -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e8736-108599 Reference 8: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 22 -Subparagraph (a) -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e8736-108599 Reference 9: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 42 -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e9054-108599 Reference 10: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 606 -SubTopic 10 -Section 50 -Paragraph 5 -URI https://asc.fasb.org/extlink&oid=126920106&loc=SL49130545-203045 Reference 11: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 924 -SubTopic 10 -Section S99 -Paragraph 1 -Subparagraph (SAB Topic 11.L) -URI https://asc.fasb.org/extlink&oid=6472922&loc=d3e499488-122856 + Details Name: | us-gaap_RevenueFromContractWithCustomerExcludingAssessedTax
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | credit
+Period Type: | duration
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=xray_TechnologiesAndEquipmentSegmentMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=xray_ConsumablesSegmentMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:

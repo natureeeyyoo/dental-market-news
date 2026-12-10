@@ -1,0 +1,48 @@
+source_url: https://www.sec.gov/Archives/edgar/data/1097149/000109714924000060/R69.htm
+form: 10-Q
+report_date: 2024-09-30
+title: Segments and Geographical Information - Net Revenues by Geographic Area (Details)
+
+Segments and Geographical Information - Net Revenues by Geographic Area (Details) - USD ($) $ in Thousands | 3 Months Ended | 9 Months Ended
+Sep. 30, 2024 | Sep. 30, 2023 | Sep. 30, 2024 | Sep. 30, 2023
+Segment Reporting Information [Line Items]
+Net revenues | $ 977,872 | $ 960,214 | $ 3,003,793 | $ 2,905,534
+U.S.
+Segment Reporting Information [Line Items]
+Net revenues | 421,204 | 421,272 | 1,291,838 | 1,262,008
+Switzerland
+Segment Reporting Information [Line Items]
+Net revenues | 216,638 | 259,587 | 739,342 | 913,724
+Other International
+Segment Reporting Information [Line Items]
+Net revenues | $ 340,030 | $ 279,355 | $ 972,613 | $ 729,802
+X
+- Definition Amount, excluding tax collected from customer, of revenue from satisfaction of performance obligation by transferring promised good or service to customer. Tax collected from customer is tax assessed by governmental authority that is both imposed on and concurrent with specific revenue-producing transaction, including, but not limited to, sales, use, value added and excise. + References Reference 1: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 41 -Subparagraph (a) -Publisher FASB -URI https://asc.fasb.org/1943274/2147482810/280-10-50-41 Reference 2: http://www.xbrl.org/2003/role/disclosureRef -Topic 270 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 1 -Subparagraph (i) -Publisher FASB -URI https://asc.fasb.org/1943274/2147482964/270-10-50-1 Reference 3: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 32 -Subparagraph (ee) -Publisher FASB -URI https://asc.fasb.org/1943274/2147482810/280-10-50-32 Reference 4: http://fasb.org/us-gaap/role/ref/otherTransitionRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 32 -Subparagraph (b) -Publisher FASB -URI https://asc.fasb.org/1943274/2147482810/280-10-50-32 Reference 5: http://fasb.org/us-gaap/role/ref/otherTransitionRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 32 -Subparagraph (a) -Publisher FASB -URI https://asc.fasb.org/1943274/2147482810/280-10-50-32 Reference 6: http://www.xbrl.org/2003/role/disclosureRef -Topic 924 -SubTopic 10 -Name Accounting Standards Codification -Section S99 -Paragraph 1 -Subparagraph (SAB Topic 11.L) -Publisher FASB -URI https://asc.fasb.org/1943274/2147479941/924-10-S99-1 Reference 7: http://www.xbrl.org/2003/role/disclosureRef -Topic 606 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 5 -Publisher FASB -URI https://asc.fasb.org/1943274/2147479806/606-10-50-5 Reference 8: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 30 -Subparagraph (a) -Publisher FASB -URI https://asc.fasb.org/1943274/2147482810/280-10-50-30 Reference 9: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 42 -Publisher FASB -URI https://asc.fasb.org/1943274/2147482810/280-10-50-42 Reference 10: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 22 -Subparagraph (b) -Publisher FASB -URI https://asc.fasb.org/1943274/2147482810/280-10-50-22 Reference 11: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 40 -Publisher FASB -URI https://asc.fasb.org/1943274/2147482810/280-10-50-40 Reference 12: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 22 -Subparagraph (a) -Publisher FASB -URI https://asc.fasb.org/1943274/2147482810/280-10-50-22 Reference 13: http://www.xbrl.org/2003/role/disclosureRef -Topic 606 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 4 -Subparagraph (a) -Publisher FASB -URI https://asc.fasb.org/1943274/2147479806/606-10-50-4 + Details Name: | us-gaap_RevenueFromContractWithCustomerExcludingAssessedTax
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | credit
+Period Type: | duration
+X
+- Definition Line items represent financial concepts included in a table. These concepts are used to disclose reportable information associated with domain members defined in one or many axes to the table. + References No definition available. + Details Name: | us-gaap_SegmentReportingInformationLineItems
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:stringItemType
+Balance Type: | na
+Period Type: | duration
+X
+- Details Name: | srt_StatementGeographicalAxis=country_US
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | srt_StatementGeographicalAxis=country_CH
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | srt_StatementGeographicalAxis=algn_OtherInternationalMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:

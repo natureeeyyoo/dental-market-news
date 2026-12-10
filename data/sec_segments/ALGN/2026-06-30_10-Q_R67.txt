@@ -1,0 +1,47 @@
+source_url: https://www.sec.gov/Archives/edgar/data/1097149/000109714926000060/R67.htm
+form: 10-Q
+report_date: 2026-06-30
+title: Segments and Geographical Information - Long-Lived Assets by Geographic Area (Details)
+
+Segments and Geographical Information - Long-Lived Assets by Geographic Area (Details) - USD ($) $ in Thousands | Jun. 30, 2026 | Dec. 31, 2025
+Segment Reporting, Entity-Wide Information Not Provided as Part of Reportable Segment, Geographical Area, Revenue and Long-Lived Asset [Line Items]
+Total long-lived assets | $ 1,229,625 | $ 1,239,775
+Switzerland
+Segment Reporting, Entity-Wide Information Not Provided as Part of Reportable Segment, Geographical Area, Revenue and Long-Lived Asset [Line Items]
+Total long-lived assets | 197,317 | 200,343
+U.S.
+Segment Reporting, Entity-Wide Information Not Provided as Part of Reportable Segment, Geographical Area, Revenue and Long-Lived Asset [Line Items]
+Total long-lived assets | 481,493 | 493,584
+Other International
+Segment Reporting, Entity-Wide Information Not Provided as Part of Reportable Segment, Geographical Area, Revenue and Long-Lived Asset [Line Items]
+Total long-lived assets | $ 550,815 | $ 545,848
+X
+- Definition Amount of long-lived asset, excluding financial instrument, long-term customer relationship of financial institution, mortgage and other servicing rights, deferred policy acquisition cost, and deferred tax asset. + References Reference 1: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 41 -Subparagraph (b) -Publisher FASB -URI https://asc.fasb.org/1943274/2147482810/280-10-50-41 + Details Name: | us-gaap_NoncurrentAssets
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | debit
+Period Type: | instant
+X
+- Definition Line items represent financial concepts included in a table. These concepts are used to disclose reportable information associated with domain members defined in one or many axes to the table. + References Reference 1: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 41 -Subparagraph (b) -Publisher FASB -URI https://asc.fasb.org/1943274/2147482810/280-10-50-41 Reference 2: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 41 -Subparagraph (a) -Publisher FASB -URI https://asc.fasb.org/1943274/2147482810/280-10-50-41 + Details Name: | us-gaap_RevenuesFromExternalCustomersAndLongLivedAssetsLineItems
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:stringItemType
+Balance Type: | na
+Period Type: | duration
+X
+- Details Name: | srt_StatementGeographicalAxis=country_CH
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | srt_StatementGeographicalAxis=country_US
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | srt_StatementGeographicalAxis=algn_OtherInternationalMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:

@@ -1,0 +1,117 @@
+source_url: https://www.sec.gov/Archives/edgar/data/1757073/000175707323000041/R68.htm
+form: 10-Q
+report_date: 2023-03-31
+title: Revenue - Disaggregation by Revenue Type and Geographical Region (Details)
+
+Revenue - Disaggregation by Revenue Type and Geographical Region (Details) - USD ($) $ in Millions | 3 Months Ended
+Mar. 31, 2023 | Apr. 01, 2022
+Disaggregation of Revenue [Line Items]
+Sales | $ 627.2 | $ 631.4
+Consumables
+Disaggregation of Revenue [Line Items]
+Sales | 535.5 | 529.9
+Equipment
+Disaggregation of Revenue [Line Items]
+Sales | 91.7 | 101.5
+North America
+Disaggregation of Revenue [Line Items]
+Sales | 324.7 | 335.6
+Western Europe
+Disaggregation of Revenue [Line Items]
+Sales | 149.1 | 138.3
+Other developed markets
+Disaggregation of Revenue [Line Items]
+Sales | 32.6 | 34.7
+Emerging markets
+Disaggregation of Revenue [Line Items]
+Sales | 120.8 | 122.8
+Specialty Products & Technologies
+Disaggregation of Revenue [Line Items]
+Sales | 410.0 | 397.1
+Specialty Products & Technologies | North America
+Disaggregation of Revenue [Line Items]
+Sales | 185.3 | 179.3
+Specialty Products & Technologies | Western Europe
+Disaggregation of Revenue [Line Items]
+Sales | 117.0 | 106.3
+Specialty Products & Technologies | Other developed markets
+Disaggregation of Revenue [Line Items]
+Sales | 24.0 | 24.4
+Specialty Products & Technologies | Emerging markets
+Disaggregation of Revenue [Line Items]
+Sales | 83.7 | 87.1
+Equipment & Consumables
+Disaggregation of Revenue [Line Items]
+Sales | 217.2 | 234.3
+Equipment & Consumables | North America
+Disaggregation of Revenue [Line Items]
+Sales | 139.4 | 156.3
+Equipment & Consumables | Western Europe
+Disaggregation of Revenue [Line Items]
+Sales | 32.1 | 32.0
+Equipment & Consumables | Other developed markets
+Disaggregation of Revenue [Line Items]
+Sales | 8.6 | 10.3
+Equipment & Consumables | Emerging markets
+Disaggregation of Revenue [Line Items]
+Sales | $ 37.1 | $ 35.7
+X
+- Definition Line items represent financial concepts included in a table. These concepts are used to disclose reportable information associated with domain members defined in one or many axes to the table. + References No definition available. + Details Name: | us-gaap_DisaggregationOfRevenueLineItems
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:stringItemType
+Balance Type: | na
+Period Type: | duration
+X
+- Definition Amount, excluding tax collected from customer, of revenue from satisfaction of performance obligation by transferring promised good or service to customer. Tax collected from customer is tax assessed by governmental authority that is both imposed on and concurrent with specific revenue-producing transaction, including, but not limited to, sales, use, value added and excise. + References Reference 1: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 30 -Subparagraph (a) -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e8906-108599 Reference 2: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 40 -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e9031-108599 Reference 3: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 41 -Subparagraph (a) -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e9038-108599 Reference 4: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 32 -Subparagraph (b) -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e8933-108599 Reference 5: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 32 -Subparagraph (a) -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e8933-108599 Reference 6: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 606 -SubTopic 10 -Section 50 -Paragraph 4 -Subparagraph (a) -URI https://asc.fasb.org/extlink&oid=126920106&loc=SL49130543-203045 Reference 7: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 22 -Subparagraph (b) -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e8736-108599 Reference 8: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 22 -Subparagraph (a) -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e8736-108599 Reference 9: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 280 -SubTopic 10 -Section 50 -Paragraph 42 -URI https://asc.fasb.org/extlink&oid=126901519&loc=d3e9054-108599 Reference 10: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 606 -SubTopic 10 -Section 50 -Paragraph 5 -URI https://asc.fasb.org/extlink&oid=126920106&loc=SL49130545-203045 Reference 11: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 924 -SubTopic 10 -Section S99 -Paragraph 1 -Subparagraph (SAB Topic 11.L) -URI https://asc.fasb.org/extlink&oid=6472922&loc=d3e499488-122856 + Details Name: | us-gaap_RevenueFromContractWithCustomerExcludingAssessedTax
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | credit
+Period Type: | duration
+X
+- Details Name: | srt_ProductOrServiceAxis=nvst_ConsumablesMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | srt_ProductOrServiceAxis=nvst_EquipmentSalesMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | srt_StatementGeographicalAxis=srt_NorthAmericaMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | srt_StatementGeographicalAxis=nvst_WesternEuropeMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | srt_StatementGeographicalAxis=nvst_OtherDevelopedMarketsMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | srt_StatementGeographicalAxis=nvst_HighGrowthMarketsMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=nvst_SpecialtyProductsandTechnologiesMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=nvst_EquipmentandConsumablesMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:

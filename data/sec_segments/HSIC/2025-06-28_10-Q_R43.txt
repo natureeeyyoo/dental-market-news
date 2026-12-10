@@ -1,0 +1,129 @@
+source_url: https://www.sec.gov/Archives/edgar/data/1000228/000100022825000045/R43.htm
+form: 10-Q
+report_date: 2025-06-28
+title: Net Sales from Contracts with Customers - Disaggregation of Revenue (Details)
+
+Net Sales from Contracts with Customers - Disaggregation of Revenue (Details) - USD ($) $ in Millions | 3 Months Ended | 6 Months Ended
+Jun. 28, 2025 | Jun. 29, 2024 | Jun. 28, 2025 | Jun. 29, 2024
+Disaggregation of Revenue [Abstract]
+Net sales | $ 3,240 | $ 3,136 | $ 6,408 | $ 6,308
+Global Distribution and Value-Added Services [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 2,727 | 2,641 | 5,399 | 5,326
+Global Specialty Products [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 346 | 339 | 680 | 669
+Global Technology [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 167 | 156 | 329 | 313
+Operating Segments [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 3,284 | 3,180 | 6,489 | 6,390
+Operating Segments [Member] | Global Distribution and Value-Added Services [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 2,731 | 2,654 | 5,407 | 5,347
+Operating Segments [Member] | Global Distribution and Value-Added Services [Member] | Global Dental [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 1,715 | 1,696 | 3,336 | 3,364
+Operating Segments [Member] | Global Distribution and Value-Added Services [Member] | Global Dental Merchandise [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 1,218 | 1,214 | 2,403 | 2,424
+Operating Segments [Member] | Global Distribution and Value-Added Services [Member] | Global Dental Equipment [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 439 | 426 | 823 | 828
+Operating Segments [Member] | Global Distribution and Value-Added Services [Member] | Global Value-Added Services [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 58 | 56 | 110 | 112
+Operating Segments [Member] | Global Distribution and Value-Added Services [Member] | Global Medical [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 1,016 | 958 | 2,071 | 1,983
+Operating Segments [Member] | Global Specialty Products [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 386 | 370 | 753 | 730
+Operating Segments [Member] | Global Technology [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 167 | 156 | 329 | 313
+Intersegment Elimination [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | (44) | (44) | (81) | (82)
+Intersegment Elimination [Member] | Global Distribution and Value-Added Services [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | (4) | (13) | (8) | (21)
+Intersegment Elimination [Member] | Global Specialty Products [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | (40) | (31) | (73) | (61)
+Intersegment Elimination [Member] | Global Technology [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | $ 0 | $ 0 | $ 0 | $ 0
+X
+- References No definition available. + Details Name: | us-gaap_DisaggregationOfRevenueAbstract
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:stringItemType
+Balance Type: | na
+Period Type: | duration
+X
+- Definition Amount, excluding tax collected from customer, of revenue from satisfaction of performance obligation by transferring promised good or service to customer. Tax collected from customer is tax assessed by governmental authority that is both imposed on and concurrent with specific revenue-producing transaction, including, but not limited to, sales, use, value added and excise. + References Reference 1: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 41 -Subparagraph (a) -Publisher FASB -URI https://asc.fasb.org/1943274/2147482810/280-10-50-41 Reference 2: http://www.xbrl.org/2003/role/disclosureRef -Topic 270 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 1 -Subparagraph (i) -Publisher FASB -URI https://asc.fasb.org/1943274/2147482964/270-10-50-1 Reference 3: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 32 -Subparagraph (ee) -Publisher FASB -URI https://asc.fasb.org/1943274/2147482810/280-10-50-32 Reference 4: http://fasb.org/us-gaap/role/ref/otherTransitionRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 32 -Subparagraph (b) -Publisher FASB -URI https://asc.fasb.org/1943274/2147482810/280-10-50-32 Reference 5: http://fasb.org/us-gaap/role/ref/otherTransitionRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 32 -Subparagraph (a) -Publisher FASB -URI https://asc.fasb.org/1943274/2147482810/280-10-50-32 Reference 6: http://www.xbrl.org/2003/role/disclosureRef -Topic 924 -SubTopic 10 -Name Accounting Standards Codification -Section S99 -Paragraph 1 -Subparagraph (SAB Topic 11.L) -Publisher FASB -URI https://asc.fasb.org/1943274/2147479941/924-10-S99-1 Reference 7: http://www.xbrl.org/2003/role/disclosureRef -Topic 606 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 5 -Publisher FASB -URI https://asc.fasb.org/1943274/2147479806/606-10-50-5 Reference 8: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 30 -Subparagraph (a) -Publisher FASB -URI https://asc.fasb.org/1943274/2147482810/280-10-50-30 Reference 9: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 42 -Publisher FASB -URI https://asc.fasb.org/1943274/2147482810/280-10-50-42 Reference 10: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 22 -Subparagraph (b) -Publisher FASB -URI https://asc.fasb.org/1943274/2147482810/280-10-50-22 Reference 11: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 40 -Publisher FASB -URI https://asc.fasb.org/1943274/2147482810/280-10-50-40 Reference 12: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 22 -Subparagraph (a) -Publisher FASB -URI https://asc.fasb.org/1943274/2147482810/280-10-50-22 Reference 13: http://www.xbrl.org/2003/role/disclosureRef -Topic 606 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 4 -Subparagraph (a) -Publisher FASB -URI https://asc.fasb.org/1943274/2147479806/606-10-50-4 + Details Name: | us-gaap_RevenueFromContractWithCustomerExcludingAssessedTax
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | credit
+Period Type: | duration
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=hsic_GlobalDistributionAndValueAddedServicesMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=hsic_GlobalSpecialtyProductsMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=hsic_GlobalTechnologyMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | srt_ConsolidationItemsAxis=us-gaap_OperatingSegmentsMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_SubsegmentsAxis=hsic_GlobalDentalMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_SubsegmentsAxis=hsic_GlobalDentalMerchandiseMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_SubsegmentsAxis=hsic_GlobalDentalEquipmentMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_SubsegmentsAxis=hsic_GlobalValueAddedServicesMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_SubsegmentsAxis=hsic_GlobalMedicalMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | srt_ConsolidationItemsAxis=us-gaap_IntersegmentEliminationMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:

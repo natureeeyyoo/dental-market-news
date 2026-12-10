@@ -1,0 +1,78 @@
+source_url: https://www.sec.gov/Archives/edgar/data/818479/000081847923000034/R51.htm
+form: 10-Q
+report_date: 2023-03-31
+title: RESTRUCTURING AND OTHER COST - PROVISIONS AND ADJUSTMENTS AND AMOUNTS APPLIED FOR ALL PLANS BY SEGMENT (Details)
+
+RESTRUCTURING AND OTHER COST - PROVISIONS AND ADJUSTMENTS AND AMOUNTS APPLIED FOR ALL PLANS BY SEGMENT (Details) $ in Millions | 3 Months Ended
+Mar. 31, 2023 USD ($)
+Restructuring Reserve [Roll Forward]
+Beginning Balance | $ 8
+Provisions | 59
+Amounts applied | (11)
+Ending Balance | 56
+Operating Segments | Technologies & Equipment
+Restructuring Reserve [Roll Forward]
+Beginning Balance | 2
+Provisions | 28
+Amounts applied | 0
+Ending Balance | 30
+Operating Segments | Consumables
+Restructuring Reserve [Roll Forward]
+Beginning Balance | 6
+Provisions | 24
+Amounts applied | (4)
+Ending Balance | 26
+All Other
+Restructuring Reserve [Roll Forward]
+Beginning Balance | 0
+Provisions | 7
+Amounts applied | (7)
+Ending Balance | $ 0
+X
+- Definition Amount of cash payments made as the result of exit or disposal activities. Excludes payments associated with a discontinued operation or an asset retirement obligation. + References Reference 1: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 420 -SubTopic 10 -Section 50 -Paragraph 1 -Subparagraph (b)(2) -URI https://asc.fasb.org/extlink&oid=6394359&loc=d3e17939-110869 Reference 2: http://www.xbrl.org/2009/role/commonPracticeRef -Publisher FASB -Name Accounting Standards Codification -Topic 230 -SubTopic 10 -Section 45 -Paragraph 17 -Subparagraph (f) -URI https://asc.fasb.org/extlink&oid=126954810&loc=d3e3367-108585 + Details Name: | us-gaap_PaymentsForRestructuring
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | credit
+Period Type: | duration
+X
+- Definition Carrying amount (including both current and noncurrent portions of the accrual) as of the balance sheet date pertaining to a specified type of cost associated with exit from or disposal of business activities or restructuring pursuant to a duly authorized plan. + References Reference 1: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 420 -SubTopic 10 -Section 50 -Paragraph 1 -Subparagraph (b)(2) -URI https://asc.fasb.org/extlink&oid=6394359&loc=d3e17939-110869 Reference 2: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 420 -SubTopic 10 -Section S99 -Paragraph 2 -Subparagraph (SAB TOPIC 5.P.4(b)(2)) -URI https://asc.fasb.org/extlink&oid=115931487&loc=d3e140904-122747 + Details Name: | us-gaap_RestructuringReserve
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | credit
+Period Type: | instant
+X
+- Definition A roll forward is a reconciliation of a concept from the beginning of a period to the end of a period. + References No definition available. + Details Name: | us-gaap_RestructuringReserveRollForward
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:stringItemType
+Balance Type: | na
+Period Type: | duration
+X
+- Definition Restructuring Reserve Previous And Current Accrual Adjustments + References No definition available. + Details Name: | xray_RestructuringReservePreviousAndCurrentAccrualAdjustments
+Namespace Prefix: | xray_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | credit
+Period Type: | duration
+X
+- Details Name: | srt_ConsolidationItemsAxis=us-gaap_OperatingSegmentsMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=xray_TechnologiesAndEquipmentSegmentMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=xray_ConsumablesSegmentMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | srt_ConsolidationItemsAxis=us-gaap_CorporateNonSegmentMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:

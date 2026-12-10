@@ -1,0 +1,99 @@
+source_url: https://www.sec.gov/Archives/edgar/data/1000228/000100022824000025/R42.htm
+form: 10-Q
+report_date: 2024-03-30
+title: Net Sales from Contracts with Customers - Disaggregation of Revenue (Details)
+
+Net Sales from Contracts with Customers - Disaggregation of Revenue (Details) - USD ($) $ in Millions | 3 Months Ended
+Mar. 30, 2024 | Apr. 01, 2023
+Disaggregation of Revenue [Abstract]
+Net sales | $ 3,172 | $ 3,060
+North America [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 2,306 | 2,261
+International [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 866 | 799
+Health Care Distribution [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 2,955 | 2,869
+Health Care Distribution [Member] | North America [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 2,117 | 2,095
+Health Care Distribution [Member] | International [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 838 | 774
+Health Care Distribution [Member] | Dental [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 1,914 | 1,898
+Health Care Distribution [Member] | Dental [Member] | North America [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 1,103 | 1,144
+Health Care Distribution [Member] | Dental [Member] | International [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 811 | 754
+Health Care Distribution [Member] | Medical [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 1,041 | 971
+Health Care Distribution [Member] | Medical [Member] | North America [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 1,014 | 951
+Health Care Distribution [Member] | Medical [Member] | International [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 27 | 20
+Technology and Value-Added Services [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 217 | 191
+Technology and Value-Added Services [Member] | North America [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | 189 | 166
+Technology and Value-Added Services [Member] | International [Member]
+Disaggregation of Revenue [Abstract]
+Net sales | $ 28 | $ 25
+X
+- References No definition available. + Details Name: | us-gaap_DisaggregationOfRevenueAbstract
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:stringItemType
+Balance Type: | na
+Period Type: | duration
+X
+- Definition Amount, excluding tax collected from customer, of revenue from satisfaction of performance obligation by transferring promised good or service to customer. Tax collected from customer is tax assessed by governmental authority that is both imposed on and concurrent with specific revenue-producing transaction, including, but not limited to, sales, use, value added and excise. + References Reference 1: http://www.xbrl.org/2003/role/disclosureRef -Topic 924 -SubTopic 10 -Name Accounting Standards Codification -Section S99 -Paragraph 1 -Subparagraph (SAB Topic 11.L) -Publisher FASB -URI https://asc.fasb.org//1943274/2147479941/924-10-S99-1 Reference 2: http://www.xbrl.org/2003/role/disclosureRef -Topic 606 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 5 -Publisher FASB -URI https://asc.fasb.org//1943274/2147479806/606-10-50-5 Reference 3: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 30 -Subparagraph (a) -Publisher FASB -URI https://asc.fasb.org//1943274/2147482810/280-10-50-30 Reference 4: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 42 -Publisher FASB -URI https://asc.fasb.org//1943274/2147482810/280-10-50-42 Reference 5: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 22 -Subparagraph (b) -Publisher FASB -URI https://asc.fasb.org//1943274/2147482810/280-10-50-22 Reference 6: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 32 -Subparagraph (b) -Publisher FASB -URI https://asc.fasb.org//1943274/2147482810/280-10-50-32 Reference 7: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 40 -Publisher FASB -URI https://asc.fasb.org//1943274/2147482810/280-10-50-40 Reference 8: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 22 -Subparagraph (a) -Publisher FASB -URI https://asc.fasb.org//1943274/2147482810/280-10-50-22 Reference 9: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 32 -Subparagraph (a) -Publisher FASB -URI https://asc.fasb.org//1943274/2147482810/280-10-50-32 Reference 10: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 41 -Subparagraph (a) -Publisher FASB -URI https://asc.fasb.org//1943274/2147482810/280-10-50-41 Reference 11: http://www.xbrl.org/2003/role/disclosureRef -Topic 606 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 4 -Subparagraph (a) -Publisher FASB -URI https://asc.fasb.org//1943274/2147479806/606-10-50-4 + Details Name: | us-gaap_RevenueFromContractWithCustomerExcludingAssessedTax
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | credit
+Period Type: | duration
+X
+- Details Name: | srt_StatementGeographicalAxis=srt_NorthAmericaMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | srt_StatementGeographicalAxis=hsic_InternationalMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=hsic_HealthCareDistributionMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_SubsegmentsAxis=hsic_DentalMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_SubsegmentsAxis=hsic_MedicalMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=hsic_TechnologyAndValueAddedServicesMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:

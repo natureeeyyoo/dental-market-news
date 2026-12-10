@@ -1,0 +1,77 @@
+source_url: https://www.sec.gov/Archives/edgar/data/1000228/000100022823000052/R61.htm
+form: 10-Q
+report_date: 2023-09-30
+title: Plan of Restructuring and Integration Costs - Schedule of Restructuring Reserve by Segment (Details)
+
+Plan of Restructuring and Integration Costs - Schedule of Restructuring Reserve by Segment (Details) - USD ($) $ in Millions | 3 Months Ended | 9 Months Ended
+Sep. 30, 2023 | Sep. 24, 2022 | Sep. 30, 2023 | Sep. 24, 2022
+Restructuring Cost and Reserve [Line Items]
+Balance, beginning | $ 24
+Restructuring and integration costs | $ 11 | $ 10 | 59 | $ 10
+Non-cash asset impairment and accelerated depreciation and amortization of right-of-use lease assets and other long-lived assets | (14)
+Non-cash impairment on disposal of a business | (1)
+Cash payments and other adjustments | 43
+Balance, ending | 27 | 27
+Health Care Distribution [Member]
+Restructuring Cost and Reserve [Line Items]
+Balance, beginning | 21
+Restructuring and integration costs | 52
+Non-cash asset impairment and accelerated depreciation and amortization of right-of-use lease assets and other long-lived assets | (12)
+Non-cash impairment on disposal of a business | (1)
+Cash payments and other adjustments | 37
+Balance, ending | 25 | 25
+Technology and Value-Added Services [Member]
+Restructuring Cost and Reserve [Line Items]
+Balance, beginning | 3
+Restructuring and integration costs | 7
+Non-cash asset impairment and accelerated depreciation and amortization of right-of-use lease assets and other long-lived assets | (2)
+Cash payments and other adjustments | 6
+Balance, ending | $ 2 | $ 2
+X
+- References No definition available. + Details Name: | hsic_RestructuringAndIntegrationRelatedCosts
+Namespace Prefix: | hsic_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | debit
+Period Type: | duration
+X
+- References No definition available. + Details Name: | hsic_RestructuringReservePaymentsAndOtherAdjustments
+Namespace Prefix: | hsic_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | credit
+Period Type: | duration
+X
+- References No definition available. + Details Name: | hsic_RestructuringReserveSettledWithoutCashBusinessDisposal
+Namespace Prefix: | hsic_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | credit
+Period Type: | duration
+X
+- Definition Line items represent financial concepts included in a table. These concepts are used to disclose reportable information associated with domain members defined in one or many axes to the table. + References Reference 1: http://www.xbrl.org/2003/role/disclosureRef -Topic 420 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 1 -Subparagraph (c) -Publisher FASB -URI https://asc.fasb.org//1943274/2147482017/420-10-50-1 Reference 2: http://www.xbrl.org/2003/role/disclosureRef -Topic 420 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 1 -Subparagraph (b)(2) -Publisher FASB -URI https://asc.fasb.org//1943274/2147482017/420-10-50-1 Reference 3: http://www.xbrl.org/2003/role/disclosureRef -Topic 420 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 1 -Subparagraph (b)(1) -Publisher FASB -URI https://asc.fasb.org//1943274/2147482017/420-10-50-1 Reference 4: http://www.xbrl.org/2003/role/disclosureRef -Topic 420 -SubTopic 10 -Name Accounting Standards Codification -Section S99 -Paragraph 2 -Subparagraph (SAB Topic 5.P.4(b)(2)) -Publisher FASB -URI https://asc.fasb.org//1943274/2147479823/420-10-S99-2 Reference 5: http://www.xbrl.org/2003/role/disclosureRef -Topic 420 -SubTopic 10 -Name Accounting Standards Codification -Section S99 -Paragraph 2 -Subparagraph (SAB Topic 5.P.4(b)(1)) -Publisher FASB -URI https://asc.fasb.org//1943274/2147479823/420-10-S99-2 Reference 6: http://www.xbrl.org/2003/role/disclosureRef -Topic 420 -SubTopic 10 -Name Accounting Standards Codification -Section S99 -Paragraph 2 -Subparagraph (SAB Topic 5.P.4(d)) -Publisher FASB -URI https://asc.fasb.org//1943274/2147479823/420-10-S99-2 Reference 7: http://www.xbrl.org/2003/role/disclosureRef -Topic 420 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 1 -Subparagraph (d) -Publisher FASB -URI https://asc.fasb.org//1943274/2147482017/420-10-50-1 + Details Name: | us-gaap_RestructuringCostAndReserveLineItems
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:stringItemType
+Balance Type: | na
+Period Type: | duration
+X
+- Definition Carrying amount (including both current and noncurrent portions of the accrual) as of the balance sheet date pertaining to a specified type of cost associated with exit from or disposal of business activities or restructuring pursuant to a duly authorized plan. + References Reference 1: http://www.xbrl.org/2003/role/disclosureRef -Topic 420 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 1 -Subparagraph (b)(2) -Publisher FASB -URI https://asc.fasb.org//1943274/2147482017/420-10-50-1 Reference 2: http://www.xbrl.org/2003/role/disclosureRef -Topic 420 -SubTopic 10 -Name Accounting Standards Codification -Section S99 -Paragraph 2 -Subparagraph (SAB TOPIC 5.P.4(b)(2)) -Publisher FASB -URI https://asc.fasb.org//1943274/2147479823/420-10-S99-2 + Details Name: | us-gaap_RestructuringReserve
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | credit
+Period Type: | instant
+X
+- Definition Amount of decrease in the reserve for full or partial settlement through consideration other than cash. + References Reference 1: http://www.xbrl.org/2003/role/disclosureRef -Topic 420 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 1 -Subparagraph (b)(2) -Publisher FASB -URI https://asc.fasb.org//1943274/2147482017/420-10-50-1 Reference 2: http://www.xbrl.org/2003/role/disclosureRef -Topic 420 -SubTopic 10 -Name Accounting Standards Codification -Section S99 -Paragraph 2 -Subparagraph (SAB Topic 5.P.4(b)(2)) -Publisher FASB -URI https://asc.fasb.org//1943274/2147479823/420-10-S99-2 + Details Name: | us-gaap_RestructuringReserveSettledWithoutCash2
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | debit
+Period Type: | duration
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=hsic_HealthCareDistributionMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=hsic_TechnologyAndValueAddedServicesMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:

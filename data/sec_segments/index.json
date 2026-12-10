@@ -1,0 +1,807 @@
+{
+  "filings": [
+    {
+      "ticker": "ALGN",
+      "form": "10-Q",
+      "accn": "0001097149-23-000046",
+      "report_date": "2023-03-31",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1097149/000109714923000046/0001097149-23-000046-index.htm",
+      "files": [
+        "ALGN/2023-03-31_10-Q_R59.txt",
+        "ALGN/2023-03-31_10-Q_R60.txt",
+        "ALGN/2023-03-31_10-Q_R61.txt",
+        "ALGN/2023-03-31_10-Q_R62.txt"
+      ]
+    },
+    {
+      "ticker": "ALGN",
+      "form": "10-Q",
+      "accn": "0001097149-23-000059",
+      "report_date": "2023-06-30",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1097149/000109714923000059/0001097149-23-000059-index.htm",
+      "files": [
+        "ALGN/2023-06-30_10-Q_R60.txt",
+        "ALGN/2023-06-30_10-Q_R61.txt",
+        "ALGN/2023-06-30_10-Q_R62.txt",
+        "ALGN/2023-06-30_10-Q_R63.txt"
+      ]
+    },
+    {
+      "ticker": "ALGN",
+      "form": "10-Q",
+      "accn": "0001097149-23-000082",
+      "report_date": "2023-09-30",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1097149/000109714923000082/0001097149-23-000082-index.htm",
+      "files": [
+        "ALGN/2023-09-30_10-Q_R62.txt",
+        "ALGN/2023-09-30_10-Q_R63.txt",
+        "ALGN/2023-09-30_10-Q_R64.txt",
+        "ALGN/2023-09-30_10-Q_R65.txt"
+      ]
+    },
+    {
+      "ticker": "ALGN",
+      "form": "10-K",
+      "accn": "0001097149-24-000011",
+      "report_date": "2023-12-31",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1097149/000109714924000011/0001097149-24-000011-index.htm",
+      "files": [
+        "ALGN/2023-12-31_10-K_R85.txt",
+        "ALGN/2023-12-31_10-K_R86.txt",
+        "ALGN/2023-12-31_10-K_R87.txt",
+        "ALGN/2023-12-31_10-K_R88.txt"
+      ]
+    },
+    {
+      "ticker": "ALGN",
+      "form": "10-Q",
+      "accn": "0001097149-24-000033",
+      "report_date": "2024-03-31",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1097149/000109714924000033/0001097149-24-000033-index.htm",
+      "files": [
+        "ALGN/2024-03-31_10-Q_R68.txt",
+        "ALGN/2024-03-31_10-Q_R69.txt",
+        "ALGN/2024-03-31_10-Q_R70.txt",
+        "ALGN/2024-03-31_10-Q_R71.txt"
+      ]
+    },
+    {
+      "ticker": "ALGN",
+      "form": "10-Q",
+      "accn": "0001097149-24-000049",
+      "report_date": "2024-06-30",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1097149/000109714924000049/0001097149-24-000049-index.htm",
+      "files": [
+        "ALGN/2024-06-30_10-Q_R66.txt",
+        "ALGN/2024-06-30_10-Q_R67.txt",
+        "ALGN/2024-06-30_10-Q_R68.txt",
+        "ALGN/2024-06-30_10-Q_R69.txt"
+      ]
+    },
+    {
+      "ticker": "ALGN",
+      "form": "10-Q",
+      "accn": "0001097149-24-000060",
+      "report_date": "2024-09-30",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1097149/000109714924000060/0001097149-24-000060-index.htm",
+      "files": [
+        "ALGN/2024-09-30_10-Q_R67.txt",
+        "ALGN/2024-09-30_10-Q_R68.txt",
+        "ALGN/2024-09-30_10-Q_R69.txt",
+        "ALGN/2024-09-30_10-Q_R70.txt"
+      ]
+    },
+    {
+      "ticker": "ALGN",
+      "form": "10-K",
+      "accn": "0001097149-25-000012",
+      "report_date": "2024-12-31",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1097149/000109714925000012/0001097149-25-000012-index.htm",
+      "files": [
+        "ALGN/2024-12-31_10-K_R94.txt",
+        "ALGN/2024-12-31_10-K_R95.txt",
+        "ALGN/2024-12-31_10-K_R96.txt",
+        "ALGN/2024-12-31_10-K_R97.txt",
+        "ALGN/2024-12-31_10-K_R98.txt"
+      ]
+    },
+    {
+      "ticker": "ALGN",
+      "form": "10-Q",
+      "accn": "0001097149-25-000034",
+      "report_date": "2025-03-31",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1097149/000109714925000034/0001097149-25-000034-index.htm",
+      "files": [
+        "ALGN/2025-03-31_10-Q_R66.txt",
+        "ALGN/2025-03-31_10-Q_R67.txt",
+        "ALGN/2025-03-31_10-Q_R68.txt",
+        "ALGN/2025-03-31_10-Q_R69.txt",
+        "ALGN/2025-03-31_10-Q_R70.txt",
+        "ALGN/2025-03-31_10-Q_R71.txt"
+      ]
+    },
+    {
+      "ticker": "ALGN",
+      "form": "10-Q",
+      "accn": "0001097149-25-000064",
+      "report_date": "2025-06-30",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1097149/000109714925000064/0001097149-25-000064-index.htm",
+      "files": [
+        "ALGN/2025-06-30_10-Q_R65.txt",
+        "ALGN/2025-06-30_10-Q_R66.txt",
+        "ALGN/2025-06-30_10-Q_R67.txt",
+        "ALGN/2025-06-30_10-Q_R68.txt",
+        "ALGN/2025-06-30_10-Q_R69.txt",
+        "ALGN/2025-06-30_10-Q_R70.txt"
+      ]
+    },
+    {
+      "ticker": "ALGN",
+      "form": "10-Q",
+      "accn": "0001097149-25-000079",
+      "report_date": "2025-09-30",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1097149/000109714925000079/0001097149-25-000079-index.htm",
+      "files": [
+        "ALGN/2025-09-30_10-Q_R67.txt",
+        "ALGN/2025-09-30_10-Q_R68.txt",
+        "ALGN/2025-09-30_10-Q_R69.txt",
+        "ALGN/2025-09-30_10-Q_R70.txt",
+        "ALGN/2025-09-30_10-Q_R71.txt",
+        "ALGN/2025-09-30_10-Q_R72.txt"
+      ]
+    },
+    {
+      "ticker": "ALGN",
+      "form": "10-K",
+      "accn": "0001097149-26-000014",
+      "report_date": "2025-12-31",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000014/0001097149-26-000014-index.htm",
+      "files": [
+        "ALGN/2025-12-31_10-K_R93.txt",
+        "ALGN/2025-12-31_10-K_R94.txt",
+        "ALGN/2025-12-31_10-K_R95.txt",
+        "ALGN/2025-12-31_10-K_R96.txt",
+        "ALGN/2025-12-31_10-K_R97.txt"
+      ]
+    },
+    {
+      "ticker": "ALGN",
+      "form": "10-Q",
+      "accn": "0001097149-26-000040",
+      "report_date": "2026-03-31",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000040/0001097149-26-000040-index.htm",
+      "files": [
+        "ALGN/2026-03-31_10-Q_R62.txt",
+        "ALGN/2026-03-31_10-Q_R63.txt",
+        "ALGN/2026-03-31_10-Q_R64.txt",
+        "ALGN/2026-03-31_10-Q_R65.txt",
+        "ALGN/2026-03-31_10-Q_R66.txt",
+        "ALGN/2026-03-31_10-Q_R67.txt"
+      ]
+    },
+    {
+      "ticker": "ALGN",
+      "form": "10-Q",
+      "accn": "0001097149-26-000060",
+      "report_date": "2026-06-30",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000060/0001097149-26-000060-index.htm",
+      "files": [
+        "ALGN/2026-06-30_10-Q_R62.txt",
+        "ALGN/2026-06-30_10-Q_R63.txt",
+        "ALGN/2026-06-30_10-Q_R64.txt",
+        "ALGN/2026-06-30_10-Q_R65.txt",
+        "ALGN/2026-06-30_10-Q_R66.txt",
+        "ALGN/2026-06-30_10-Q_R67.txt"
+      ]
+    },
+    {
+      "ticker": "ALGN",
+      "form": "10-Q",
+      "accn": "0001097149-26-000081",
+      "report_date": "2026-09-30",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000081/0001097149-26-000081-index.htm",
+      "files": [
+        "ALGN/2026-09-30_10-Q_R69.txt",
+        "ALGN/2026-09-30_10-Q_R70.txt",
+        "ALGN/2026-09-30_10-Q_R71.txt",
+        "ALGN/2026-09-30_10-Q_R72.txt",
+        "ALGN/2026-09-30_10-Q_R73.txt",
+        "ALGN/2026-09-30_10-Q_R74.txt"
+      ]
+    },
+    {
+      "ticker": "HSIC",
+      "form": "10-Q",
+      "accn": "0001000228-23-000026",
+      "report_date": "2023-04-01",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1000228/000100022823000026/0001000228-23-000026-index.htm",
+      "files": [
+        "HSIC/2023-04-01_10-Q_R39.txt",
+        "HSIC/2023-04-01_10-Q_R40.txt",
+        "HSIC/2023-04-01_10-Q_R53.txt"
+      ]
+    },
+    {
+      "ticker": "HSIC",
+      "form": "10-Q",
+      "accn": "0001000228-23-000043",
+      "report_date": "2023-07-01",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1000228/000100022823000043/0001000228-23-000043-index.htm",
+      "files": [
+        "HSIC/2023-07-01_10-Q_R39.txt",
+        "HSIC/2023-07-01_10-Q_R40.txt",
+        "HSIC/2023-07-01_10-Q_R56.txt"
+      ]
+    },
+    {
+      "ticker": "HSIC",
+      "form": "10-Q",
+      "accn": "0001000228-23-000052",
+      "report_date": "2023-09-30",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1000228/000100022823000052/0001000228-23-000052-index.htm",
+      "files": [
+        "HSIC/2023-09-30_10-Q_R42.txt",
+        "HSIC/2023-09-30_10-Q_R43.txt",
+        "HSIC/2023-09-30_10-Q_R61.txt"
+      ]
+    },
+    {
+      "ticker": "HSIC",
+      "form": "10-K",
+      "accn": "0001000228-24-000011",
+      "report_date": "2023-12-30",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1000228/000100022824000011/0001000228-24-000011-index.htm",
+      "files": [
+        "HSIC/2023-12-30_10-K_R54.txt",
+        "HSIC/2023-12-30_10-K_R55.txt",
+        "HSIC/2023-12-30_10-K_R56.txt",
+        "HSIC/2023-12-30_10-K_R57.txt",
+        "HSIC/2023-12-30_10-K_R92.txt"
+      ]
+    },
+    {
+      "ticker": "HSIC",
+      "form": "10-Q",
+      "accn": "0001000228-24-000025",
+      "report_date": "2024-03-30",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1000228/000100022824000025/0001000228-24-000025-index.htm",
+      "files": [
+        "HSIC/2024-03-30_10-Q_R42.txt",
+        "HSIC/2024-03-30_10-Q_R43.txt",
+        "HSIC/2024-03-30_10-Q_R60.txt"
+      ]
+    },
+    {
+      "ticker": "HSIC",
+      "form": "10-Q",
+      "accn": "0001000228-24-000054",
+      "report_date": "2024-06-29",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1000228/000100022824000054/0001000228-24-000054-index.htm",
+      "files": [
+        "HSIC/2024-06-29_10-Q_R42.txt",
+        "HSIC/2024-06-29_10-Q_R43.txt",
+        "HSIC/2024-06-29_10-Q_R60.txt"
+      ]
+    },
+    {
+      "ticker": "HSIC",
+      "form": "10-Q",
+      "accn": "0001000228-24-000064",
+      "report_date": "2024-09-28",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1000228/000100022824000064/0001000228-24-000064-index.htm",
+      "files": [
+        "HSIC/2024-09-28_10-Q_R42.txt",
+        "HSIC/2024-09-28_10-Q_R43.txt",
+        "HSIC/2024-09-28_10-Q_R60.txt"
+      ]
+    },
+    {
+      "ticker": "HSIC",
+      "form": "10-K",
+      "accn": "0001000228-25-000014",
+      "report_date": "2024-12-28",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1000228/000100022825000014/0001000228-25-000014-index.htm",
+      "files": [
+        "HSIC/2024-12-28_10-K_R62.txt",
+        "HSIC/2024-12-28_10-K_R63.txt",
+        "HSIC/2024-12-28_10-K_R64.txt",
+        "HSIC/2024-12-28_10-K_R65.txt",
+        "HSIC/2024-12-28_10-K_R103.txt"
+      ]
+    },
+    {
+      "ticker": "HSIC",
+      "form": "10-Q",
+      "accn": "0001000228-25-000025",
+      "report_date": "2025-03-29",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1000228/000100022825000025/0001000228-25-000025-index.htm",
+      "files": [
+        "HSIC/2025-03-29_10-Q_R43.txt",
+        "HSIC/2025-03-29_10-Q_R45.txt",
+        "HSIC/2025-03-29_10-Q_R62.txt"
+      ]
+    },
+    {
+      "ticker": "HSIC",
+      "form": "10-Q",
+      "accn": "0001000228-25-000045",
+      "report_date": "2025-06-28",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1000228/000100022825000045/0001000228-25-000045-index.htm",
+      "files": [
+        "HSIC/2025-06-28_10-Q_R43.txt",
+        "HSIC/2025-06-28_10-Q_R45.txt"
+      ]
+    },
+    {
+      "ticker": "HSIC",
+      "form": "10-Q",
+      "accn": "0001000228-25-000066",
+      "report_date": "2025-09-27",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1000228/000100022825000066/0001000228-25-000066-index.htm",
+      "files": [
+        "HSIC/2025-09-27_10-Q_R44.txt",
+        "HSIC/2025-09-27_10-Q_R46.txt"
+      ]
+    },
+    {
+      "ticker": "HSIC",
+      "form": "10-K",
+      "accn": "0001000228-26-000013",
+      "report_date": "2025-12-27",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000013/0001000228-26-000013-index.htm",
+      "files": [
+        "HSIC/2025-12-27_10-K_R62.txt",
+        "HSIC/2025-12-27_10-K_R63.txt",
+        "HSIC/2025-12-27_10-K_R64.txt",
+        "HSIC/2025-12-27_10-K_R65.txt",
+        "HSIC/2025-12-27_10-K_R66.txt"
+      ]
+    },
+    {
+      "ticker": "HSIC",
+      "form": "10-Q",
+      "accn": "0001000228-26-000024",
+      "report_date": "2026-03-28",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000024/0001000228-26-000024-index.htm",
+      "files": [
+        "HSIC/2026-03-28_10-Q_R41.txt",
+        "HSIC/2026-03-28_10-Q_R43.txt",
+        "HSIC/2026-03-28_10-Q_R44.txt",
+        "HSIC/2026-03-28_10-Q_R45.txt"
+      ]
+    },
+    {
+      "ticker": "HSIC",
+      "form": "10-Q",
+      "accn": "0001000228-26-000045",
+      "report_date": "2026-06-27",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000045/0001000228-26-000045-index.htm",
+      "files": [
+        "HSIC/2026-06-27_10-Q_R41.txt",
+        "HSIC/2026-06-27_10-Q_R43.txt",
+        "HSIC/2026-06-27_10-Q_R44.txt",
+        "HSIC/2026-06-27_10-Q_R45.txt"
+      ]
+    },
+    {
+      "ticker": "HSIC",
+      "form": "10-Q",
+      "accn": "0001000228-26-000062",
+      "report_date": "2026-09-26",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1000228/000100022826000062/0001000228-26-000062-index.htm",
+      "files": [
+        "HSIC/2026-09-26_10-Q_R41.txt",
+        "HSIC/2026-09-26_10-Q_R43.txt",
+        "HSIC/2026-09-26_10-Q_R44.txt",
+        "HSIC/2026-09-26_10-Q_R45.txt"
+      ]
+    },
+    {
+      "ticker": "NVST",
+      "form": "10-Q",
+      "accn": "0001757073-23-000041",
+      "report_date": "2023-03-31",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1757073/000175707323000041/0001757073-23-000041-index.htm",
+      "files": [
+        "NVST/2023-03-31_10-Q_R68.txt",
+        "NVST/2023-03-31_10-Q_R72.txt",
+        "NVST/2023-03-31_10-Q_R78.txt",
+        "NVST/2023-03-31_10-Q_R79.txt"
+      ]
+    },
+    {
+      "ticker": "NVST",
+      "form": "10-Q",
+      "accn": "0001757073-23-000060",
+      "report_date": "2023-06-30",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1757073/000175707323000060/0001757073-23-000060-index.htm",
+      "files": [
+        "NVST/2023-06-30_10-Q_R70.txt",
+        "NVST/2023-06-30_10-Q_R74.txt",
+        "NVST/2023-06-30_10-Q_R80.txt",
+        "NVST/2023-06-30_10-Q_R81.txt"
+      ]
+    },
+    {
+      "ticker": "NVST",
+      "form": "10-Q",
+      "accn": "0001757073-23-000071",
+      "report_date": "2023-09-29",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1757073/000175707323000071/0001757073-23-000071-index.htm",
+      "files": [
+        "NVST/2023-09-29_10-Q_R73.txt",
+        "NVST/2023-09-29_10-Q_R76.txt",
+        "NVST/2023-09-29_10-Q_R82.txt",
+        "NVST/2023-09-29_10-Q_R83.txt"
+      ]
+    },
+    {
+      "ticker": "NVST",
+      "form": "10-K",
+      "accn": "0001757073-24-000019",
+      "report_date": "2023-12-31",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1757073/000175707324000019/0001757073-24-000019-index.htm",
+      "files": [
+        "NVST/2023-12-31_10-K_R111.txt",
+        "NVST/2023-12-31_10-K_R125.txt",
+        "NVST/2023-12-31_10-K_R126.txt",
+        "NVST/2023-12-31_10-K_R127.txt"
+      ]
+    },
+    {
+      "ticker": "NVST",
+      "form": "10-Q",
+      "accn": "0001757073-24-000039",
+      "report_date": "2024-03-29",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1757073/000175707324000039/0001757073-24-000039-index.htm",
+      "files": [
+        "NVST/2024-03-29_10-Q_R63.txt",
+        "NVST/2024-03-29_10-Q_R72.txt",
+        "NVST/2024-03-29_10-Q_R73.txt"
+      ]
+    },
+    {
+      "ticker": "NVST",
+      "form": "10-Q",
+      "accn": "0001757073-24-000066",
+      "report_date": "2024-06-28",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1757073/000175707324000066/0001757073-24-000066-index.htm",
+      "files": [
+        "NVST/2024-06-28_10-Q_R68.txt",
+        "NVST/2024-06-28_10-Q_R77.txt",
+        "NVST/2024-06-28_10-Q_R78.txt"
+      ]
+    },
+    {
+      "ticker": "NVST",
+      "form": "10-Q",
+      "accn": "0001757073-24-000078",
+      "report_date": "2024-09-27",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1757073/000175707324000078/0001757073-24-000078-index.htm",
+      "files": [
+        "NVST/2024-09-27_10-Q_R69.txt",
+        "NVST/2024-09-27_10-Q_R77.txt",
+        "NVST/2024-09-27_10-Q_R78.txt"
+      ]
+    },
+    {
+      "ticker": "NVST",
+      "form": "10-K",
+      "accn": "0001757073-25-000007",
+      "report_date": "2024-12-31",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1757073/000175707325000007/0001757073-25-000007-index.htm",
+      "files": [
+        "NVST/2024-12-31_10-K_R110.txt",
+        "NVST/2024-12-31_10-K_R123.txt",
+        "NVST/2024-12-31_10-K_R124.txt",
+        "NVST/2024-12-31_10-K_R125.txt"
+      ]
+    },
+    {
+      "ticker": "NVST",
+      "form": "10-Q",
+      "accn": "0001757073-25-000028",
+      "report_date": "2025-03-28",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1757073/000175707325000028/0001757073-25-000028-index.htm",
+      "files": [
+        "NVST/2025-03-28_10-Q_R64.txt",
+        "NVST/2025-03-28_10-Q_R72.txt",
+        "NVST/2025-03-28_10-Q_R73.txt"
+      ]
+    },
+    {
+      "ticker": "NVST",
+      "form": "10-Q",
+      "accn": "0001757073-25-000044",
+      "report_date": "2025-06-27",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1757073/000175707325000044/0001757073-25-000044-index.htm",
+      "files": [
+        "NVST/2025-06-27_10-Q_R64.txt",
+        "NVST/2025-06-27_10-Q_R71.txt",
+        "NVST/2025-06-27_10-Q_R72.txt"
+      ]
+    },
+    {
+      "ticker": "NVST",
+      "form": "10-Q",
+      "accn": "0001757073-25-000058",
+      "report_date": "2025-09-26",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1757073/000175707325000058/0001757073-25-000058-index.htm",
+      "files": [
+        "NVST/2025-09-26_10-Q_R63.txt",
+        "NVST/2025-09-26_10-Q_R70.txt",
+        "NVST/2025-09-26_10-Q_R71.txt"
+      ]
+    },
+    {
+      "ticker": "NVST",
+      "form": "10-K",
+      "accn": "0001757073-26-000011",
+      "report_date": "2025-12-31",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000011/0001757073-26-000011-index.htm",
+      "files": [
+        "NVST/2025-12-31_10-K_R102.txt",
+        "NVST/2025-12-31_10-K_R116.txt",
+        "NVST/2025-12-31_10-K_R117.txt",
+        "NVST/2025-12-31_10-K_R118.txt"
+      ]
+    },
+    {
+      "ticker": "NVST",
+      "form": "10-Q",
+      "accn": "0001757073-26-000042",
+      "report_date": "2026-04-03",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000042/0001757073-26-000042-index.htm",
+      "files": [
+        "NVST/2026-04-03_10-Q_R66.txt",
+        "NVST/2026-04-03_10-Q_R73.txt",
+        "NVST/2026-04-03_10-Q_R74.txt"
+      ]
+    },
+    {
+      "ticker": "NVST",
+      "form": "10-Q",
+      "accn": "0001757073-26-000066",
+      "report_date": "2026-07-03",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000066/0001757073-26-000066-index.htm",
+      "files": [
+        "NVST/2026-07-03_10-Q_R64.txt",
+        "NVST/2026-07-03_10-Q_R70.txt",
+        "NVST/2026-07-03_10-Q_R71.txt"
+      ]
+    },
+    {
+      "ticker": "NVST",
+      "form": "10-Q",
+      "accn": "0001757073-26-000087",
+      "report_date": "2026-10-02",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1757073/000175707326000087/0001757073-26-000087-index.htm",
+      "files": [
+        "NVST/2026-10-02_10-Q_R64.txt",
+        "NVST/2026-10-02_10-Q_R70.txt",
+        "NVST/2026-10-02_10-Q_R71.txt"
+      ]
+    },
+    {
+      "ticker": "XRAY",
+      "form": "10-Q",
+      "accn": "0000818479-23-000034",
+      "report_date": "2023-03-31",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/818479/000081847923000034/0000818479-23-000034-index.htm",
+      "files": [
+        "XRAY/2023-03-31_10-Q_R43.txt",
+        "XRAY/2023-03-31_10-Q_R44.txt",
+        "XRAY/2023-03-31_10-Q_R45.txt",
+        "XRAY/2023-03-31_10-Q_R51.txt"
+      ]
+    },
+    {
+      "ticker": "XRAY",
+      "form": "10-Q",
+      "accn": "0000818479-23-000064",
+      "report_date": "2023-06-30",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/818479/000081847923000064/0000818479-23-000064-index.htm",
+      "files": [
+        "XRAY/2023-06-30_10-Q_R37.txt",
+        "XRAY/2023-06-30_10-Q_R38.txt",
+        "XRAY/2023-06-30_10-Q_R46.txt",
+        "XRAY/2023-06-30_10-Q_R47.txt",
+        "XRAY/2023-06-30_10-Q_R48.txt",
+        "XRAY/2023-06-30_10-Q_R54.txt"
+      ]
+    },
+    {
+      "ticker": "XRAY",
+      "form": "10-Q",
+      "accn": "0000818479-23-000084",
+      "report_date": "2023-09-30",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/818479/000081847923000084/0000818479-23-000084-index.htm",
+      "files": [
+        "XRAY/2023-09-30_10-Q_R37.txt",
+        "XRAY/2023-09-30_10-Q_R38.txt",
+        "XRAY/2023-09-30_10-Q_R46.txt",
+        "XRAY/2023-09-30_10-Q_R47.txt",
+        "XRAY/2023-09-30_10-Q_R48.txt",
+        "XRAY/2023-09-30_10-Q_R54.txt"
+      ]
+    },
+    {
+      "ticker": "XRAY",
+      "form": "10-K",
+      "accn": "0000818479-24-000021",
+      "report_date": "2023-12-31",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/818479/000081847924000021/0000818479-24-000021-index.htm",
+      "files": [
+        "XRAY/2023-12-31_10-K_R61.txt",
+        "XRAY/2023-12-31_10-K_R62.txt",
+        "XRAY/2023-12-31_10-K_R73.txt",
+        "XRAY/2023-12-31_10-K_R74.txt",
+        "XRAY/2023-12-31_10-K_R75.txt",
+        "XRAY/2023-12-31_10-K_R76.txt",
+        "XRAY/2023-12-31_10-K_R77.txt",
+        "XRAY/2023-12-31_10-K_R78.txt",
+        "XRAY/2023-12-31_10-K_R122.txt"
+      ]
+    },
+    {
+      "ticker": "XRAY",
+      "form": "10-Q",
+      "accn": "0000818479-24-000036",
+      "report_date": "2024-03-31",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/818479/000081847924000036/0000818479-24-000036-index.htm",
+      "files": [
+        "XRAY/2024-03-31_10-Q_R37.txt",
+        "XRAY/2024-03-31_10-Q_R38.txt",
+        "XRAY/2024-03-31_10-Q_R45.txt",
+        "XRAY/2024-03-31_10-Q_R46.txt",
+        "XRAY/2024-03-31_10-Q_R47.txt",
+        "XRAY/2024-03-31_10-Q_R53.txt"
+      ]
+    },
+    {
+      "ticker": "XRAY",
+      "form": "10-Q",
+      "accn": "0000818479-24-000069",
+      "report_date": "2024-06-30",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/818479/000081847924000069/0000818479-24-000069-index.htm",
+      "files": [
+        "XRAY/2024-06-30_10-Q_R37.txt",
+        "XRAY/2024-06-30_10-Q_R38.txt",
+        "XRAY/2024-06-30_10-Q_R45.txt",
+        "XRAY/2024-06-30_10-Q_R46.txt",
+        "XRAY/2024-06-30_10-Q_R47.txt",
+        "XRAY/2024-06-30_10-Q_R53.txt"
+      ]
+    },
+    {
+      "ticker": "XRAY",
+      "form": "10-Q",
+      "accn": "0000818479-24-000093",
+      "report_date": "2024-09-30",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/818479/000081847924000093/0000818479-24-000093-index.htm",
+      "files": [
+        "XRAY/2024-09-30_10-Q_R38.txt",
+        "XRAY/2024-09-30_10-Q_R39.txt",
+        "XRAY/2024-09-30_10-Q_R46.txt",
+        "XRAY/2024-09-30_10-Q_R47.txt",
+        "XRAY/2024-09-30_10-Q_R48.txt",
+        "XRAY/2024-09-30_10-Q_R54.txt"
+      ]
+    },
+    {
+      "ticker": "XRAY",
+      "form": "10-K",
+      "accn": "0000818479-25-000035",
+      "report_date": "2024-12-31",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/818479/000081847925000035/0000818479-25-000035-index.htm",
+      "files": [
+        "XRAY/2024-12-31_10-K_R63.txt",
+        "XRAY/2024-12-31_10-K_R64.txt",
+        "XRAY/2024-12-31_10-K_R75.txt",
+        "XRAY/2024-12-31_10-K_R76.txt",
+        "XRAY/2024-12-31_10-K_R77.txt",
+        "XRAY/2024-12-31_10-K_R78.txt",
+        "XRAY/2024-12-31_10-K_R122.txt"
+      ]
+    },
+    {
+      "ticker": "XRAY",
+      "form": "10-Q",
+      "accn": "0000818479-25-000056",
+      "report_date": "2025-03-31",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/818479/000081847925000056/0000818479-25-000056-index.htm",
+      "files": [
+        "XRAY/2025-03-31_10-Q_R37.txt",
+        "XRAY/2025-03-31_10-Q_R38.txt",
+        "XRAY/2025-03-31_10-Q_R44.txt",
+        "XRAY/2025-03-31_10-Q_R50.txt"
+      ]
+    },
+    {
+      "ticker": "XRAY",
+      "form": "10-Q",
+      "accn": "0000818479-25-000155",
+      "report_date": "2025-06-30",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/818479/000081847925000155/0000818479-25-000155-index.htm",
+      "files": [
+        "XRAY/2025-06-30_10-Q_R36.txt",
+        "XRAY/2025-06-30_10-Q_R37.txt",
+        "XRAY/2025-06-30_10-Q_R43.txt",
+        "XRAY/2025-06-30_10-Q_R44.txt",
+        "XRAY/2025-06-30_10-Q_R50.txt"
+      ]
+    },
+    {
+      "ticker": "XRAY",
+      "form": "10-Q",
+      "accn": "0000818479-25-000257",
+      "report_date": "2025-09-30",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/818479/000081847925000257/0000818479-25-000257-index.htm",
+      "files": [
+        "XRAY/2025-09-30_10-Q_R36.txt",
+        "XRAY/2025-09-30_10-Q_R37.txt",
+        "XRAY/2025-09-30_10-Q_R43.txt",
+        "XRAY/2025-09-30_10-Q_R44.txt",
+        "XRAY/2025-09-30_10-Q_R50.txt"
+      ]
+    },
+    {
+      "ticker": "XRAY",
+      "form": "10-K",
+      "accn": "0000818479-26-000075",
+      "report_date": "2025-12-31",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/0000818479-26-000075-index.htm",
+      "files": [
+        "XRAY/2025-12-31_10-K_R63.txt",
+        "XRAY/2025-12-31_10-K_R64.txt",
+        "XRAY/2025-12-31_10-K_R75.txt",
+        "XRAY/2025-12-31_10-K_R76.txt",
+        "XRAY/2025-12-31_10-K_R77.txt",
+        "XRAY/2025-12-31_10-K_R78.txt",
+        "XRAY/2025-12-31_10-K_R123.txt"
+      ]
+    },
+    {
+      "ticker": "XRAY",
+      "form": "10-Q",
+      "accn": "0000818479-26-000149",
+      "report_date": "2026-03-31",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000149/0000818479-26-000149-index.htm",
+      "files": [
+        "XRAY/2026-03-31_10-Q_R36.txt",
+        "XRAY/2026-03-31_10-Q_R37.txt",
+        "XRAY/2026-03-31_10-Q_R43.txt",
+        "XRAY/2026-03-31_10-Q_R44.txt",
+        "XRAY/2026-03-31_10-Q_R50.txt"
+      ]
+    },
+    {
+      "ticker": "XRAY",
+      "form": "10-Q",
+      "accn": "0000818479-26-000255",
+      "report_date": "2026-06-30",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000255/0000818479-26-000255-index.htm",
+      "files": [
+        "XRAY/2026-06-30_10-Q_R36.txt",
+        "XRAY/2026-06-30_10-Q_R37.txt",
+        "XRAY/2026-06-30_10-Q_R44.txt",
+        "XRAY/2026-06-30_10-Q_R45.txt",
+        "XRAY/2026-06-30_10-Q_R51.txt"
+      ]
+    },
+    {
+      "ticker": "XRAY",
+      "form": "10-Q",
+      "accn": "0000818479-26-000287",
+      "report_date": "2026-09-30",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000287/0000818479-26-000287-index.htm",
+      "files": [
+        "XRAY/2026-09-30_10-Q_R38.txt",
+        "XRAY/2026-09-30_10-Q_R39.txt",
+        "XRAY/2026-09-30_10-Q_R46.txt",
+        "XRAY/2026-09-30_10-Q_R47.txt",
+        "XRAY/2026-09-30_10-Q_R53.txt"
+      ]
+    }
+  ]
+}

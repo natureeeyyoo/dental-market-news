@@ -1,0 +1,21 @@
+source_url: https://www.sec.gov/Archives/edgar/data/1000228/000100022826000024/R43.htm
+form: 10-Q
+report_date: 2026-03-28
+title: Segment Data (Narrative) (Details)
+
+Segment Data (Narrative) (Details) | 3 Months Ended
+Mar. 28, 2026 segments
+Segment Data [Abstract]
+Number of reportable segments | 3
+X
+- Definition Number of segments reported by the entity. A reportable segment is a component of an entity for which there is an accounting requirement to report separate financial information on that component in the entity's financial statements. + References Reference 1: http://www.xbrl.org/2003/role/exampleRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 55 -Paragraph 47 -Subparagraph (a) -Publisher FASB -URI https://asc.fasb.org/1943274/2147482785/280-10-55-47 Reference 2: http://www.xbrl.org/2003/role/exampleRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 55 -Paragraph 54 -Subparagraph (e) -Publisher FASB -URI https://asc.fasb.org/1943274/2147482785/280-10-55-54 Reference 3: http://www.xbrl.org/2009/role/commonPracticeRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 18 -Publisher FASB -URI https://asc.fasb.org/1943274/2147482810/280-10-50-18 + Details Name: | us-gaap_NumberOfReportableSegments
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:integerItemType
+Balance Type: | na
+Period Type: | duration
+X
+- References No definition available. + Details Name: | us-gaap_SegmentReportingAbstract
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:stringItemType
+Balance Type: | na
+Period Type: | duration

@@ -1,0 +1,58 @@
+source_url: https://www.sec.gov/Archives/edgar/data/818479/000081847924000021/R78.htm
+form: 10-K
+report_date: 2023-12-31
+title: SEGMENT AND GEOGRAPHIC INFORMATION - CONCENTRATION RISK (Details)
+
+SEGMENT AND GEOGRAPHIC INFORMATION - CONCENTRATION RISK (Details) - Customer Concentration Risk | 12 Months Ended
+Dec. 31, 2023 | Dec. 31, 2022
+Henry Schein, Inc. | % of net sales
+Concentration Risk [Line Items]
+Concentration risk, percentage | 14.00% | 11.00%
+Henry Schein, Inc. | % of accounts receivable
+Concentration Risk [Line Items]
+Concentration risk, percentage | 11.00% | 15.00%
+Patterson Companies, Inc. | % of accounts receivable
+Concentration Risk [Line Items]
+Concentration risk, percentage | 10.00% | 12.00%
+X
+- Definition Line items represent financial concepts included in a table. These concepts are used to disclose reportable information associated with domain members defined in one or many axes to the table. + References Reference 1: http://www.xbrl.org/2003/role/disclosureRef -Topic 954 -SubTopic 310 -Name Accounting Standards Codification -Section 50 -Paragraph 2 -Publisher FASB -URI https://asc.fasb.org//1943274/2147481027/954-310-50-2 + Details Name: | us-gaap_ConcentrationRiskLineItems
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:stringItemType
+Balance Type: | na
+Period Type: | duration
+X
+- Definition For an entity that discloses a concentration risk in relation to quantitative amount, which serves as the "benchmark" (or denominator) in the equation, this concept represents the concentration percentage derived from the division. + References Reference 1: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 42 -Publisher FASB -URI https://asc.fasb.org//1943274/2147482810/280-10-50-42 Reference 2: http://fasb.org/us-gaap/role/ref/legacyRef -Name Accounting Standards Codification -Topic 825 -SubTopic 10 -Section 50 -Paragraph 21 -Subparagraph (a) -Publisher FASB -URI https://asc.fasb.org//1943274/2147482907/825-10-50-21 Reference 3: http://fasb.org/us-gaap/role/ref/legacyRef -Name Accounting Standards Codification -Topic 825 -SubTopic 10 -Section 50 -Paragraph 20 -Publisher FASB -URI https://asc.fasb.org//1943274/2147482907/825-10-50-20 Reference 4: http://fasb.org/us-gaap/role/ref/legacyRef -Name Accounting Standards Codification -Topic 275 -SubTopic 10 -Section 50 -Paragraph 18 -Publisher FASB -URI https://asc.fasb.org//1943274/2147482861/275-10-50-18 Reference 5: http://fasb.org/us-gaap/role/ref/legacyRef -Name Accounting Standards Codification -Topic 275 -SubTopic 10 -Section 50 -Paragraph 20 -Publisher FASB -URI https://asc.fasb.org//1943274/2147482861/275-10-50-20 + Details Name: | us-gaap_ConcentrationRiskPercentage1
+Namespace Prefix: | us-gaap_
+Data Type: | dtr-types:percentItemType
+Balance Type: | na
+Period Type: | duration
+X
+- Details Name: | srt_MajorCustomersAxis=xray_HenryScheinIncMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_ConcentrationRiskByTypeAxis=us-gaap_CustomerConcentrationRiskMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_ConcentrationRiskByBenchmarkAxis=us-gaap_RevenueFromContractWithCustomerMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_ConcentrationRiskByBenchmarkAxis=us-gaap_AccountsReceivableMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | srt_MajorCustomersAxis=xray_PattersonCompaniesIncMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:

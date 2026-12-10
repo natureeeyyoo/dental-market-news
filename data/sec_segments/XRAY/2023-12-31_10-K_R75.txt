@@ -1,0 +1,72 @@
+source_url: https://www.sec.gov/Archives/edgar/data/818479/000081847924000021/R75.htm
+form: 10-K
+report_date: 2023-12-31
+title: SEGMENT AND GEOGRAPHIC INFORMATION - DEPRECIATION AND AMORTIZATION (Details)
+
+SEGMENT AND GEOGRAPHIC INFORMATION - DEPRECIATION AND AMORTIZATION (Details) - USD ($) $ in Millions | 12 Months Ended
+Dec. 31, 2023 | Dec. 31, 2022 | Dec. 31, 2021
+Segment Reporting Information [Line Items]
+Depreciation and amortization | $ 343 | $ 328 | $ 347
+Operating Segments | Connected Technology Solutions
+Segment Reporting Information [Line Items]
+Depreciation and amortization | 176 | 172 | 185
+Operating Segments | Essential Dental Solutions
+Segment Reporting Information [Line Items]
+Depreciation and amortization | 33 | 31 | 41
+Operating Segments | Orthodontic and Implant Solutions
+Segment Reporting Information [Line Items]
+Depreciation and amortization | 97 | 90 | 83
+Operating Segments | Wellspect Healthcare
+Segment Reporting Information [Line Items]
+Depreciation and amortization | 18 | 21 | 24
+All Other
+Segment Reporting Information [Line Items]
+Depreciation and amortization | $ 19 | $ 14 | $ 14
+X
+- Definition The aggregate expense recognized in the current period that allocates the cost of tangible assets, intangible assets, or depleting assets to periods that benefit from use of the assets. + References Reference 1: http://fasb.org/us-gaap/role/ref/legacyRef -Name Accounting Standards Codification -Section 45 -Paragraph 28 -Subparagraph (b) -SubTopic 10 -Topic 230 -Publisher FASB -URI https://asc.fasb.org//1943274/2147482740/230-10-45-28 Reference 2: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 22 -Subparagraph (e) -Publisher FASB -URI https://asc.fasb.org//1943274/2147482810/280-10-50-22 + Details Name: | us-gaap_DepreciationDepletionAndAmortization
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | debit
+Period Type: | duration
+X
+- Definition Line items represent financial concepts included in a table. These concepts are used to disclose reportable information associated with domain members defined in one or many axes to the table. + References No definition available. + Details Name: | us-gaap_SegmentReportingInformationLineItems
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:stringItemType
+Balance Type: | na
+Period Type: | duration
+X
+- Details Name: | srt_ConsolidationItemsAxis=us-gaap_OperatingSegmentsMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=xray_ConnectedTechnologySolutionsMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=xray_EssentialDentalSolutionsMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=xray_OrthodonticAndImplantSolutionsMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=xray_WellspectHealthcareMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | srt_ConsolidationItemsAxis=us-gaap_CorporateNonSegmentMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:

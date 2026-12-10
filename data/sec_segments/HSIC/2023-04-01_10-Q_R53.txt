@@ -1,0 +1,69 @@
+source_url: https://www.sec.gov/Archives/edgar/data/1000228/000100022823000026/R53.htm
+form: 10-Q
+report_date: 2023-04-01
+title: Plans of Restructuring and Integration Costs - Schedule of Restructuring Reserve by Segment (Details)
+
+Plans of Restructuring and Integration Costs - Schedule of Restructuring Reserve by Segment (Details) - USD ($) | 3 Months Ended
+Apr. 01, 2023 | Mar. 26, 2022
+Restructuring Cost and Reserve [Line Items]
+Balance, beginning | $ 24,000,000
+Restructuring costs | 30,000,000 | $ 0
+Non-cash asset impairment and accelerated depreciation and amortization of right-of-use lease assets and other long-lived assets | (7,000,000) | $ 0
+Payments and other adjustments | (17,000,000)
+Balance, ending | 30,000,000
+Health-Care Distribution [Member]
+Restructuring Cost and Reserve [Line Items]
+Balance, beginning | 21,000,000
+Restructuring costs | 26,000,000
+Non-cash asset impairment and accelerated depreciation and amortization of right-of-use lease assets and other long-lived assets | (7,000,000)
+Payments and other adjustments | (14,000,000)
+Balance, ending | 26,000,000
+Technology and Value-Added Services [Member]
+Restructuring Cost and Reserve [Line Items]
+Balance, beginning | 3,000,000
+Restructuring costs | 4,000,000
+Non-cash asset impairment and accelerated depreciation and amortization of right-of-use lease assets and other long-lived assets | 0
+Payments and other adjustments | (3,000,000)
+Balance, ending | $ 4,000,000
+X
+- References No definition available. + Details Name: | hsic_RestructuringReservePaymentsAndOtherAdjustments
+Namespace Prefix: | hsic_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | credit
+Period Type: | duration
+X
+- Definition Amount of expenses associated with exit or disposal activities pursuant to an authorized plan. Excludes expenses related to a discontinued operation or an asset retirement obligation. + References Reference 1: http://www.xbrl.org/2009/role/commonPracticeRef -Publisher FASB -Name Accounting Standards Codification -Topic 420 -SubTopic 10 -Section 45 -Paragraph 3 -URI https://asc.fasb.org/extlink&oid=109237686&loc=d3e17752-110868 Reference 2: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 420 -SubTopic 10 -Section S99 -Paragraph 1 -Subparagraph (SAB Topic 5.P.3) -URI https://asc.fasb.org/extlink&oid=115931487&loc=d3e140864-122747 Reference 3: http://fasb.org/us-gaap/role/ref/legacyRef -Publisher FASB -Name Accounting Standards Codification -Topic 230 -SubTopic 10 -Section 45 -Paragraph 28 -Subparagraph (b) -URI https://asc.fasb.org/extlink&oid=126954810&loc=d3e3602-108585 Reference 4: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 420 -SubTopic 10 -Section S99 -Paragraph 2 -Subparagraph (SAB Topic 5.P.4(b)(1)) -URI https://asc.fasb.org/extlink&oid=115931487&loc=d3e140904-122747 + Details Name: | us-gaap_RestructuringCharges
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | debit
+Period Type: | duration
+X
+- Definition Line items represent financial concepts included in a table. These concepts are used to disclose reportable information associated with domain members defined in one or many axes to the table. + References No definition available. + Details Name: | us-gaap_RestructuringCostAndReserveLineItems
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:stringItemType
+Balance Type: | na
+Period Type: | duration
+X
+- Definition Carrying amount (including both current and noncurrent portions of the accrual) as of the balance sheet date pertaining to a specified type of cost associated with exit from or disposal of business activities or restructuring pursuant to a duly authorized plan. + References Reference 1: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 420 -SubTopic 10 -Section 50 -Paragraph 1 -Subparagraph (b)(2) -URI https://asc.fasb.org/extlink&oid=6394359&loc=d3e17939-110869 Reference 2: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 420 -SubTopic 10 -Section S99 -Paragraph 2 -Subparagraph (SAB TOPIC 5.P.4(b)(2)) -URI https://asc.fasb.org/extlink&oid=115931487&loc=d3e140904-122747 + Details Name: | us-gaap_RestructuringReserve
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | credit
+Period Type: | instant
+X
+- Definition Amount of decrease in the reserve for full or partial settlement through consideration other than cash. + References Reference 1: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 420 -SubTopic 10 -Section 50 -Paragraph 1 -Subparagraph (b)(2) -URI https://asc.fasb.org/extlink&oid=6394359&loc=d3e17939-110869 Reference 2: http://www.xbrl.org/2003/role/disclosureRef -Publisher FASB -Name Accounting Standards Codification -Topic 420 -SubTopic 10 -Section S99 -Paragraph 2 -Subparagraph (SAB Topic 5.P.4(b)(2)) -URI https://asc.fasb.org/extlink&oid=115931487&loc=d3e140904-122747 + Details Name: | us-gaap_RestructuringReserveSettledWithoutCash2
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | debit
+Period Type: | duration
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=hsic_HealthCareDistributionMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=hsic_TechnologyAndValueAddedServicesMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:

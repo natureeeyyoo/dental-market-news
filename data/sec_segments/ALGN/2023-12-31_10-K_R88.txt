@@ -1,0 +1,47 @@
+source_url: https://www.sec.gov/Archives/edgar/data/1097149/000109714924000011/R88.htm
+form: 10-K
+report_date: 2023-12-31
+title: Segments and Geographical Information - Long-Lived Assets by Geographic Area (Detail)
+
+Segments and Geographical Information - Long-Lived Assets by Geographic Area (Detail) - USD ($) $ in Thousands | Dec. 31, 2023 | Dec. 31, 2022
+Revenues from External Customers and Long-Lived Assets [Line Items]
+Total long-lived assets | $ 1,408,862 | $ 1,350,735
+Switzerland
+Revenues from External Customers and Long-Lived Assets [Line Items]
+Total long-lived assets | 575,432 | 532,921
+U.S.
+Revenues from External Customers and Long-Lived Assets [Line Items]
+Total long-lived assets | 210,275 | 214,804
+Other International
+Revenues from External Customers and Long-Lived Assets [Line Items]
+Total long-lived assets | $ 623,155 | $ 603,010
+X
+- Definition Long-lived assets other than financial instruments, long-term customer relationships of a financial institution, mortgage and other servicing rights, deferred policy acquisition costs, and deferred tax assets. + References Reference 1: http://www.xbrl.org/2003/role/disclosureRef -Topic 280 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 41 -Subparagraph (b) -Publisher FASB -URI https://asc.fasb.org//1943274/2147482810/280-10-50-41 + Details Name: | us-gaap_NoncurrentAssets
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | debit
+Period Type: | instant
+X
+- Definition Line items represent financial concepts included in a table. These concepts are used to disclose reportable information associated with domain members defined in one or many axes to the table. + References No definition available. + Details Name: | us-gaap_RevenuesFromExternalCustomersAndLongLivedAssetsLineItems
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:stringItemType
+Balance Type: | na
+Period Type: | duration
+X
+- Details Name: | srt_StatementGeographicalAxis=country_CH
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | srt_StatementGeographicalAxis=country_US
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | srt_StatementGeographicalAxis=algn_OtherInternationalMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:

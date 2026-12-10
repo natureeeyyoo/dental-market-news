@@ -1,0 +1,114 @@
+source_url: https://www.sec.gov/Archives/edgar/data/818479/000081847923000064/R54.htm
+form: 10-Q
+report_date: 2023-06-30
+title: RESTRUCTURING AND OTHER COSTS - PROVISIONS AND ADJUSTMENTS AND AMOUNTS APPLIED FOR ALL PLANS BY SEGMENT (Details)
+
+RESTRUCTURING AND OTHER COSTS - PROVISIONS AND ADJUSTMENTS AND AMOUNTS APPLIED FOR ALL PLANS BY SEGMENT (Details) $ in Millions | 6 Months Ended
+Jun. 30, 2023 USD ($)
+Restructuring Reserve [Roll Forward]
+Beginning Balance | $ 8
+Provisions | 64
+Amounts applied | (21)
+Change in estimates | (1)
+Ending Balance | 50
+Operating Segments | Connected Technology Solutions
+Restructuring Reserve [Roll Forward]
+Beginning Balance | 3
+Provisions | 19
+Amounts applied | (4)
+Change in estimates | (1)
+Ending Balance | 17
+Operating Segments | Essential Dental Solutions
+Restructuring Reserve [Roll Forward]
+Beginning Balance | 4
+Provisions | 21
+Amounts applied | (6)
+Change in estimates | 0
+Ending Balance | 19
+Operating Segments | Orthodontic and Implant Solutions
+Restructuring Reserve [Roll Forward]
+Beginning Balance | 1
+Provisions | 13
+Amounts applied | (2)
+Change in estimates | 0
+Ending Balance | 12
+Operating Segments | Wellspect Healthcare
+Restructuring Reserve [Roll Forward]
+Beginning Balance | 0
+Provisions | 2
+Amounts applied | (2)
+Change in estimates | 0
+Ending Balance | 0
+All Other
+Restructuring Reserve [Roll Forward]
+Beginning Balance | 0
+Provisions | 9
+Amounts applied | (7)
+Change in estimates | 0
+Ending Balance | $ 2
+X
+- Definition Amount of cash payments made as the result of exit or disposal activities. Excludes payments associated with a discontinued operation or an asset retirement obligation. + References Reference 1: http://www.xbrl.org/2003/role/disclosureRef -Topic 420 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 1 -Subparagraph (b)(2) -Publisher FASB -URI https://asc.fasb.org//1943274/2147482017/420-10-50-1 Reference 2: http://www.xbrl.org/2009/role/commonPracticeRef -Topic 230 -SubTopic 10 -Name Accounting Standards Codification -Section 45 -Paragraph 17 -Subparagraph (f) -Publisher FASB -URI https://asc.fasb.org//1943274/2147482740/230-10-45-17 + Details Name: | us-gaap_PaymentsForRestructuring
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | credit
+Period Type: | duration
+X
+- Definition Carrying amount (including both current and noncurrent portions of the accrual) as of the balance sheet date pertaining to a specified type of cost associated with exit from or disposal of business activities or restructuring pursuant to a duly authorized plan. + References Reference 1: http://www.xbrl.org/2003/role/disclosureRef -Topic 420 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 1 -Subparagraph (b)(2) -Publisher FASB -URI https://asc.fasb.org//1943274/2147482017/420-10-50-1 Reference 2: http://www.xbrl.org/2003/role/disclosureRef -Topic 420 -SubTopic 10 -Name Accounting Standards Codification -Section S99 -Paragraph 2 -Subparagraph (SAB TOPIC 5.P.4(b)(2)) -Publisher FASB -URI https://asc.fasb.org//1943274/2147479823/420-10-S99-2 + Details Name: | us-gaap_RestructuringReserve
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | credit
+Period Type: | instant
+X
+- Definition Amount of expense (reversal of expense) which increases (decreases) the restructuring reserve from an adjustment to a previously accrued restructuring liability. + References Reference 1: http://www.xbrl.org/2003/role/disclosureRef -Topic 420 -SubTopic 10 -Name Accounting Standards Codification -Section 50 -Paragraph 1 -Subparagraph (b)(2) -Publisher FASB -URI https://asc.fasb.org//1943274/2147482017/420-10-50-1 Reference 2: http://www.xbrl.org/2003/role/disclosureRef -Topic 420 -SubTopic 10 -Name Accounting Standards Codification -Section S99 -Paragraph 2 -Subparagraph (SAB Topic 5.P.4(b)(2)) -Publisher FASB -URI https://asc.fasb.org//1943274/2147479823/420-10-S99-2 + Details Name: | us-gaap_RestructuringReserveAccrualAdjustment1
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | debit
+Period Type: | duration
+X
+- Definition A roll forward is a reconciliation of a concept from the beginning of a period to the end of a period. + References No definition available. + Details Name: | us-gaap_RestructuringReserveRollForward
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:stringItemType
+Balance Type: | na
+Period Type: | duration
+X
+- Definition Restructuring Reserve Previous And Current Accrual Adjustments + References No definition available. + Details Name: | xray_RestructuringReservePreviousAndCurrentAccrualAdjustments
+Namespace Prefix: | xray_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | credit
+Period Type: | duration
+X
+- Details Name: | srt_ConsolidationItemsAxis=us-gaap_OperatingSegmentsMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=xray_ConnectedTechnologySolutionsMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=xray_EssentialDentalSolutionsMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=xray_OrthodonticAndImplantSolutionsMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=xray_WellspectHealthcareMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | srt_ConsolidationItemsAxis=us-gaap_CorporateNonSegmentMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:

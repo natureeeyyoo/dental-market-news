@@ -1,0 +1,48 @@
+source_url: https://www.sec.gov/Archives/edgar/data/1757073/000175707323000041/R72.htm
+form: 10-Q
+report_date: 2023-03-31
+title: Restructuring Activities And Related Impairments - Schedule Of Restructuring And Other Related Charges By Segment (Details)
+
+Restructuring Activities And Related Impairments - Schedule Of Restructuring And Other Related Charges By Segment (Details) - USD ($) $ in Millions | 3 Months Ended
+Mar. 31, 2023 | Apr. 01, 2022
+Restructuring Cost and Reserve [Line Items]
+Costs incurred | $ 4.3 | $ 3.7
+Specialty Products & Technologies
+Restructuring Cost and Reserve [Line Items]
+Costs incurred | 1.6 | 4.0
+Equipment & Consumables
+Restructuring Cost and Reserve [Line Items]
+Costs incurred | 2.6 | (0.9)
+Other
+Restructuring Cost and Reserve [Line Items]
+Costs incurred | $ 0.1 | $ 0.6
+X
+- Definition Line items represent financial concepts included in a table. These concepts are used to disclose reportable information associated with domain members defined in one or many axes to the table. + References No definition available. + Details Name: | us-gaap_RestructuringCostAndReserveLineItems
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:stringItemType
+Balance Type: | na
+Period Type: | duration
+X
+- Definition Amount, after cash payment, of expenses associated with exit or disposal activities pursuant to an authorized plan and expenses resulting from the write-down of assets. Excludes expenses related to a business combination, a discontinued operation or an asset retirement obligation. + References Reference 1: http://fasb.org/us-gaap/role/ref/legacyRef -Publisher FASB -Name Accounting Standards Codification -Topic 230 -SubTopic 10 -Section 45 -Paragraph 28 -Subparagraph (b) -URI https://asc.fasb.org/extlink&oid=126954810&loc=d3e3602-108585 + Details Name: | us-gaap_RestructuringCostsAndAssetImpairmentCharges
+Namespace Prefix: | us-gaap_
+Data Type: | xbrli:monetaryItemType
+Balance Type: | debit
+Period Type: | duration
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=nvst_SpecialtyProductsandTechnologiesMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=nvst_EquipmentandConsumablesMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
+X
+- Details Name: | us-gaap_StatementBusinessSegmentsAxis=us-gaap_AllOtherSegmentsMember
+Namespace Prefix:
+Data Type: | na
+Balance Type:
+Period Type:
