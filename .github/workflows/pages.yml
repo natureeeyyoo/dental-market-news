@@ -115,6 +115,8 @@ jobs:
           python-version: "3.12"
       - name: Unit tests
         run: python -m unittest discover -s tests
+      - name: Validate segments
+        run: python scripts/validate_segments.py
       - name: Validate data
         env:
           BEFORE: ${{ github.event.before }}

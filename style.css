@@ -294,3 +294,4 @@ a { color: inherit; }
 .memo-import-label { cursor: pointer; }
 .rs-imgs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .rs-imgs img { display: block; max-width: 220px; max-height: 140px; border: 1px solid var(--line); border-radius: 6px; object-fit: cover; }
+.seg-total th, .seg-total td { font-weight: 600; border-top: 1px solid var(--line); }

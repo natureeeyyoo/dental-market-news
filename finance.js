@@ -221,6 +221,45 @@ function finTable(c) {
   ]);
 }
 
+// 지역별·사업부별 매출 (data/segments.json — 분기마다 클라우드 작업이 회사 보고서에서 옮겨 적음)
+function segTable(c) {
+  const entry = ((state.seg && state.seg.companies) || []).find((f) => f.code === c.code);
+  const kinds = [["region", "지역별"], ["business", "사업부별"]];
+  const kind = kinds.some(([k]) => k === state.segKind) ? state.segKind : "region";
+  const chips = el("div", { class: "fin-periods" }, kinds.map(([k, l]) => {
+    const b = el("button", { type: "button", class: "chip", "aria-pressed": String(kind === k), text: l });
+    b.addEventListener("click", () => { state.segKind = k; renderDetail(); });
+    return b;
+  }));
+  const list = entry ? entry[kind] || [] : [];
+  if (!list.length) {
+    const note = entry && entry.notes ? entry.notes[kind] : null;
+    const msg = entry ? (note || "공개 자료 없음") : "자료 준비 중입니다(분기마다 회사 보고서에서 갱신).";
+    return el("div", {}, [chips, el("p", { class: "muted", text: msg })]);
+  }
+  const periods = list.slice(-4);
+  const names = [];
+  [...periods].reverse().forEach((p) => p.items.forEach((it) => { if (!names.includes(it.name)) names.push(it.name); }));
+  const total = (p) => p.items.reduce((a, it) => a + it.revenue, 0);
+  const amount = (v) => v.toLocaleString("ko-KR", { maximumFractionDigits: 1 });
+  const cell = (p, name) => {
+    const it = p.items.find((x) => x.name === name);
+    if (!it) return "—";
+    const t = total(p);
+    return amount(it.revenue) + (t > 0 && it.revenue >= 0 ? ` (${(it.revenue / t * 100).toFixed(1)}%)` : "");
+  };
+  const head = el("tr", {}, [el("th", { text: entry.unit || "" }), ...periods.map((p) => el("th", { class: "num" }, [link(p.source_url, p.period)]))]);
+  const rows = names.map((n) => el("tr", {}, [el("th", { text: n }), ...periods.map((p) => el("td", { class: "num", text: cell(p, n) }))]));
+  rows.push(el("tr", { class: "seg-total" }, [el("th", { text: "합계" }), ...periods.map((p) => el("td", { class: "num", text: amount(total(p)) }))]));
+  const notes = ["회사 보고서의 구분 그대로 옮겨 적은 값. 비중은 합계 대비. 기간을 누르면 원문 보고서로 이동합니다. 1~3Q는 누적."];
+  if (entry.notes && entry.notes[kind]) notes.push(entry.notes[kind]);
+  return el("div", {}, [
+    chips,
+    el("div", { class: "fin-table-wrap" }, [el("table", { class: "fin-table fin-num" }, [el("thead", {}, [head]), el("tbody", {}, rows)])]),
+    ...notes.map((t) => el("p", { class: "muted", text: t })),
+  ]);
+}
+
 function renderDetail() {
   const node = document.getElementById("detail");
   const c = ((state.market && state.market.companies) || []).find((x) => x.code === state.selected);
@@ -239,6 +278,8 @@ function renderDetail() {
       { fmt: (v) => fmtPrice(v, c.currency) })]),
     el("h3", { class: "fin-h3", text: "재무 (매출 · 매출원가율 · 영업이익 · 영업이익률)" }),
     finTable(c),
+    el("h3", { class: "fin-h3", text: "지역별 · 사업부별 매출" }),
+    segTable(c),
   );
 }
 
@@ -288,6 +329,7 @@ async function init() {
     state.market = { companies: [] };
   }
   try { state.fin = await fetch("data/financials.json" + bust).then((r) => r.ok ? r.json() : null); } catch (e) { state.fin = null; }
+  try { state.seg = await fetch("data/segments.json" + bust).then((r) => r.ok ? r.json() : null); } catch (e) { state.seg = null; }
   render();
 }
 init();
