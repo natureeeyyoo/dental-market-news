@@ -9,7 +9,7 @@ from validate import make_id, normalize_url, validate  # noqa: E402
 CATS = {
     "해외경쟁사": ["Straumann", "기타"],
     "국내경쟁사": ["덴티움", "기타"],
-    "덴탈사업": ["중국 VBP", "정책", "기타"],
+    "덴탈사업": ["중국 VBP", "정책", "학회·전시회", "기타"],
     "당사": ["당사 직접 언급", "MBK", "거시경제"],
     "AI·기타": ["AI 업계 전반", "덴탈·의료 AI", "주요 거시 뉴스"],
 }
@@ -137,6 +137,16 @@ class TestValidate(unittest.TestCase):
         # 직접 추가(manual)는 제외
         m = art("https://a.com/3", sub=pol, manual=True)
         self.assertEqual(validate(doc(art("https://a.com/1"), art("https://a.com/2", sub=pol), m), self.old, CATS), [])
+
+    def test_event_articles_capped_one_per_run(self):
+        # 학회·전시회 분류가 어느 자리에 있든(경쟁사 대표 + 학회·전시회 둘째 포함) 1회 1건
+        ev = {"category": "덴탈사업", "subcategory": "학회·전시회"}
+        a, b = art("https://a.com/2"), art("https://a.com/3")
+        a["categories"].append(ev); b["categories"].append(ev)
+        errs = validate(doc(art("https://a.com/1"), a, b), self.old, CATS)
+        self.assertEqual(len(errs), 1)
+        self.assertIn("학회·전시회", errs[0])
+        self.assertEqual(validate(doc(art("https://a.com/1"), a), self.old, CATS), [])
 
     def test_more_than_one_macro_per_run(self):
         m = ("AI·기타", "주요 거시 뉴스")

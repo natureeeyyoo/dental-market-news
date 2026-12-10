@@ -21,7 +21,7 @@ REQUIRED = ["id", "title", "date", "source", "url", "summary", "categories", "co
 TRACKING = {"fbclid", "gclid"}
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 # 1회 실행에 각각 최대 1건만 허용하는 분류
-CAPPED_ONE_PER_RUN = [("AI·기타", "AI 업계 전반"), ("AI·기타", "주요 거시 뉴스")]
+CAPPED_ONE_PER_RUN = [("AI·기타", "AI 업계 전반"), ("AI·기타", "주요 거시 뉴스"), ("덴탈사업", "학회·전시회")]
 # 대표(첫 번째) 분류 기준 1회 상한 — 경쟁사 기사 비중을 늘리려고 정책 기사는 하루 1건까지
 PRIMARY_CAPPED_ONE_PER_RUN = [("덴탈사업", "정책")]
 
