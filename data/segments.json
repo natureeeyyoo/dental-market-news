@@ -1,4 +1,1298 @@
 {
-  "updated_at": null,
-  "companies": []
+  "updated_at": "2026-12-10T10:02:01+09:00",
+  "companies": [
+    {
+      "code": "145720",
+      "name": "덴티움",
+      "unit": "억원",
+      "notes": {
+        "region": "연결 기준 국가별 매출(사업의 내용 '매출 및 수주상황'). 2026 1~3Q는 3분기 누적. 아시아등은 보고서 표기 '아시아등'.",
+        "business": "연결 영업부문 주석의 수익(매출액). 연결조정은 내부거래 제거 등 보고서의 조정 줄이며 음수. 에너지 부문 매출은 보고서에 0으로 표시됨. 2023은 에너지 부문 구분 없음."
+      },
+      "region": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "한국",
+              "revenue": 840.5
+            },
+            {
+              "name": "중국",
+              "revenue": 2022.2
+            },
+            {
+              "name": "아시아등",
+              "revenue": 465.4
+            },
+            {
+              "name": "유럽",
+              "revenue": 520.8
+            },
+            {
+              "name": "기타",
+              "revenue": 83.0
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928000355"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "한국",
+              "revenue": 893.4
+            },
+            {
+              "name": "중국",
+              "revenue": 1945.4
+            },
+            {
+              "name": "아시아등",
+              "revenue": 478.0
+            },
+            {
+              "name": "유럽",
+              "revenue": 678.5
+            },
+            {
+              "name": "기타",
+              "revenue": 82.8
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928000355"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "한국",
+              "revenue": 660.5
+            },
+            {
+              "name": "중국",
+              "revenue": 1325.9
+            },
+            {
+              "name": "아시아등",
+              "revenue": 671.5
+            },
+            {
+              "name": "유럽",
+              "revenue": 737.5
+            },
+            {
+              "name": "기타",
+              "revenue": 69.1
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928000355"
+        },
+        {
+          "period": "2026 1~3Q",
+          "items": [
+            {
+              "name": "한국",
+              "revenue": 431.6
+            },
+            {
+              "name": "중국",
+              "revenue": 1114.5
+            },
+            {
+              "name": "아시아등",
+              "revenue": 431.2
+            },
+            {
+              "name": "유럽",
+              "revenue": 374.6
+            },
+            {
+              "name": "기타",
+              "revenue": 38.2
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001423"
+        }
+      ],
+      "business": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "덴탈 부문",
+              "revenue": 5935.0
+            },
+            {
+              "name": "연결조정",
+              "revenue": -2003.2
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928000348"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "덴탈 부문",
+              "revenue": 6117.8
+            },
+            {
+              "name": "에너지 부문",
+              "revenue": 0.0
+            },
+            {
+              "name": "연결조정",
+              "revenue": -2039.8
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928000355"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "덴탈 부문",
+              "revenue": 5100.1
+            },
+            {
+              "name": "에너지 부문",
+              "revenue": 0.0
+            },
+            {
+              "name": "연결조정",
+              "revenue": -1635.6
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928000355"
+        },
+        {
+          "period": "2026 1~3Q",
+          "items": [
+            {
+              "name": "덴탈 부문",
+              "revenue": 3620.6
+            },
+            {
+              "name": "에너지 부문",
+              "revenue": 0.0
+            },
+            {
+              "name": "연결조정",
+              "revenue": -1230.5
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001423"
+        }
+      ]
+    },
+    {
+      "code": "039840",
+      "name": "디오",
+      "unit": "억원",
+      "notes": {
+        "region": "연결 기준 매출실적표의 수출/내수(국가별 구분 공시 없음). 보고서 단위 백만원을 억원으로 환산. 2026 1~3Q는 3분기 누적.",
+        "business": "매출실적표의 제품(치과용 임플란트 외)/상품(의료기기). 영업부문 주석의 의료기기제조업/의료기기판매업 금액과 같음."
+      },
+      "region": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "수출",
+              "revenue": 1123.8
+            },
+            {
+              "name": "내수",
+              "revenue": 434.4
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260306000812"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "수출",
+              "revenue": 972.0
+            },
+            {
+              "name": "내수",
+              "revenue": 224.5
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260306000812"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "수출",
+              "revenue": 1370.9
+            },
+            {
+              "name": "내수",
+              "revenue": 269.9
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260306000812"
+        },
+        {
+          "period": "2026 1~3Q",
+          "items": [
+            {
+              "name": "수출",
+              "revenue": 1037.1
+            },
+            {
+              "name": "내수",
+              "revenue": 208.7
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001442"
+        }
+      ],
+      "business": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "제품(치과용 임플란트 외)",
+              "revenue": 1380.4
+            },
+            {
+              "name": "상품(의료기기)",
+              "revenue": 177.8
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260306000812"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "제품(치과용 임플란트 외)",
+              "revenue": 1077.9
+            },
+            {
+              "name": "상품(의료기기)",
+              "revenue": 118.6
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260306000812"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "제품(치과용 임플란트 외)",
+              "revenue": 1433.1
+            },
+            {
+              "name": "상품(의료기기)",
+              "revenue": 207.7
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260306000812"
+        },
+        {
+          "period": "2026 1~3Q",
+          "items": [
+            {
+              "name": "제품(치과용 임플란트 외)",
+              "revenue": 1069.3
+            },
+            {
+              "name": "상품(의료기기)",
+              "revenue": 176.4
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001442"
+        }
+      ]
+    },
+    {
+      "code": "261200",
+      "name": "덴티스",
+      "unit": "억원",
+      "notes": {
+        "region": "지역(국가)별 매출은 연결 기준으로 공시되지 않음. 사업의 내용 매출실적표의 내수/수출은 별도 재무제표 기준(백만원 환산). 2026 1~3Q는 3분기 누적. 2025 값은 2025년 사업보고서 기준이며 2026년 3분기보고서에는 같은 2025 값이 내수 462.1/수출 464.8로 다르게 표시됨(분류 변경으로 보임, 사업보고서 값 유지).",
+        "business": "연결 영업부문 주석(고객과의 계약에서 생기는 수익의 구분) 매출액. 2026 1~3Q는 3분기 누적."
+      },
+      "region": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "내수",
+              "revenue": 379.7
+            },
+            {
+              "name": "수출",
+              "revenue": 431.6
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260330001698"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "내수",
+              "revenue": 498.5
+            },
+            {
+              "name": "수출",
+              "revenue": 447.4
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260330001698"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "내수",
+              "revenue": 422.7
+            },
+            {
+              "name": "수출",
+              "revenue": 504.2
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260330001698"
+        },
+        {
+          "period": "2026 1~3Q",
+          "items": [
+            {
+              "name": "내수",
+              "revenue": 275.2
+            },
+            {
+              "name": "수출",
+              "revenue": 392.5
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000722"
+        }
+      ],
+      "business": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "임플란트",
+              "revenue": 759.8
+            },
+            {
+              "name": "의료기기",
+              "revenue": 110.7
+            },
+            {
+              "name": "3D프린트",
+              "revenue": 48.5
+            },
+            {
+              "name": "BIO",
+              "revenue": 24.3
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000812"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "임플란트",
+              "revenue": 894.8
+            },
+            {
+              "name": "의료기기",
+              "revenue": 166.3
+            },
+            {
+              "name": "3D프린트",
+              "revenue": 57.2
+            },
+            {
+              "name": "BIO",
+              "revenue": 24.6
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260330001698"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "임플란트",
+              "revenue": 903.0
+            },
+            {
+              "name": "의료기기",
+              "revenue": 166.1
+            },
+            {
+              "name": "3D프린트",
+              "revenue": 51.3
+            },
+            {
+              "name": "BIO",
+              "revenue": 22.1
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260330001698"
+        },
+        {
+          "period": "2026 1~3Q",
+          "items": [
+            {
+              "name": "임플란트",
+              "revenue": 709.4
+            },
+            {
+              "name": "의료기기",
+              "revenue": 144.5
+            },
+            {
+              "name": "3D프린트",
+              "revenue": 22.7
+            },
+            {
+              "name": "BIO",
+              "revenue": 13.9
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000722"
+        }
+      ]
+    },
+    {
+      "code": "043150",
+      "name": "바텍",
+      "unit": "억원",
+      "notes": {
+        "region": "연결 기준 지역별 매출액(고객 소재 지역, 백만원 환산). 아시아에는 대한민국 매출이 포함되어 있음(보고서에 하위 줄로 별도 표시: 2023 365.0억, 2024 349.6억, 2025 315.4억, 2026 1~3Q 266.4억). 아프리카 2025는 보고서에 '-'(해당 없음)이라 제외. 2026 1~3Q는 3분기 누적.",
+        "business": "사업부문별 구분 공시 없음(단일 영업부문, 덴탈 이미징 사업부문(바텍)만 표시)"
+      },
+      "region": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "아시아",
+              "revenue": 1159.6
+            },
+            {
+              "name": "북아메리카",
+              "revenue": 1029.5
+            },
+            {
+              "name": "유럽",
+              "revenue": 1113.8
+            },
+            {
+              "name": "중동",
+              "revenue": 151.7
+            },
+            {
+              "name": "남아메리카",
+              "revenue": 345.5
+            },
+            {
+              "name": "오세아니아",
+              "revenue": 45.3
+            },
+            {
+              "name": "아프리카",
+              "revenue": 4.1
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000636"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "아시아",
+              "revenue": 1026.9
+            },
+            {
+              "name": "북아메리카",
+              "revenue": 1202.0
+            },
+            {
+              "name": "유럽",
+              "revenue": 1112.5
+            },
+            {
+              "name": "중동",
+              "revenue": 103.4
+            },
+            {
+              "name": "남아메리카",
+              "revenue": 358.0
+            },
+            {
+              "name": "오세아니아",
+              "revenue": 46.6
+            },
+            {
+              "name": "아프리카",
+              "revenue": 2.7
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000636"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "아시아",
+              "revenue": 1177.2
+            },
+            {
+              "name": "북아메리카",
+              "revenue": 1308.9
+            },
+            {
+              "name": "유럽",
+              "revenue": 1174.3
+            },
+            {
+              "name": "중동",
+              "revenue": 155.9
+            },
+            {
+              "name": "남아메리카",
+              "revenue": 397.6
+            },
+            {
+              "name": "오세아니아",
+              "revenue": 50.4
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000636"
+        },
+        {
+          "period": "2026 1~3Q",
+          "items": [
+            {
+              "name": "아시아",
+              "revenue": 894.2
+            },
+            {
+              "name": "북아메리카",
+              "revenue": 974.9
+            },
+            {
+              "name": "유럽",
+              "revenue": 1038.5
+            },
+            {
+              "name": "중동",
+              "revenue": 99.6
+            },
+            {
+              "name": "남아메리카",
+              "revenue": 319.6
+            },
+            {
+              "name": "오세아니아",
+              "revenue": 43.9
+            },
+            {
+              "name": "아프리카",
+              "revenue": 3.9
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000267"
+        }
+      ],
+      "business": []
+    },
+    {
+      "code": "228670",
+      "name": "레이",
+      "unit": "억원",
+      "notes": {
+        "region": "연결 재무제표 주석의 지역부문별 매출(고객 소재지 기준, 천원 환산). 2026 1~3Q는 3분기 누적(임대매출 포함 합계 850.2억).",
+        "business": "사업의 내용 매출실적표의 사업부문(디지털치료솔루션/디지털진단시스템) 매출, 보고서 단위 백만원 환산. 회계상 영업부문은 단일부문. 2026 1~3Q는 3분기 누적."
+      },
+      "region": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "국내",
+              "revenue": 212.0
+            },
+            {
+              "name": "아시아",
+              "revenue": 696.7
+            },
+            {
+              "name": "유럽",
+              "revenue": 292.2
+            },
+            {
+              "name": "미국",
+              "revenue": 237.2
+            },
+            {
+              "name": "기타",
+              "revenue": 20.8
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250325000745"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "국내",
+              "revenue": 77.0
+            },
+            {
+              "name": "아시아",
+              "revenue": 388.7
+            },
+            {
+              "name": "유럽",
+              "revenue": 218.1
+            },
+            {
+              "name": "미국",
+              "revenue": 96.3
+            },
+            {
+              "name": "기타",
+              "revenue": 18.3
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000289"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "국내",
+              "revenue": 74.1
+            },
+            {
+              "name": "아시아",
+              "revenue": 513.6
+            },
+            {
+              "name": "유럽",
+              "revenue": 178.1
+            },
+            {
+              "name": "미국",
+              "revenue": 305.5
+            },
+            {
+              "name": "기타",
+              "revenue": 41.9
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000289"
+        },
+        {
+          "period": "2026 1~3Q",
+          "items": [
+            {
+              "name": "국내",
+              "revenue": 62.3
+            },
+            {
+              "name": "아시아",
+              "revenue": 400.3
+            },
+            {
+              "name": "유럽",
+              "revenue": 129.8
+            },
+            {
+              "name": "미국",
+              "revenue": 230.7
+            },
+            {
+              "name": "기타",
+              "revenue": 27.1
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001827"
+        }
+      ],
+      "business": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "디지털치료솔루션",
+              "revenue": 972.0
+            },
+            {
+              "name": "디지털진단시스템",
+              "revenue": 486.8
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000289"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "디지털치료솔루션",
+              "revenue": 413.0
+            },
+            {
+              "name": "디지털진단시스템",
+              "revenue": 385.4
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000289"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "디지털치료솔루션",
+              "revenue": 663.0
+            },
+            {
+              "name": "디지털진단시스템",
+              "revenue": 450.2
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000289"
+        },
+        {
+          "period": "2026 1~3Q",
+          "items": [
+            {
+              "name": "디지털치료솔루션",
+              "revenue": 524.4
+            },
+            {
+              "name": "디지털진단시스템",
+              "revenue": 325.8
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001827"
+        }
+      ]
+    },
+    {
+      "code": "318060",
+      "name": "그래피",
+      "unit": "억원",
+      "notes": {
+        "region": "국가별 구분 공시 없음. 사업의 내용 매출실적표의 수출/내수(별도 재무제표 기준, 백만원 환산). 2026 1~3Q는 3분기보고서의 제10기 열(3분기 누적). 2025 값은 사업보고서 기준(3분기보고서에는 수출 179.5/합계 200.2로 약간 다르게 표시됨).",
+        "business": "연결 영업부문은 단일부문. 사업의 내용 매출실적표(별도 기준)의 구분을 보고서 소계 그대로 사용: 2023~2025는 제품이 두 소계(소재류: 형상기억 소재·기타소재·SMA / 장비류: 질소경화기·잔여레진제거장치 등·SMA 로봇시스템)로 나뉘어 표시됨. 2026 1~3Q는 보고서가 제품 소계를 하나로 표시. 2024 이전 연도 사업보고서의 제품 합계는 이 보고서에 없어 합산하지 않음."
+      },
+      "region": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "수출",
+              "revenue": 86.4
+            },
+            {
+              "name": "내수",
+              "revenue": 18.3
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001740"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "수출",
+              "revenue": 130.8
+            },
+            {
+              "name": "내수",
+              "revenue": 30.7
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001740"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "수출",
+              "revenue": 179.5
+            },
+            {
+              "name": "내수",
+              "revenue": 20.7
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001740"
+        },
+        {
+          "period": "2026 1~3Q",
+          "items": [
+            {
+              "name": "수출",
+              "revenue": 108.5
+            },
+            {
+              "name": "내수",
+              "revenue": 26.8
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000194"
+        }
+      ],
+      "business": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "제품-소재류(형상기억 소재·기타소재·SMA)",
+              "revenue": 40.4
+            },
+            {
+              "name": "제품-장비류(질소경화기·잔여레진제거장치 등·SMA 로봇시스템)",
+              "revenue": 33.2
+            },
+            {
+              "name": "상품",
+              "revenue": 28.1
+            },
+            {
+              "name": "기타매출",
+              "revenue": 3.1
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001740"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "제품-소재류(형상기억 소재·기타소재·SMA)",
+              "revenue": 68.3
+            },
+            {
+              "name": "제품-장비류(질소경화기·잔여레진제거장치 등·SMA 로봇시스템)",
+              "revenue": 28.0
+            },
+            {
+              "name": "상품",
+              "revenue": 58.8
+            },
+            {
+              "name": "기타매출",
+              "revenue": 6.5
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001740"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "제품-소재류(형상기억 소재·기타소재·SMA)",
+              "revenue": 106.1
+            },
+            {
+              "name": "제품-장비류(질소경화기·잔여레진제거장치 등·SMA 로봇시스템)",
+              "revenue": 33.9
+            },
+            {
+              "name": "상품",
+              "revenue": 50.7
+            },
+            {
+              "name": "기타매출",
+              "revenue": 9.5
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001740"
+        },
+        {
+          "period": "2026 1~3Q",
+          "items": [
+            {
+              "name": "제품",
+              "revenue": 102.3
+            },
+            {
+              "name": "상품",
+              "revenue": 27.3
+            },
+            {
+              "name": "기타매출",
+              "revenue": 5.6
+            }
+          ],
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000194"
+        }
+      ]
+    },
+    {
+      "code": "STMN.SW",
+      "name": "Straumann",
+      "unit": "백만 CHF",
+      "notes": {
+        "region": "연간(2023~2025)은 영업부문(Sales EMEA/NAM/APAC/LATAM)의 외부 고객 매출(Revenue third party), 2026 1~3Q는 3분기 보도자료의 지역별 매출. 천 CHF를 백만 CHF로 환산(소수 첫째 자리 반올림). 2023은 2024 연차보고서의 재작성(Restated) 수치.",
+        "business": "제품군별(Implant solutions / Restorative solutions / Other) 외부 매출. 2026 1~3Q는 3분기 보도자료에 제품군별 매출 공시 없어 비움(공개 자료 없음). 2023은 2024 연차보고서 수치."
+      },
+      "region": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "유럽·중동·아프리카(EMEA)",
+              "revenue": 918.4
+            },
+            {
+              "name": "북미(NAM)",
+              "revenue": 699.6
+            },
+            {
+              "name": "아시아태평양(APAC)",
+              "revenue": 451.2
+            },
+            {
+              "name": "중남미(LATAM)",
+              "revenue": 207.5
+            }
+          ],
+          "source_url": "https://www.straumann.com/content/dam/media-center/group/en/documents/annual-report/2024/Straumann_AR24_FinancialReport.pdf"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "유럽·중동·아프리카(EMEA)",
+              "revenue": 991.2
+            },
+            {
+              "name": "북미(NAM)",
+              "revenue": 710.2
+            },
+            {
+              "name": "아시아태평양(APAC)",
+              "revenue": 586.3
+            },
+            {
+              "name": "중남미(LATAM)",
+              "revenue": 216.2
+            }
+          ],
+          "source_url": "https://www.straumann.com/content/dam/media-center/group/en/documents/annual-report/2025/Straumann_AR25_FinancialReport.pdf"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "유럽·중동·아프리카(EMEA)",
+              "revenue": 1068.0
+            },
+            {
+              "name": "북미(NAM)",
+              "revenue": 705.7
+            },
+            {
+              "name": "아시아태평양(APAC)",
+              "revenue": 600.1
+            },
+            {
+              "name": "중남미(LATAM)",
+              "revenue": 231.6
+            }
+          ],
+          "source_url": "https://www.straumann.com/content/dam/media-center/group/en/documents/annual-report/2025/Straumann_AR25_FinancialReport.pdf"
+        },
+        {
+          "period": "2026 1~3Q",
+          "items": [
+            {
+              "name": "유럽·중동·아프리카(EMEA)",
+              "revenue": 829.5
+            },
+            {
+              "name": "북미(NAM)",
+              "revenue": 527.3
+            },
+            {
+              "name": "아시아태평양(APAC)",
+              "revenue": 490.4
+            },
+            {
+              "name": "중남미(LATAM)",
+              "revenue": 199.4
+            }
+          ],
+          "source_url": "https://www.straumann.com/content/dam/media-center/group/en/documents/media-release/2026/20261028_EN_Straumann-Group_press-release_Q3-2026.pdf"
+        }
+      ],
+      "business": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "임플란트 솔루션",
+              "revenue": 1320.6
+            },
+            {
+              "name": "수복 솔루션",
+              "revenue": 542.1
+            },
+            {
+              "name": "기타",
+              "revenue": 414.1
+            }
+          ],
+          "source_url": "https://www.straumann.com/content/dam/media-center/group/en/documents/annual-report/2024/Straumann_AR24_FinancialReport.pdf"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "임플란트 솔루션",
+              "revenue": 1479.0
+            },
+            {
+              "name": "수복 솔루션",
+              "revenue": 573.1
+            },
+            {
+              "name": "기타",
+              "revenue": 451.8
+            }
+          ],
+          "source_url": "https://www.straumann.com/content/dam/media-center/group/en/documents/annual-report/2025/Straumann_AR25_FinancialReport.pdf"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "임플란트 솔루션",
+              "revenue": 1529.3
+            },
+            {
+              "name": "수복 솔루션",
+              "revenue": 589.3
+            },
+            {
+              "name": "기타",
+              "revenue": 486.8
+            }
+          ],
+          "source_url": "https://www.straumann.com/content/dam/media-center/group/en/documents/annual-report/2025/Straumann_AR25_FinancialReport.pdf"
+        }
+      ]
+    },
+    {
+      "code": "NVST",
+      "name": "Envista",
+      "unit": "백만 USD",
+      "notes": {
+        "region": "SEC 원문(www.sec.gov)이 자동 접속을 차단해(Undeclared Automated Tool) 원문 표를 열 수 없었음. XBRL API(data.sec.gov)는 지역·부문 구분 값을 제공하지 않아 이번에는 비워 둠(공개 자료 없음으로 처리하지 않고 다음 갱신에서 재시도).",
+        "business": "SEC 원문(www.sec.gov)이 자동 접속을 차단해(Undeclared Automated Tool) 원문 표를 열 수 없었음. XBRL API(data.sec.gov)는 지역·부문 구분 값을 제공하지 않아 이번에는 비워 둠(공개 자료 없음으로 처리하지 않고 다음 갱신에서 재시도)."
+      },
+      "region": [],
+      "business": []
+    },
+    {
+      "code": "XRAY",
+      "name": "Dentsply Sirona",
+      "unit": "백만 USD",
+      "notes": {
+        "region": "SEC 원문(www.sec.gov)이 자동 접속을 차단해(Undeclared Automated Tool) 원문 표를 열 수 없었음. XBRL API(data.sec.gov)는 지역·부문 구분 값을 제공하지 않아 이번에는 비워 둠(공개 자료 없음으로 처리하지 않고 다음 갱신에서 재시도).",
+        "business": "SEC 원문(www.sec.gov)이 자동 접속을 차단해(Undeclared Automated Tool) 원문 표를 열 수 없었음. XBRL API(data.sec.gov)는 지역·부문 구분 값을 제공하지 않아 이번에는 비워 둠(공개 자료 없음으로 처리하지 않고 다음 갱신에서 재시도)."
+      },
+      "region": [],
+      "business": []
+    },
+    {
+      "code": "HSIC",
+      "name": "Henry Schein",
+      "unit": "백만 USD",
+      "notes": {
+        "region": "SEC 원문(www.sec.gov)이 자동 접속을 차단해(Undeclared Automated Tool) 원문 표를 열 수 없었음. XBRL API(data.sec.gov)는 지역·부문 구분 값을 제공하지 않아 이번에는 비워 둠(공개 자료 없음으로 처리하지 않고 다음 갱신에서 재시도).",
+        "business": "SEC 원문(www.sec.gov)이 자동 접속을 차단해(Undeclared Automated Tool) 원문 표를 열 수 없었음. XBRL API(data.sec.gov)는 지역·부문 구분 값을 제공하지 않아 이번에는 비워 둠(공개 자료 없음으로 처리하지 않고 다음 갱신에서 재시도)."
+      },
+      "region": [],
+      "business": []
+    },
+    {
+      "code": "ALGN",
+      "name": "Align Technology",
+      "unit": "백만 USD",
+      "notes": {
+        "region": "SEC 원문(www.sec.gov)이 자동 접속을 차단해(Undeclared Automated Tool) 원문 표를 열 수 없었음. XBRL API(data.sec.gov)는 지역·부문 구분 값을 제공하지 않아 이번에는 비워 둠(공개 자료 없음으로 처리하지 않고 다음 갱신에서 재시도).",
+        "business": "SEC 원문(www.sec.gov)이 자동 접속을 차단해(Undeclared Automated Tool) 원문 표를 열 수 없었음. XBRL API(data.sec.gov)는 지역·부문 구분 값을 제공하지 않아 이번에는 비워 둠(공개 자료 없음으로 처리하지 않고 다음 갱신에서 재시도)."
+      },
+      "region": [],
+      "business": []
+    },
+    {
+      "code": "6699.HK",
+      "name": "Angelalign",
+      "unit": "백만 USD",
+      "notes": {
+        "region": "보고 부문(중국 본토 / 글로벌 시장(중국 본토 제외)) 매출. 천 USD를 백만 USD로 환산(소수 첫째 자리 반올림). 2023은 2024 연간보고서의 재작성(Restated) 수치이며 보고서 표기는 '기타 국가·지역'.",
+        "business": "사업 라인별 매출(보고서의 business line 표). 천 USD를 백만 USD로 환산(반올림)."
+      },
+      "region": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "중국 본토",
+              "revenue": 189.0
+            },
+            {
+              "name": "글로벌 시장(중국 본토 제외)",
+              "revenue": 20.6
+            }
+          ],
+          "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0321/2025032100017.pdf"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "중국 본토",
+              "revenue": 188.2
+            },
+            {
+              "name": "글로벌 시장(중국 본토 제외)",
+              "revenue": 80.5
+            }
+          ],
+          "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032703230.pdf"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "중국 본토",
+              "revenue": 207.3
+            },
+            {
+              "name": "글로벌 시장(중국 본토 제외)",
+              "revenue": 163.0
+            }
+          ],
+          "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032703230.pdf"
+        },
+        {
+          "period": "2026 H1",
+          "items": [
+            {
+              "name": "중국 본토",
+              "revenue": 112.5
+            },
+            {
+              "name": "글로벌 시장(중국 본토 제외)",
+              "revenue": 118.2
+            }
+          ],
+          "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101563.pdf"
+        }
+      ],
+      "business": [
+        {
+          "period": "2023",
+          "items": [
+            {
+              "name": "클리어 얼라이너 치료 솔루션",
+              "revenue": 182.1
+            },
+            {
+              "name": "클리어 얼라이너 판매",
+              "revenue": 14.9
+            },
+            {
+              "name": "기타 제품 판매",
+              "revenue": 10.1
+            },
+            {
+              "name": "기타 서비스",
+              "revenue": 2.6
+            }
+          ],
+          "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0321/2025032100017.pdf"
+        },
+        {
+          "period": "2024",
+          "items": [
+            {
+              "name": "클리어 얼라이너 치료 솔루션",
+              "revenue": 179.6
+            },
+            {
+              "name": "클리어 얼라이너 판매",
+              "revenue": 74.0
+            },
+            {
+              "name": "기타 제품 판매",
+              "revenue": 12.7
+            },
+            {
+              "name": "기타 서비스",
+              "revenue": 2.4
+            }
+          ],
+          "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032703230.pdf"
+        },
+        {
+          "period": "2025",
+          "items": [
+            {
+              "name": "클리어 얼라이너 치료 솔루션",
+              "revenue": 198.3
+            },
+            {
+              "name": "클리어 얼라이너 판매",
+              "revenue": 154.4
+            },
+            {
+              "name": "기타 제품 판매",
+              "revenue": 15.5
+            },
+            {
+              "name": "기타 서비스",
+              "revenue": 2.1
+            }
+          ],
+          "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032703230.pdf"
+        },
+        {
+          "period": "2026 H1",
+          "items": [
+            {
+              "name": "클리어 얼라이너 치료 솔루션",
+              "revenue": 107.6
+            },
+            {
+              "name": "클리어 얼라이너 판매",
+              "revenue": 114.8
+            },
+            {
+              "name": "기타 제품 판매",
+              "revenue": 7.3
+            },
+            {
+              "name": "기타 서비스",
+              "revenue": 1.0
+            }
+          ],
+          "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101563.pdf"
+        }
+      ]
+    }
+  ]
 }
