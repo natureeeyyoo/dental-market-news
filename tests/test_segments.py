@@ -29,6 +29,13 @@ class TestSegments(unittest.TestCase):
             self.assertEqual(validate_segments(doc(region=[period(p)]), CODES), [], p)
         self.assertEqual(len(validate_segments(doc(region=[period("25년")]), CODES)), 1)
 
+    def test_quarter_periods_and_computed_flag(self):
+        q4 = period("2025 Q4")
+        q4["computed"] = True  # 연간 - 1~3Q 누적 같은 차감 계산값 표시
+        self.assertEqual(validate_segments(doc(region=[period("2025 Q3"), q4]), CODES), [])
+        q4["computed"] = "yes"
+        self.assertEqual(len(validate_segments(doc(region=[q4]), CODES)), 1)
+
     def test_unknown_company_rejected(self):
         self.assertEqual(len(validate_segments(doc(code="999999"), CODES)), 1)
 

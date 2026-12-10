@@ -9,7 +9,8 @@
                 "notes": {"region": "선택", "business": "선택. 예: 사업부별 구분 공시 없음"},
                 "region":   [{"period": "2025" | "2025 Q3" | "2025 H1" | "2025 1~3Q",
                               "items": [{"name": "국내", "revenue": 123.4}, ...],
-                              "source_url": "https://원문 보고서"}],
+                              "source_url": "https://원문 보고서",
+                              "computed": true  # 선택: 누적끼리 뺀 분기값(예: 연간 - 1~3Q)}],
                 "business": [ ...같은 형식... ]}]}
 """
 import json
@@ -67,6 +68,8 @@ def validate_segments(doc, codes):
                 if pl in seen_p:
                     errs.append(f"{where}: 같은 기간이 두 번 나옴")
                 seen_p.add(pl)
+                if "computed" in p and not isinstance(p["computed"], bool):
+                    errs.append(f"{where}: computed는 true/false만 허용")
                 if not _url_ok(p.get("source_url")):
                     errs.append(f"{where}: source_url은 원문 보고서의 http(s) 주소여야 함")
                 items = p.get("items")

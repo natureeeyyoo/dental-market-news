@@ -41,6 +41,10 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python scripts/fetch_financials.py || echo "::warning::재무 수집 실패 - 직전 데이터 유지"
+      - name: Fetch SEC segment notes
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python scripts/fetch_sec_segments.py || echo "::warning::SEC 부문 주석 수집 실패 - 직전 파일 유지"
       - name: Check new disclosures
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}

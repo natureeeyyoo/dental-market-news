@@ -231,13 +231,24 @@ function segTable(c) {
     b.addEventListener("click", () => { state.segKind = k; renderDetail(); });
     return b;
   }));
-  const list = entry ? entry[kind] || [] : [];
+  const all = entry ? entry[kind] || [] : [];
+  // 연간 보기: 연도·누적(1~3Q) / 분기 보기: 단일 분기(없으면 반기)
+  const isQ = (p) => / Q[1-4]$/.test(p.period), isH = (p) => / H[12]$/.test(p.period);
+  const qList = all.some(isQ) ? all.filter(isQ) : all.filter(isH);
+  const views = [["연간", all.filter((p) => !isQ(p) && !isH(p))], [all.some(isQ) ? "분기" : "반기", qList]];
+  const view = views.find(([l, ps]) => l === state.segView && ps.length) || views.find(([, ps]) => ps.length) || views[0];
+  const viewChips = el("div", { class: "fin-periods" }, views.filter(([, ps]) => ps.length).map(([l]) => {
+    const b = el("button", { type: "button", class: "chip", "aria-pressed": String(view[0] === l), text: l });
+    b.addEventListener("click", () => { state.segView = l; renderDetail(); });
+    return b;
+  }));
+  const list = view[1];
   if (!list.length) {
     const note = entry && entry.notes ? entry.notes[kind] : null;
     const msg = entry ? (note || "공개 자료 없음") : "자료 준비 중입니다(분기마다 회사 보고서에서 갱신).";
     return el("div", {}, [chips, el("p", { class: "muted", text: msg })]);
   }
-  const periods = list.slice(-4);
+  const periods = list.slice(view[0] === "연간" ? -4 : -8);
   const names = [];
   [...periods].reverse().forEach((p) => p.items.forEach((it) => { if (!names.includes(it.name)) names.push(it.name); }));
   const total = (p) => p.items.reduce((a, it) => a + it.revenue, 0);
@@ -248,13 +259,14 @@ function segTable(c) {
     const t = total(p);
     return amount(it.revenue) + (t > 0 && it.revenue >= 0 ? ` (${(it.revenue / t * 100).toFixed(1)}%)` : "");
   };
-  const head = el("tr", {}, [el("th", { text: entry.unit || "" }), ...periods.map((p) => el("th", { class: "num" }, [link(p.source_url, p.period)]))]);
+  const head = el("tr", {}, [el("th", { text: entry.unit || "" }), ...periods.map((p) => el("th", { class: "num" }, [link(p.source_url, p.period + (p.computed ? "*" : ""))]))]);
   const rows = names.map((n) => el("tr", {}, [el("th", { text: n }), ...periods.map((p) => el("td", { class: "num", text: cell(p, n) }))]));
   rows.push(el("tr", { class: "seg-total" }, [el("th", { text: "합계" }), ...periods.map((p) => el("td", { class: "num", text: amount(total(p)) }))]));
   const notes = ["회사 보고서의 구분 그대로 옮겨 적은 값. 비중은 합계 대비. 기간을 누르면 원문 보고서로 이동합니다. 1~3Q는 누적."];
+  if (periods.some((p) => p.computed)) notes.push("* 보고서의 누적 값끼리 뺀 계산값입니다(예: 4분기 = 연간 - 1~3분기 누적).");
   if (entry.notes && entry.notes[kind]) notes.push(entry.notes[kind]);
   return el("div", {}, [
-    chips,
+    chips, viewChips,
     el("div", { class: "fin-table-wrap" }, [el("table", { class: "fin-table fin-num" }, [el("thead", {}, [head]), el("tbody", {}, rows)])]),
     ...notes.map((t) => el("p", { class: "muted", text: t })),
   ]);
