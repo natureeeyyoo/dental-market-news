@@ -307,3 +307,5 @@ a { color: inherit; }
 .wn-legend { display: grid; grid-template-columns: max-content 1fr; gap: 6px 10px; align-items: baseline; margin: 0 0 14px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; font-size: 0.875rem; }
 .wn-legend dt { margin: 0; }
 .wn-legend dd { margin: 0; line-height: 1.6; }
+.wn-imp { margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid var(--teal); background: var(--teal-tint); border-radius: 0 6px 6px 0; font-size: 0.9375rem; line-height: 1.6; }
+.wn-imp strong { color: var(--teal); margin-right: 4px; }

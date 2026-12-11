@@ -66,6 +66,23 @@ class TestWorld(unittest.TestCase):
         self.assertTrue(validate_world(doc(), old, CFG))
         self.assertEqual(validate_world(doc(item(), item("https://x.com/new")), old, CFG), [])
 
+    def test_implication_optional_and_short(self):
+        a = item(); a["implication"] = "미국 판매 제품 관세 부담이 커질 수 있다."
+        self.assertEqual(validate_world(doc(a), None, CFG), [])
+        a["implication"] = "가" * 201
+        self.assertTrue(validate_world(doc(a), None, CFG))
+        a["implication"] = 3
+        self.assertTrue(validate_world(doc(a), None, CFG))
+
+    def test_implication_can_be_added_once_to_existing(self):
+        old = doc(item())
+        added = copy.deepcopy(old); added["items"][0]["implication"] = "시사점"
+        self.assertEqual(validate_world(added, old, CFG), [])
+        changed = copy.deepcopy(added); changed["items"][0]["implication"] = "바뀐 시사점"
+        self.assertTrue(validate_world(changed, added, CFG))
+        both = copy.deepcopy(added); both["items"][0]["title"] = "바뀐 제목"
+        self.assertTrue(validate_world(both, old, CFG))
+
 
 if __name__ == "__main__":
     unittest.main()

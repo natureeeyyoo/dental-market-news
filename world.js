@@ -43,6 +43,7 @@ function card(i) {
     el("h2", { class: "rs-title" }, [title]),
     el("p", { class: "rs-date", text: `${i.source} · ${i.date}` }),
     el("p", { class: "rs-memo", text: i.summary }),
+    i.implication ? el("p", { class: "wn-imp" }, [el("strong", { text: "당사 시사점 " }), document.createTextNode(i.implication)]) : null,
   ]);
 }
 

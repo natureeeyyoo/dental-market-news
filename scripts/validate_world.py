@@ -21,6 +21,7 @@ DATA = "data/world.json"
 CONFIG = "config/countries.json"
 REQUIRED = ["id", "date", "collected_at", "country", "group", "topic", "title", "source", "url", "summary"]
 MAX_NEW = 5
+MAX_IMPLICATION = 200  # 당사 시사점(선택): 짧은 한두 문장
 GENERAL = "주요 일반 뉴스"
 
 
@@ -58,6 +59,9 @@ def validate_world(new: dict, old, cfg: dict) -> list:
             errs.append(f"{where}: date는 YYYY-MM-DD")
         if not _valid_timestamp(a["collected_at"]):
             errs.append(f"{where}: collected_at은 시간대가 있는 ISO 시각")
+        imp = a.get("implication")
+        if imp is not None and (not isinstance(imp, str) or not imp.strip() or len(imp) > MAX_IMPLICATION):
+            errs.append(f"{where}: implication은 {MAX_IMPLICATION}자 이하 문자열")
         key = dedup_key(url)
         if a["id"] in seen_id or key in seen_key:
             errs.append(f"{where}: 중복 기사 {url}")
@@ -70,7 +74,7 @@ def validate_world(new: dict, old, cfg: dict) -> list:
             old_ids.add(a["id"])
             if a["id"] not in new_by_id:
                 errs.append(f"기존 항목 삭제됨: {a['id']} {a.get('title')}")
-            elif new_by_id[a["id"]] != a:
+            elif new_by_id[a["id"]] != a and not _adds_implication(a, new_by_id[a["id"]]):
                 errs.append(f"기존 항목 변경됨: {a['id']} {a.get('title')}")
         added = [a for a in items if a.get("id") not in old_ids]
         if len(added) > MAX_NEW:
@@ -78,6 +82,11 @@ def validate_world(new: dict, old, cfg: dict) -> list:
         if sum(a.get("topic") == GENERAL for a in added) > 1:
             errs.append(f"'{GENERAL}'는 1회 최대 1건")
     return errs
+
+
+def _adds_implication(old_a: dict, new_a: dict) -> bool:
+    """기존 항목에 없던 implication을 한 번 채우는 변경만 허용한다."""
+    return "implication" not in old_a and {k: v for k, v in new_a.items() if k != "implication"} == old_a
 
 
 def _load_base(ref: str):
