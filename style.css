@@ -295,3 +295,12 @@ a { color: inherit; }
 .rs-imgs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .rs-imgs img { display: block; max-width: 220px; max-height: 140px; border: 1px solid var(--line); border-radius: 6px; object-fit: cover; }
 .seg-total th, .seg-total td { font-weight: 600; border-top: 1px solid var(--line); }
+/* 국가별 뉴스 */
+.wn-intro { margin: 0 0 10px; font-size: 0.875rem; }
+.wn-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
+.wn-group { font-size: 0.75rem; font-weight: 700; padding: 1px 8px; border-radius: 4px; color: #fff; background: var(--ink-soft); }
+.wn-group[data-group="A"] { background: var(--c-overseas); }
+.wn-group[data-group="B"] { background: var(--c-dental); }
+.wn-group[data-group="C"] { background: var(--c-ai); }
+.wn-country { font-weight: 700; font-size: 0.875rem; }
+#wn-list .rs-date { margin: 2px 0 0; }

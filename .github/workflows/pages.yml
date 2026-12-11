@@ -133,6 +133,15 @@ jobs:
           else
             python scripts/validate.py
           fi
+      - name: Validate world news
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            python scripts/validate_world.py --base "$BEFORE"
+          else
+            python scripts/validate_world.py
+          fi
 
   deploy:
     needs: validate

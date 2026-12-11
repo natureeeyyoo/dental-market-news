@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'">
+<title>국가별 뉴스 | 덴탈 시장·경쟁사 뉴스</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css?v=20">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <h1>국가별 뉴스</h1>
+    <div class="masthead-side">
+      <nav class="mast-links" aria-label="바로가기">
+        <a href="index.html">← 뉴스 대시보드</a>
+        <a href="finance.html">주가·재무</a>
+        <a href="links.html">공시·IR 링크</a>
+        <a href="research.html">조사 아카이브</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="links-page">
+  <p class="muted wn-intro">A·B·C 그룹 나라에서 수출 사업에 영향을 주는 뉴스(무역·관세, 환율, 의료 인허가, 정치·안보, 경제)와 아주 큰 일반 뉴스를 평일 아침 모읍니다. A그룹일수록 더 낮은 기준으로 싣습니다.</p>
+  <div class="rs-filters">
+    <div class="rs-row"><span class="rs-label">그룹</span><div class="chips" id="wn-groups"></div></div>
+    <div class="rs-row"><span class="rs-label">나라</span><div class="chips" id="wn-countries"></div></div>
+    <div class="rs-row"><span class="rs-label">주제</span><div class="chips" id="wn-topics"></div></div>
+  </div>
+  <p class="muted" id="wn-count"></p>
+  <div id="wn-list"><p class="muted">불러오는 중…</p></div>
+</main>
+<script src="world.js?v=1"></script>
+</body>
+</html>
