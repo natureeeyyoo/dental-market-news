@@ -70,6 +70,11 @@ async function init() {
     const [data, cfg] = await Promise.all(["data/world.json", "config/countries.json"].map((u) =>
       fetch(u + "?t=" + Date.now()).then((r) => { if (!r.ok) throw new Error(u); return r.json(); })));
     st.cfg = cfg;
+    // 그룹별 포함 나라 안내(config/countries.json 그대로)
+    document.getElementById("wn-legend").replaceChildren(...Object.entries(cfg.groups).flatMap(([g, cs]) => [
+      el("dt", {}, [el("span", { class: "wn-group", "data-group": g, text: `${g}그룹` })]),
+      el("dd", { text: cs.join(", ") }),
+    ]));
     st.items = (data.items || []).slice().sort((a, b) => (b.date + b.collected_at).localeCompare(a.date + a.collected_at));
     render();
   } catch (e) {

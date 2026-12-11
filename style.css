@@ -304,3 +304,6 @@ a { color: inherit; }
 .wn-group[data-group="C"] { background: var(--c-ai); }
 .wn-country { font-weight: 700; font-size: 0.875rem; }
 #wn-list .rs-date { margin: 2px 0 0; }
+.wn-legend { display: grid; grid-template-columns: max-content 1fr; gap: 6px 10px; align-items: baseline; margin: 0 0 14px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; font-size: 0.875rem; }
+.wn-legend dt { margin: 0; }
+.wn-legend dd { margin: 0; line-height: 1.6; }
