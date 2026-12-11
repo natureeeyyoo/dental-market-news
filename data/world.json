@@ -1,5 +1,42 @@
 {
-  "last_updated": null,
-  "last_run": null,
-  "items": []
+  "last_updated": "2026-12-11T15:08:00+09:00",
+  "last_run": "2026-12-11T15:08:00+09:00",
+  "items": [
+    {
+      "id": "3b23d713aa83",
+      "date": "2026-12-11",
+      "collected_at": "2026-12-11T15:08:00+09:00",
+      "country": "미국",
+      "group": "A",
+      "topic": "무역·관세",
+      "title": "미 하원, 대중국 AI칩 수출통제 3법 담은 국방수권법 부결(찬성 197·반대 224)",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/10/congress-tries-to-squeeze-chip-export-controls-through-year-end-logjam.html",
+      "summary": "미 하원이 MATCH법·AI Overwatch법·Chip Security법 등 칩 수출통제 조항이 담긴 국방수권법(NDAA)을 197대 224로 부결시켰다. 이 조항들은 AI 칩, 반도체 제조장비, 컴퓨팅 자원 원격 접속을 제한하는 내용이다. 하원이 법안을 고쳐 다시 표결하거나 상원이 자체 NDAA를 처리할 수 있으며, 현 의회는 1월 3일에 끝난다."
+    },
+    {
+      "id": "589d54abb44a",
+      "date": "2026-12-10",
+      "collected_at": "2026-12-11T15:08:00+09:00",
+      "country": "브라질",
+      "group": "B",
+      "topic": "환율·금융",
+      "title": "브라질, 중국서 첫 위안화 채권(판다본드) 6억7,400만 달러 발행",
+      "source": "The China-Global South Project",
+      "url": "https://chinaglobalsouth.com/2026/12/10/brazil-first-panda-bond-sale-china/",
+      "summary": "브라질 재무부가 12월 10일 중국에서 첫 위안화 채권(판다본드)을 발행해 6억7,400만 달러(미 달러 환산)를 조달했다. 3년물 금리는 2.60%, 5년물은 2.99%로 모두 재무부 당초 목표보다 낮았다. 조달한 위안화는 미 달러로 바꿔 연방 공공부채 상환에 쓰며, 투자자와 조달 통화를 다변화하는 목적도 있다."
+    },
+    {
+      "id": "ea473be70b92",
+      "date": "2026-12-10",
+      "collected_at": "2026-12-11T15:08:00+09:00",
+      "country": "베트남",
+      "group": "C",
+      "topic": "무역·관세",
+      "title": "베트남 총리 \"미국과 상호 무역협정 협상 완료\"…미국은 확인 안 해",
+      "source": "The Vietnamese Magazine",
+      "url": "https://thevietnamese.org/2026/12/viet-nam-concludes-u-s-tariff-talks-as-ha-noi-fast-tracks-920-million-trump-tower-project/",
+      "summary": "레민흥 베트남 총리가 12월 9일 미국과의 상호 무역협정 협상을 마쳤으며 양측이 결과 발표를 준비 중이라고 밝혔다. 미 무역대표부(USTR)는 11월 25일 베트남산에 최대 35% 관세를 제안했고, 합의가 미국 요구를 충족하면 20% 적용을 검토하겠다고 했다. 12월 10일 오전 기준 미국은 합의를 확인하지 않았다."
+    }
+  ]
 }
