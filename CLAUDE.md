@@ -15,7 +15,7 @@
 |---|---|---|
 | 평일 07:30(KST) 기사 수집 | Claude 클라우드 예약 작업 `trig_01AGhGCwWv6sLski5WezoaKE` | 지시서 `routine/PROMPT.md` |
 | 기사 직접 추가 즉시 처리 | Claude 클라우드 예약 작업 `trig_01UahUKbeJ93nhFHxtm1j3jy` | 지시서 `routine/MANUAL.md` (정기 수집 9단계에서도 처리) |
-| 평일 07:00(KST) 국가별 뉴스 | Claude 클라우드 예약 작업 (아래 id) | 지시서 `routine/WORLD.md`, 데이터 `data/world.json`, 나라·주제 `config/countries.json` |
+| 평일 07:00(KST) 국가별 뉴스 | Claude 클라우드 예약 작업 `trig_01Avfa7NReix9RbSBs6G4eau` | 지시서 `routine/WORLD.md`, 데이터 `data/world.json`, 나라·주제 `config/countries.json` |
 | 분기 지역별·사업부별 매출 (4·5·8·11월 20일 07:00 KST) | Claude 클라우드 예약 작업 `trig_01UkkLta8HuwqNeWcRJkwQbN` | 지시서 `routine/SEGMENTS.md`, 데이터 `data/segments.json` |
 | 주가·재무·공시 갱신, 조사·메모 양식 처리, 검증, 배포 | GitHub Actions `.github/workflows/pages.yml` | `scripts/` |
 
