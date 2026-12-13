@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-11T07:44:15+09:00",
+  "last_updated": "2026-12-14T07:32:25+09:00",
   "articles": [
     {
       "id": "2a0cd35a1ea2",
@@ -515,9 +515,74 @@
         }
       ],
       "collected_at": "2026-12-11T07:44:15+09:00"
+    },
+    {
+      "id": "f3a5151a5aa1",
+      "title": "덴티움, 연조직 관리 핸즈온 세미나 '연조직 요리사' 개최",
+      "date": "2026-12-12",
+      "source": "치과신문",
+      "url": "https://www.dentalnews.or.kr/news/article.html?no=48999",
+      "summary": "덴티움이 11월 29일 덴티움 지식산업센터에서 핸즈온 중심의 연조직 관리 프로그램 '연조직 요리사'를 열었다. 경희치대 교수들이 Collagen Graft x1D와 OSTEON Xeno Collagen의 임상 적용을 강연했고, 돼지뼈를 이용해 flap design, fixation, handling 실습을 진행했다. 덴티움은 다음 세미나를 내년 6월 19일에 열 예정이다.",
+      "categories": [
+        {
+          "category": "국내경쟁사",
+          "subcategory": "덴티움"
+        }
+      ],
+      "collected_at": "2026-12-14T07:32:25+09:00"
+    },
+    {
+      "id": "11206f86a01c",
+      "title": "헨리샤인원 \"AI 진단 도구 도입 1년간 67% 증가\"",
+      "title_original": "Adoption of AI diagnostic tools in dentistry rose 67% in a year, Henry Schein One reports",
+      "date": "2026-12-12",
+      "source": "Oral Health Group",
+      "url": "https://www.oralhealthgroup.com/dental-industry/adoption-of-ai-diagnostic-tools-in-dentistry-rose-67-in-a-year-henry-schein-one-reports-1004000892",
+      "summary": "헨리샤인원의 '2027 Dental Trends Outlook'에 따르면 AI 진단 도구 도입이 지난 1년간 67% 늘었다. 개인 치과 대상 판에서는 46%가 AI 영상 보조 도구를 사용 중이거나 검토 중이었고, 이 가운데 AI 사용 치과의사의 82%가 방사선 영상 판독에 썼다. 개인 치과의 절반 가까이는 사람 감독 상실을 주요 우려로 꼽았다.",
+      "categories": [
+        {
+          "category": "해외경쟁사",
+          "subcategory": "Henry Schein"
+        },
+        {
+          "category": "AI·기타",
+          "subcategory": "덴탈·의료 AI"
+        }
+      ],
+      "collected_at": "2026-12-14T07:32:25+09:00"
+    },
+    {
+      "id": "aef3ed5216bc",
+      "title": "오스템임플란트 2215억 횡령 후 증권 집단소송 허가 확정…4년 만",
+      "date": "2026-12-13",
+      "source": "세이프타임즈",
+      "url": "https://www.safetimes.co.kr/news/articleView.html?idxno=248523",
+      "summary": "오스템임플란트 재무관리팀장이 2020년 1월부터 2021년 10월까지 2215억원을 횡령했고, 회사가 내부회계관리제도가 효과적이라고 밝힌 2021년 3월 18일부터 횡령 공시 전날까지 주식을 취득한 투자자들의 증권 집단소송 허가가 확정됐다. 대법원이 9월 28일 회사의 재항고를 기각했고 잠정 피해 투자자는 약 1만6000명이다. 허가 확정이 배상 책임 인정은 아니며 허위공시 여부와 배상액은 본안 재판에서 판단한다.",
+      "categories": [
+        {
+          "category": "당사",
+          "subcategory": "당사 직접 언급"
+        }
+      ],
+      "collected_at": "2026-12-14T07:32:25+09:00"
+    },
+    {
+      "id": "25f641e5df0e",
+      "title": "독일 'IDS 2027' 약 100일 앞으로…국내 기업 약 160개사 참가 확정",
+      "date": "2026-12-13",
+      "source": "치과신문",
+      "url": "https://www.dentalnews.or.kr/news/article.html?no=48995",
+      "summary": "IDS 2027은 2027년 3월 16~20일 독일 쾰른에서 열리며 2,000개 이상 기업이 참가할 전망이다. 13개 홀 약 18만㎡ 규모로 현재 98%가 예약됐고, 국내 기업 약 160개사가 참가를 확정했다. 오스템임플란트, 바텍, 레이, 메디트, 덴티움 등이 참가하며 한국치과의료기기산업협회 공동관도 운영된다.",
+      "categories": [
+        {
+          "category": "덴탈사업",
+          "subcategory": "학회·전시회"
+        }
+      ],
+      "collected_at": "2026-12-14T07:32:25+09:00"
     }
   ],
-  "last_run": "2026-12-11T07:44:15+09:00",
+  "last_run": "2026-12-14T07:32:25+09:00",
   "source_status": {
     "덴탈아리랑": {
       "failing_since": "2026-12-09",
