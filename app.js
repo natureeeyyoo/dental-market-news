@@ -39,7 +39,7 @@ function noteIssueUrl(a, text) {
 }
 
 const state = { articles: [], categories: {}, category: "전체", subcategory: null, query: "", onlyStarred: false,
-  starred: loadStars(), notes: loadNotes(), shared: {}, editing: null };
+  starred: loadStars(), notes: loadNotes(), shared: {}, editing: null, hidden: {}, showHidden: false };
 
 function categoryRank(a) {
   const main = (a.categories || [])[0];
@@ -115,7 +115,7 @@ function renderSourceAlert(status) {
 }
 
 function renderTabs() {
-  const visible = state.articles.filter((a) => !a.hidden);
+  const visible = visibleArticles(state.articles.filter((a) => !a.hidden), state.hidden, state.showHidden);
   const count = (cat) => cat === "전체" ? visible.length
     : visible.filter((a) => (a.categories || []).some((c) => c.category === cat)).length;
   const tabs = document.getElementById("tabs");
@@ -158,7 +158,7 @@ function renderArticle(a, today) {
   const mine = state.notes[a.id];
   const memoBtn = el("button", { type: "button", class: "memo-btn" + (mine ? " has-memo" : ""), text: mine ? "📝 메모" : "메모" });
   memoBtn.addEventListener("click", () => { state.editing = state.editing === a.id ? null : a.id; renderFeed(); });
-  return el("article", { class: "article" + (on ? " is-starred" : "") }, [
+  return el("article", { class: "article" + (on ? " is-starred" : "") + (state.hidden[a.id] ? " is-hidden" : "") }, [
     star,
     meta,
     el("h2", { class: "title" }, [
@@ -179,7 +179,7 @@ function renderArticle(a, today) {
       el("p", { class: "memo-text", text: mine.text }),
     ]) : null,
     state.editing === a.id ? memoEditor(a) : null,
-    el("div", { class: "memo-row" }, [memoBtn]),
+    el("div", { class: "memo-row" }, [memoBtn, hideControl(a, state.hidden, el)]),
   ]);
 }
 
@@ -221,14 +221,16 @@ function importNotes(file) {
 
 function renderFeed() {
   const feed = document.getElementById("feed");
-  const list = sortArticles(filterArticles(state.articles, state));
+  const list = sortArticles(filterArticles(visibleArticles(state.articles, state.hidden, state.showHidden), state));
+  const toggle = () => hiddenToggle(hiddenCount(filterArticles(state.articles, state), state.hidden), state.showHidden, el,
+    () => { state.showHidden = !state.showHidden; render(); });
   if (!list.length) {
     const msg = state.onlyStarred && !state.query && state.category === "전체"
       ? "중요 표시한 기사가 없습니다. 기사 오른쪽 위 ☆를 눌러 표시하세요."
       : state.query || state.category !== "전체" || state.onlyStarred
       ? "조건에 맞는 기사가 없습니다. 다른 분류나 검색어를 선택해 보세요."
       : "표시할 기사가 없습니다";
-    feed.replaceChildren(el("p", { class: "empty", text: msg }));
+    feed.replaceChildren(el("p", { class: "empty", text: msg }), toggle() || "");
     return;
   }
   const today = kstDate();
@@ -247,7 +249,7 @@ function renderFeed() {
       ]),
       el("div", { class: "day-list" }, arts.map((a) => renderArticle(a, today))),
     ]);
-  }));
+  }), toggle() || "");
 }
 
 // 탭이 더 있을 때만 오른쪽 흐림 표시
@@ -269,10 +271,12 @@ async function init() {
   const dataFile = params.get("data") === "sample" ? "data/sample.json" : "data/articles.json";
   const bust = `?v=${Date.now()}`;
   try {
-    const [data, cats] = await Promise.all([
+    const [data, cats, hidden] = await Promise.all([
       fetch(dataFile + bust).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
       fetch("config/categories.json" + bust).then((r) => r.json()),
+      loadHidden(),
     ]);
+    state.hidden = hidden;
     state.articles = data.articles || [];
     state.categories = cats;
     renderUpdated(data.last_run || data.last_updated);

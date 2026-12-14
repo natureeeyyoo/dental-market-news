@@ -1,7 +1,7 @@
 "use strict";
 
 // 국가별 뉴스: data/world.json 을 그룹·나라·주제로 거른다. 같은 줄 안은 OR, 줄끼리는 AND.
-const st = { items: [], cfg: null, groups: new Set(), countries: new Set(), topics: new Set() };
+const st = { items: [], cfg: null, groups: new Set(), countries: new Set(), topics: new Set(), hidden: {}, showHidden: false };
 
 function el(tag, props = {}, children = []) {
   const n = document.createElement(tag);
@@ -34,7 +34,7 @@ function chipRow(nodeId, values, on, field, label = (v) => v) {
 function card(i) {
   const href = safeUrl(i.url);
   const title = href ? el("a", { href, target: "_blank", rel: "noopener noreferrer", text: i.title }) : document.createTextNode(i.title);
-  return el("article", { class: "rs-card" }, [
+  return el("article", { class: "rs-card" + (st.hidden[i.id] ? " is-hidden" : "") }, [
     el("div", { class: "wn-tags" }, [
       el("span", { class: "wn-group", "data-group": i.group, text: i.group }),
       el("span", { class: "wn-country", text: i.country }),
@@ -44,6 +44,7 @@ function card(i) {
     el("p", { class: "rs-date", text: `${i.source} · ${i.date}` }),
     el("p", { class: "rs-memo", text: i.summary }),
     i.implication ? el("p", { class: "wn-imp" }, [el("strong", { text: "당사 시사점 " }), document.createTextNode(i.implication)]) : null,
+    el("div", { class: "memo-row" }, [hideControl(i, st.hidden, el)]),
   ]);
 }
 
@@ -58,18 +59,21 @@ function render() {
   chipRow("wn-countries", shown, st.countries, "country");
   chipRow("wn-topics", st.cfg.topics.filter((t) => st.items.some((i) => i.topic === t)), st.topics, "topic");
 
-  const list = st.items.filter((i) => pass(i));
+  const matched = st.items.filter((i) => pass(i));
+  const list = visibleArticles(matched, st.hidden, st.showHidden);
   document.getElementById("wn-count").textContent = st.items.length ? `${list.length}건` : "";
   const box = document.getElementById("wn-list");
+  const toggle = hiddenToggle(hiddenCount(matched, st.hidden), st.showHidden, el, () => { st.showHidden = !st.showHidden; render(); }) || "";
   if (!st.items.length) box.replaceChildren(el("p", { class: "muted", text: "아직 모인 기사가 없습니다. 평일 아침 7시에 갱신됩니다." }));
-  else if (!list.length) box.replaceChildren(el("p", { class: "muted", text: "조건에 맞는 기사가 없습니다." }));
-  else box.replaceChildren(...list.map(card));
+  else if (!list.length) box.replaceChildren(el("p", { class: "muted", text: "조건에 맞는 기사가 없습니다." }), toggle);
+  else box.replaceChildren(...list.map(card), toggle);
 }
 
 async function init() {
   try {
     const [data, cfg] = await Promise.all(["data/world.json", "config/countries.json"].map((u) =>
       fetch(u + "?t=" + Date.now()).then((r) => { if (!r.ok) throw new Error(u); return r.json(); })));
+    st.hidden = await loadHidden();
     st.cfg = cfg;
     // 그룹별 포함 나라 안내(config/countries.json 그대로)
     document.getElementById("wn-legend").replaceChildren(...Object.entries(cfg.groups).flatMap(([g, cs]) => [

@@ -60,12 +60,13 @@ jobs:
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
           exit 1
 
-  # 이슈 이벤트 때만: 저장소 주인이 올린 '조사추가'·'기사메모' 이슈를 반영하고 결과를 댓글로 남긴다.
+  # 이슈 이벤트 때만: 저장소 주인이 올린 '조사추가'·'기사메모'·'기사숨김' 이슈를 반영하고 결과를 댓글로 남긴다.
   # 이슈 본문은 셸에 넣지 않는다(파이썬이 이벤트 JSON 파일을 직접 읽음).
   issue_data:
     if: >-
       github.event_name == 'issues' && github.event.issue.user.login == github.repository_owner &&
-      (contains(github.event.issue.labels.*.name, '조사추가') || contains(github.event.issue.labels.*.name, '기사메모'))
+      (contains(github.event.issue.labels.*.name, '조사추가') || contains(github.event.issue.labels.*.name, '기사메모') ||
+       contains(github.event.issue.labels.*.name, '기사숨김'))
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -90,7 +91,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/research.json data/notes.json .github/ISSUE_TEMPLATE/add-research.yml
+          git add data/research.json data/notes.json data/hidden.json .github/ISSUE_TEMPLATE/add-research.yml
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -m "data: 조사·메모 반영 #$NUMBER"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 10; done

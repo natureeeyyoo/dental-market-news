@@ -17,11 +17,13 @@
 | 기사 직접 추가 즉시 처리 | Claude 클라우드 예약 작업 `trig_01UahUKbeJ93nhFHxtm1j3jy` | 지시서 `routine/MANUAL.md` (정기 수집 9단계에서도 처리) |
 | 평일 07:00(KST) 국가별 뉴스 | Claude 클라우드 예약 작업 `trig_01Avfa7NReix9RbSBs6G4eau` | 지시서 `routine/WORLD.md`, 데이터 `data/world.json`, 나라·주제 `config/countries.json` |
 | 분기 지역별·사업부별 매출 (4·5·8·11월 20일 07:00 KST) | Claude 클라우드 예약 작업 `trig_01UkkLta8HuwqNeWcRJkwQbN` | 지시서 `routine/SEGMENTS.md`, 데이터 `data/segments.json` |
-| 주가·재무·공시 갱신, 조사·메모 양식 처리, 검증, 배포 | GitHub Actions `.github/workflows/pages.yml` | `scripts/` |
+| 주가·재무·공시 갱신, 조사·메모·기사 숨김 양식 처리, 검증, 배포 | GitHub Actions `.github/workflows/pages.yml` | `scripts/` |
 
 - 예약 작업 관리: https://claude.ai/code/routines (사용자 개인 Claude 계정)
 - 알림: 매체 2회 연속 접속 실패, 기사 저장 실패 시 Claude 앱 푸시 알림.
 - `data/articles.json`의 `source_status`에서 `known_blocked: true`는 사람이 정한 "알려진 차단 매체"(현재 덴탈아리랑 — 해외 접속 차단, Dental Tribune — 클라우드 접속 시 봇 확인 화면). 7일마다 자동 재확인.
+
+- 기사 숨김: 카드의 "숨기기" → GitHub '기사 숨기기' 양식(라벨 `기사숨김`) → Actions가 `data/hidden.json`에 반영(저장소 주인 것만). 이슈를 닫아도 숨김 유지, 해제는 양식의 "숨김 해제" 체크. 기사 원본은 지우지 않는다.
 
 ## 고장 확인 순서
 1. 사이트 상단 "마지막 업데이트"가 며칠째 그대로 → 기사 수집 예약 작업의 실행 기록 확인.

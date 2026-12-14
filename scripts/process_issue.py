@@ -1,7 +1,8 @@
-"""조사 추가·기사 메모 양식(이슈)을 data/research.json, data/notes.json 에 반영한다.
+"""조사 추가·기사 메모·기사 숨김 양식(이슈)을 data/research.json, notes.json, hidden.json 에 반영한다.
 
 GitHub Actions 의 issues 이벤트에서 실행한다. 이슈 본문은 셸에 넣지 않고 이벤트 JSON 파일에서 직접 읽는다.
 저장소 주인이 올린 이슈만 처리한다. 삭제 = 본문 "삭제" 체크 또는 이슈 닫힘, 복구 = 체크 해제 또는 다시 열기.
+기사 숨김은 이슈를 닫아도 유지되고, "숨김 해제" 체크로만 다시 보이게 한다.
 표준 라이브러리만 쓴다.
 """
 import datetime as dt
@@ -13,7 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 KST = dt.timezone(dt.timedelta(hours=9))
-RESEARCH_LABEL, NOTE_LABEL = "조사추가", "기사메모"
+RESEARCH_LABEL, NOTE_LABEL, HIDE_LABEL = "조사추가", "기사메모", "기사숨김"
+ARTICLE_ID = re.compile(r"^[0-9a-f]{12}$")
 FORM = Path(".github") / "ISSUE_TEMPLATE" / "add-research.yml"
 ATTACH_PREFIX = "https://github.com/user-attachments/"
 
@@ -123,7 +125,23 @@ def parse_note(issue):
             "issue": issue["number"], "issue_url": issue["html_url"]}
 
 
+def parse_hide(issue):
+    s = parse_sections(issue.get("body"))
+    return {"article_id": s.get("기사 ID", "").strip(), "title": s.get("기사 제목", "").strip(),
+            "reason": s.get("숨기는 이유", "").strip(), "unhide": bool(checked(s.get("숨김 해제", ""))),
+            "date": _kst_date(issue["created_at"]), "issue": issue["number"], "issue_url": issue["html_url"]}
+
+
 # --- 데이터 반영 -----------------------------------------------------------
+def apply_hide(doc, h):
+    hidden = dict(doc.get("hidden", {}))
+    if h["unhide"]:
+        hidden.pop(h["article_id"], None)
+    else:
+        hidden[h["article_id"]] = {k: h[k] for k in ("title", "reason", "date", "issue", "issue_url")}
+    return {**doc, "hidden": hidden}
+
+
 def apply_research(doc, item, removed):
     items = [i for i in doc.get("items", []) if i["id"] != item["id"]]
     if not removed:
@@ -191,10 +209,21 @@ def handle(event, owner, root=ROOT):
     """이벤트 하나를 반영하고 결과 한 줄을 돌려준다. 처리 대상이 아니면 빈 문자열."""
     issue = event.get("issue") or {}
     labels = {l.get("name") for l in issue.get("labels", [])}
-    if (issue.get("user") or {}).get("login") != owner or not labels & {RESEARCH_LABEL, NOTE_LABEL}:
+    if (issue.get("user") or {}).get("login") != owner or not labels & {RESEARCH_LABEL, NOTE_LABEL, HIDE_LABEL}:
         return ""
     closed = event.get("action") == "closed" or issue.get("state") == "closed"
     now = dt.datetime.now(KST).isoformat(timespec="minutes")
+    if HIDE_LABEL in labels:
+        h = parse_hide(issue)
+        if not ARTICLE_ID.match(h["article_id"]):
+            return "반영하지 못했습니다: 기사 ID가 올바르지 않습니다(숨기기 버튼으로 연 양식을 쓰세요)."
+        p = root / "data" / "hidden.json"
+        doc = apply_hide(_load(p, {"hidden": {}}), h)
+        doc["updated_at"] = now
+        _save(p, doc)
+        if h["unhide"]:
+            return "숨김을 풀었습니다. 1~2분 뒤 다시 보입니다."
+        return "모든 사람에게서 숨겼습니다(1~2분 뒤 반영). 되돌리려면 이 글을 편집해 '숨김 해제'를 체크하세요."
     if RESEARCH_LABEL in labels:
         item = parse_research(issue)
         removed = item["deleted"] or closed

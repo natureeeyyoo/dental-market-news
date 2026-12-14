@@ -7,7 +7,8 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 from process_issue import (  # noqa: E402
-    add_topics_to_form, apply_note, apply_research, handle, parse_note, parse_research, parse_sections,
+    add_topics_to_form, apply_hide, apply_note, apply_research, handle, parse_hide, parse_note, parse_research,
+    parse_sections,
 )
 
 RESEARCH_BODY = """### 조사일
@@ -170,6 +171,64 @@ class TestHandle(unittest.TestCase):
         self.assertEqual(handle({"action": "opened", "issue": issue(login="stranger")}, "owner", self.root), "")
         self.assertEqual(handle({"action": "opened", "issue": issue(label="기사추가")}, "owner", self.root), "")
         self.assertEqual(self.research()["items"], [])
+
+
+HIDE_BODY = """### 기사 ID
+
+1192d90ddf1f
+
+### 기사 제목
+
+디오 연체채권 기사
+
+### 숨기는 이유
+
+중복 보도
+
+### 숨김 해제
+
+- [ ] 체크하면 다시 보이게 함"""
+
+
+class TestHide(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp())
+        (self.root / "data").mkdir()
+
+    def hidden(self):
+        return json.loads((self.root / "data" / "hidden.json").read_text(encoding="utf-8"))["hidden"]
+
+    def test_parse_hide(self):
+        h = parse_hide(issue(HIDE_BODY, number=9, label="기사숨김"))
+        self.assertEqual((h["article_id"], h["title"], h["reason"], h["unhide"]),
+                         ("1192d90ddf1f", "디오 연체채권 기사", "중복 보도", False))
+
+    def test_hide_then_unhide_by_checkbox(self):
+        msg = handle({"action": "opened", "issue": issue(HIDE_BODY, number=9, label="기사숨김")}, "owner", self.root)
+        self.assertIn("숨겼", msg)
+        h = self.hidden()["1192d90ddf1f"]
+        self.assertEqual((h["issue"], h["reason"], h["issue_url"]), (9, "중복 보도", "https://github.com/o/r/issues/9"))
+        body = HIDE_BODY.replace("- [ ]", "- [X]")
+        msg = handle({"action": "edited", "issue": issue(body, number=9, label="기사숨김")}, "owner", self.root)
+        self.assertIn("다시", msg)
+        self.assertEqual(self.hidden(), {})
+
+    def test_closing_issue_keeps_hidden(self):
+        handle({"action": "opened", "issue": issue(HIDE_BODY, number=9, label="기사숨김")}, "owner", self.root)
+        handle({"action": "closed", "issue": issue(HIDE_BODY, number=9, label="기사숨김", state="closed")}, "owner", self.root)
+        self.assertIn("1192d90ddf1f", self.hidden())
+
+    def test_non_owner_and_bad_id_ignored(self):
+        self.assertEqual(handle({"action": "opened", "issue": issue(HIDE_BODY, label="기사숨김", login="stranger")}, "owner", self.root), "")
+        bad = HIDE_BODY.replace("1192d90ddf1f", "x; rm -rf /")
+        self.assertTrue(handle({"action": "opened", "issue": issue(bad, label="기사숨김")}, "owner", self.root).startswith("반영하지"))
+
+    def test_apply_hide_other_issue_same_article_replaced(self):
+        doc = apply_hide({"hidden": {}}, {"article_id": "a" * 12, "title": "t", "reason": "", "unhide": False,
+                                          "date": "2026-12-14", "issue": 1, "issue_url": "u1"})
+        doc = apply_hide(doc, {"article_id": "a" * 12, "title": "t", "reason": "r", "unhide": False,
+                               "date": "2026-12-14", "issue": 2, "issue_url": "u2"})
+        self.assertEqual(doc["hidden"]["a" * 12]["issue"], 2)
 
 
 if __name__ == "__main__":

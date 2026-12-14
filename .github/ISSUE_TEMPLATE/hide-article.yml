@@ -1,0 +1,29 @@
+name: 기사 숨기기
+description: 관리자가 기사를 모든 사람에게서 숨깁니다. 대시보드 기사 카드의 '숨기기' 버튼으로 여는 양식입니다.
+title: "기사 숨기기"
+labels: ["기사숨김"]
+body:
+  - type: input
+    id: article_id
+    attributes:
+      label: 기사 ID
+      description: 자동으로 채워집니다. 고치지 마세요.
+    validations:
+      required: true
+  - type: input
+    id: article_title
+    attributes:
+      label: 기사 제목
+      description: 확인용(자동으로 채워짐)
+  - type: input
+    id: reason
+    attributes:
+      label: 숨기는 이유
+      description: 선택. 숨긴 기사 목록에 함께 보입니다.
+  - type: checkboxes
+    id: unhide
+    attributes:
+      label: 숨김 해제
+      description: 처음 올릴 때는 비워 두세요. 나중에 이 글을 편집해 체크하면 기사가 다시 보입니다(글을 닫아도 숨김은 유지됩니다).
+      options:
+        - label: 체크하면 다시 보이게 함

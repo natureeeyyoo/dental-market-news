@@ -309,3 +309,10 @@ a { color: inherit; }
 .wn-legend dd { margin: 0; line-height: 1.6; }
 .wn-imp { margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid var(--teal); background: var(--teal-tint); border-radius: 0 6px 6px 0; font-size: 0.9375rem; line-height: 1.6; }
 .wn-imp strong { color: var(--teal); margin-right: 4px; }
+/* 관리자 숨김 */
+.memo-row { gap: 10px; align-items: center; }
+.hide-link { font-size: 0.75rem; color: var(--ink-soft); text-decoration: none; opacity: 0.7; }
+.hide-link:hover, .hide-link:focus-visible { opacity: 1; text-decoration: underline; }
+.is-hidden { opacity: 0.55; border-style: dashed; }
+.hide-note { display: flex; gap: 10px; font-size: 0.8125rem; color: var(--ink-soft); }
+.hide-toggle-row { text-align: center; margin: 18px 0 8px; }
