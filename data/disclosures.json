@@ -1,5 +1,5 @@
 {
-"updated_at": "2026-12-14T08:06+09:00",
+"updated_at": "2026-12-15T08:23+09:00",
 "items": [
 {
 "id": "dart-20261211900245",
@@ -990,16 +990,6 @@
 "company": "레이",
 "group": "국내경쟁사",
 "first_seen": "2026-09-16"
-},
-{
-"id": "dart-20260915900823",
-"date": "2026-09-15",
-"title": "최대주주변경",
-"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260915900823",
-"source": "DART",
-"company": "레이",
-"group": "국내경쟁사",
-"first_seen": "2026-09-15"
 }
 ],
 "not_covered": [
