@@ -1,6 +1,36 @@
 {
-"updated_at": "2026-12-15T08:23+09:00",
+"updated_at": "2026-12-16T08:18+09:00",
 "items": [
+{
+"id": "dart-20261215901276",
+"date": "2026-12-15",
+"title": "주주명부폐쇄기간또는기준일설정",
+"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215901276",
+"source": "DART",
+"company": "디오",
+"group": "국내경쟁사",
+"first_seen": "2026-12-16T08:18+09:00"
+},
+{
+"id": "dart-20261215900059",
+"date": "2026-12-15",
+"title": "주주명부폐쇄기간또는기준일설정",
+"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215900059",
+"source": "DART",
+"company": "레이",
+"group": "국내경쟁사",
+"first_seen": "2026-12-16T08:18+09:00"
+},
+{
+"id": "sec-0001193125-26-497671",
+"date": "2026-12-15",
+"title": "4 임원·주요주주 지분 변동",
+"url": "https://www.sec.gov/Archives/edgar/data/1000228/000119312526497671/xslF345X06/ownership.xml",
+"source": "SEC",
+"company": "Henry Schein",
+"group": "해외경쟁사",
+"first_seen": "2026-12-16T08:18+09:00"
+},
 {
 "id": "dart-20261211900245",
 "date": "2026-12-11",
@@ -940,56 +970,6 @@
 "company": "Envista",
 "group": "해외경쟁사",
 "first_seen": "2026-09-17"
-},
-{
-"id": "dart-20260916900677",
-"date": "2026-09-16",
-"title": "불성실공시법인지정예고 (공시불이행 3건)",
-"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260916900677",
-"source": "DART",
-"company": "덴티스",
-"group": "국내경쟁사",
-"first_seen": "2026-09-16"
-},
-{
-"id": "dart-20260916000495",
-"date": "2026-09-16",
-"title": "주식등의대량보유상황보고서(일반)",
-"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260916000495",
-"source": "DART",
-"company": "덴티스",
-"group": "국내경쟁사",
-"first_seen": "2026-09-16"
-},
-{
-"id": "dart-20260916900540",
-"date": "2026-09-16",
-"title": "[기재정정]최대주주변경을수반하는주식담보제공계약체결",
-"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260916900540",
-"source": "DART",
-"company": "덴티스",
-"group": "국내경쟁사",
-"first_seen": "2026-09-16"
-},
-{
-"id": "dart-20260916900518",
-"date": "2026-09-16",
-"title": "[기재정정]최대주주변경",
-"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260916900518",
-"source": "DART",
-"company": "레이",
-"group": "국내경쟁사",
-"first_seen": "2026-09-16"
-},
-{
-"id": "dart-20260916900146",
-"date": "2026-09-16",
-"title": "임시주주총회결과",
-"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260916900146",
-"source": "DART",
-"company": "레이",
-"group": "국내경쟁사",
-"first_seen": "2026-09-16"
 }
 ],
 "not_covered": [
