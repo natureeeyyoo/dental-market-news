@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-15T07:08:00+09:00",
-  "last_run": "2026-12-15T07:08:00+09:00",
+  "last_updated": "2026-12-16T07:12:00+09:00",
+  "last_run": "2026-12-16T07:12:00+09:00",
   "items": [
     {
       "id": "3b23d713aa83",
@@ -118,6 +118,45 @@
       "url": "https://www.france24.com/en/americas/20261214-live-trump-hosts-g20-in-miami-putin-to-address-summit-remotely",
       "summary": "트럼프 대통령은 14일 G20 계기에 미국과 베트남 정상이 무역협정에 서명했다고 밝혔다. 협정에는 베트남의 보잉 항공기 구매와 미국산 제품에 대한 거의 모든 관세 철폐가 포함된다. 관세율·항공기 수량·금액은 기사에 나오지 않는다.",
       "implication": "베트남 내 미국산 제품과의 가격 경쟁이 심해질 수 있어 현지 영업 환경 점검 필요."
+    },
+    {
+      "id": "dd966e345a83",
+      "date": "2026-12-14",
+      "country": "러시아",
+      "group": "B",
+      "topic": "무역·관세",
+      "title": "EU 외무장관, 대러 22차 제재안 정치적 승인…12월 17일까지 서면 표결",
+      "source": "Kyiv Independent",
+      "url": "https://kyivindependent.com/eu-ministers-endorse-22nd-package-of-russia-sanctions-but-denmark-disappointed-with-where-it-fell-short/",
+      "summary": "EU 외무장관들이 14일 대러시아 22차 제재안을 정치적으로 승인했다. 이 제재안은 은행과 러시아의 가상자산을 통한 제재 회피 대응을 포함하며, 정식 채택은 서면 표결로 12월 17일이 기한이다. 발효되면 대러 제재는 6개월마다가 아닌 3년마다 갱신된다.",
+      "implication": "러시아 향 거래·결제 환경이 더 까다로워질 수 있어 관련 거래 점검 필요.",
+      "collected_at": "2026-12-16T07:12:00+09:00"
+    },
+    {
+      "id": "6418b4a37915",
+      "date": "2026-12-15",
+      "country": "중동",
+      "group": "C",
+      "topic": "정치·안보",
+      "title": "호르무즈 해협서 선박 잇단 피격…UKMTO, 14일 4건 확인",
+      "source": "ABC News",
+      "url": "https://abcnews.com/International/live-updates/iran-live-updates-kuwaits-army-reports-fresh-drone/?id=138898700",
+      "summary": "영국해사무역기구(UKMTO)는 호르무즈 해협에서 14일(월) 선박 공격 4건을 확인했다고 밝혔다. 오만 연안에서 벌크선과 LNG 운반선이 피격돼 LNG선 기관실에서 불이 났고 선원은 무사했다. 13일에는 다우선이 공격받아 3명이 다치고 2명이 실종됐다.",
+      "implication": "중동 해상 물류 불안이 커질 수 있어 중동향 선적 일정과 운송 경로 점검 필요.",
+      "collected_at": "2026-12-16T07:12:00+09:00"
+    },
+    {
+      "id": "e7b1b38e0ce8",
+      "date": "2026-12-14",
+      "country": "중국",
+      "group": "A",
+      "topic": "주요 일반 뉴스",
+      "title": "중국 간쑤성 지진 사망 62명…주택 6,300여 채 파손",
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/14/earthquake-in-northwest-china-kills-at-least-39",
+      "summary": "14일 오전 5시 13분 중국 간쑤성 후이닝현에서 규모 5.8(미국지질조사국 5.4)의 지진이 발생해 간쑤 60명, 닝샤 2명 등 최소 62명이 숨졌다. 간쑤에서 주택 6,300여 채가 파손됐고 일부 주민이 매몰됐다. 시진핑 주석은 총력 구조를 지시했다.",
+      "implication": "당사 영업에 직접 영향은 제한적, 동향 관찰.",
+      "collected_at": "2026-12-16T07:12:00+09:00"
     }
   ]
 }
