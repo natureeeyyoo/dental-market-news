@@ -319,3 +319,8 @@ a { color: inherit; }
 #wn-list .day:first-child { padding-top: 8px; }
 #wn-list .day-label { top: 16px; }
 #wn-list .day-list .rs-card { margin: 0; }
+/* 중요 · 기사 추가 버튼 묶음 */
+.ctl-btns { flex: none; display: flex; gap: 8px; }
+a.add-article { text-decoration: none; display: inline-block; }
+a.add-article:hover { color: var(--teal); border-color: var(--teal); }
+@media (max-width: 680px) { .ctl-btns { align-self: flex-start; } }
