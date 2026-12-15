@@ -41,11 +41,32 @@ function card(i) {
       el("span", { class: "rs-tag", text: i.topic }),
     ]),
     el("h2", { class: "rs-title" }, [title]),
-    el("p", { class: "rs-date", text: `${i.source} · ${i.date}` }),
+    el("p", { class: "rs-date", text: i.source }),
     el("p", { class: "rs-memo", text: i.summary }),
     i.implication ? el("p", { class: "wn-imp" }, [el("strong", { text: "당사 시사점 " }), document.createTextNode(i.implication)]) : null,
     el("div", { class: "memo-row" }, [hideControl(i, st.hidden, el)]),
   ]);
+}
+
+// 뉴스 대시보드와 같은 모양: 왼쪽에 날짜(월.일, 요일·건수), 오른쪽에 그날 기사
+const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+function byDate(list) {
+  const groups = new Map();
+  for (const i of list) {
+    if (!groups.has(i.date)) groups.set(i.date, []);
+    groups.get(i.date).push(i);
+  }
+  return [...groups].map(([date, items]) => {
+    const [y, m, d] = date.split("-").map(Number);
+    const wd = WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+    return el("section", { class: "day", "aria-label": date }, [
+      el("div", { class: "day-label" }, [
+        el("span", { class: "day-num", text: `${m}.${String(d).padStart(2, "0")}` }),
+        el("span", { class: "day-meta", text: `${y}년 ${wd}요일, ${items.length}건` }),
+      ]),
+      el("div", { class: "day-list" }, items.map(card)),
+    ]);
+  });
 }
 
 function render() {
@@ -66,7 +87,7 @@ function render() {
   const toggle = hiddenToggle(hiddenCount(matched, st.hidden), st.showHidden, el, () => { st.showHidden = !st.showHidden; render(); }) || "";
   if (!st.items.length) box.replaceChildren(el("p", { class: "muted", text: "아직 모인 기사가 없습니다. 평일 아침 7시에 갱신됩니다." }));
   else if (!list.length) box.replaceChildren(el("p", { class: "muted", text: "조건에 맞는 기사가 없습니다." }), toggle);
-  else box.replaceChildren(...list.map(card), toggle);
+  else box.replaceChildren(...byDate(list), toggle);
 }
 
 async function init() {
