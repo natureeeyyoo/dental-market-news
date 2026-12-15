@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-15T07:32:24+09:00",
+  "last_updated": "2026-12-16T07:32:29+09:00",
   "articles": [
     {
       "id": "2a0cd35a1ea2",
@@ -629,16 +629,36 @@
         }
       ],
       "collected_at": "2026-12-15T07:32:24+09:00"
+    },
+    {
+      "id": "3f880aa528a6",
+      "title": "엔젤얼라인, 신규 치과 소재 FDA 승인 획득",
+      "title_original": "Angelalign Wins FDA Clearance for New Dental Material",
+      "date": "2026-12-15",
+      "source": "Orange County Business Journal",
+      "url": "https://www.ocbj.com/healthcare/angelalign-wins-fda-clearance-for-new-dental-material/",
+      "summary": "상하이에 본사를 둔 Angelalign Technology가 투명 교정장치에 쓰이는 3층 구조 신소재로 미국 FDA 승인(clearance)을 받았다. 이에 따라 미국 법인이 있는 어바인(Irvine)을 통해 이 소재를 미국 교정치과의사에게 공급할 수 있게 된다. 회사의 Angel Aligner System은 2018년 FDA 승인을 처음 받았으며, 이번에 이 소재를 포함해 6개의 신제품을 선보였다.",
+      "categories": [
+        {
+          "category": "해외경쟁사",
+          "subcategory": "Angel Align"
+        },
+        {
+          "category": "덴탈사업",
+          "subcategory": "규제·인허가"
+        }
+      ],
+      "collected_at": "2026-12-16T07:32:29+09:00"
     }
   ],
-  "last_run": "2026-12-15T07:32:24+09:00",
+  "last_run": "2026-12-16T07:32:29+09:00",
   "source_status": {
     "덴탈아리랑": {
       "failing_since": "2026-12-09",
       "fails": 2,
       "url": "https://www.dentalarirang.com/news/articleList.html?view_type=sm",
       "known_blocked": true,
-      "checked": "2026-12-09"
+      "checked": "2026-12-16"
     },
     "Dental Tribune": {
       "failing_since": "2026-12-09",
