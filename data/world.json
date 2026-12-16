@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-16T07:12:00+09:00",
-  "last_run": "2026-12-16T07:12:00+09:00",
+  "last_updated": "2026-12-17T07:05:00+09:00",
+  "last_run": "2026-12-17T07:05:00+09:00",
   "items": [
     {
       "id": "3b23d713aa83",
@@ -157,6 +157,32 @@
       "summary": "14일 오전 5시 13분 중국 간쑤성 후이닝현에서 규모 5.8(미국지질조사국 5.4)의 지진이 발생해 간쑤 60명, 닝샤 2명 등 최소 62명이 숨졌다. 간쑤에서 주택 6,300여 채가 파손됐고 일부 주민이 매몰됐다. 시진핑 주석은 총력 구조를 지시했다.",
       "implication": "당사 영업에 직접 영향은 제한적, 동향 관찰.",
       "collected_at": "2026-12-16T07:12:00+09:00"
+    },
+    {
+      "id": "c7af3b403586",
+      "date": "2026-12-16",
+      "country": "미국",
+      "group": "A",
+      "topic": "무역·관세",
+      "title": "트럼프·시진핑 G20 만찬 2시간 반…무역휴전 연장 발표 없이 종료",
+      "source": "Outlook India",
+      "url": "https://www.outlookindia.com/international/trump-xi-dinner-us-china-trade-ai-chip-tensions",
+      "summary": "트럼프 대통령은 15일(현지시간) G20 정상회의 뒤 플로리다 도럴 리조트에서 시진핑 주석과 약 2시간 반 만찬을 했다. 현재 무역휴전은 2027년 1월 10일 만료되며 연장이 핵심 의제였으나 큰 돌파구는 보고되지 않았다. 희토류 문제도 해결되지 않았고 첨단 반도체 수출은 여전히 갈등 사안이다.",
+      "implication": "미중 관세 휴전 만료 시점이 가까워 중국향 영업과 원가에 불확실성이 이어질 수 있어 동향 점검 필요.",
+      "collected_at": "2026-12-17T07:05:00+09:00"
+    },
+    {
+      "id": "acfe507b5917",
+      "date": "2026-12-16",
+      "country": "인도",
+      "group": "B",
+      "topic": "무역·관세",
+      "title": "인도·EU 자유무역협정 서명…인도 수출 99.5% 우대 관세 적용",
+      "source": "Gulf News",
+      "url": "https://gulfnews.com/world/asia/india/india-and-eu-sign-mother-of-all-trade-deals-giving-most-indian-exports-preferential-access-to-europe-1.500786564",
+      "summary": "인도와 EU가 16일 브뤼셀에서 자유무역협정에 서명했다. EU 관세 품목의 96.8%에 우대가 적용되며 인도 수출액의 99.5%를 포괄하고, 그중 90.7%는 첫날부터 무관세다. 피아시 고얄 상공부 장관은 이를 '모든 거래의 어머니'라고 표현했다.",
+      "implication": "인도 시장에서 EU산 제품과의 경쟁 환경이 달라질 수 있어 인도 내 가격 경쟁력 점검 필요.",
+      "collected_at": "2026-12-17T07:05:00+09:00"
     }
   ]
 }
