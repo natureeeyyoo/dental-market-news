@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14T15:10+09:00",
+ "updated_at": "2026-12-17T08:25+09:00",
  "hidden": {
   "f3a5151a5aa1": {
    "title": "덴티움, 연조직 관리 핸즈온 세미나 '연조직 요리사' 개최",
@@ -7,6 +7,13 @@
    "date": "2026-12-14",
    "issue": 5,
    "issue_url": "https://github.com/natureeeyyoo/dental-market-news/issues/5"
+  },
+  "d5b58898d3d2": {
+   "title": "덴티스 'AXEL' 임상가 3명 중 2명 도입 의향",
+   "reason": "",
+   "date": "2026-12-17",
+   "issue": 6,
+   "issue_url": "https://github.com/natureeeyyoo/dental-market-news/issues/6"
   }
  }
 }
