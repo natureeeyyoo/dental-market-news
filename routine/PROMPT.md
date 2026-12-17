@@ -51,15 +51,19 @@
 - 추가 검색은 **최대 4회**, **경쟁사에만** 쓴다: 경쟁사 후보가 3건 미만이면 `config/keywords.md`의 회사·하위 브랜드 검색어(예: Neodent, Nobel Biocare, 메가젠 해외)로 더 찾는다. 정책·시장 주제로는 추가 검색하지 않는다.
 - **발행일을 확인할 수 없는 검색 결과는 후보에서 뺀다.** 기간 판단은 검색 결과나 목록에 적힌 날짜로 한다.
 
-### (다) 뉴스 피드 5개 — 경쟁사 후보의 주된 출처
+### (다) 뉴스 피드 7개 — 경쟁사 후보의 주된 출처
 - 아래 구글 뉴스 RSS를 모두 연다(매체 목록처럼 원문 열기 횟수와 별도). 열 때 "각 항목의 pubDate, 제목, source(매체명·주소)를 전부 나열하라"고 요청한다.
   - 국내 경쟁사 1: https://news.google.com/rss/search?q=%EB%8D%B4%ED%8B%B0%EC%9B%80+OR+%EB%A9%94%EA%B0%80%EC%A0%A0%EC%9E%84%ED%94%8C%EB%9E%80%ED%8A%B8+OR+%EB%94%94%EC%98%A4%EC%9E%84%ED%94%8C%EB%9E%80%ED%8A%B8+OR+%EB%8D%B4%ED%8B%B0%EC%8A%A4+OR+%EB%84%A4%EC%98%A4%EB%B0%94%EC%9D%B4%EC%98%A4%ED%85%8D+when%3A7d&hl=ko&gl=KR&ceid=KR:ko
   - 국내 경쟁사 2·당사: https://news.google.com/rss/search?q=%EB%B0%94%ED%85%8D+OR+%EB%A9%94%EB%94%94%ED%8A%B8+OR+%22%EB%A0%88%EC%9D%B4+%EC%B9%98%EA%B3%BC%22+OR+%EC%98%A4%EC%8A%A4%ED%85%9C%EC%9E%84%ED%94%8C%EB%9E%80%ED%8A%B8+when%3A7d&hl=ko&gl=KR&ceid=KR:ko
   - 해외 경쟁사(국내 보도): https://news.google.com/rss/search?q=%EC%8A%A4%ED%8A%B8%EB%9D%BC%EC%9A%B0%EB%A7%8C+OR+%EC%9D%B8%EB%B9%84%EC%A0%88%EB%9D%BC%EC%9D%B8+OR+%EB%8D%B4%EC%B8%A0%ED%94%8C%EB%9D%BC%EC%9D%B4+OR+%EC%97%94%EC%A0%A4%EC%96%BC%EB%9D%BC%EC%9D%B8+OR+%EB%85%B8%EB%B2%A8%EB%B0%94%EC%9D%B4%EC%98%A4%EC%BC%80%EC%96%B4+OR+%ED%97%A8%EB%A6%AC%EC%83%A4%EC%9D%B8+when%3A7d&hl=ko&gl=KR&ceid=KR:ko
   - 해외 경쟁사(영문): https://news.google.com/rss/search?q=Straumann+OR+Envista+OR+%22Dentsply+Sirona%22+OR+%22Henry+Schein%22+OR+%22Align+Technology%22+OR+Angelalign+OR+ZimVie+OR+3Shape+when%3A7d&hl=en-US&gl=US&ceid=US:en
   - 임플란트 업계·중국 VBP: https://news.google.com/rss/search?q=%EC%9E%84%ED%94%8C%EB%9E%80%ED%8A%B8+%EC%97%85%EC%B2%B4+OR+%EC%9E%84%ED%94%8C%EB%9E%80%ED%8A%B8+%EC%88%98%EC%B6%9C+OR+%EC%9E%84%ED%94%8C%EB%9E%80%ED%8A%B8+%EC%A7%91%EC%A4%91%EA%B5%AC%EB%A7%A4+when%3A7d&hl=ko&gl=KR&ceid=KR:ko
+  - 중국 현지(중문, 경쟁사·당사): https://news.google.com/rss/search?q=%E5%A3%AB%E5%8D%93%E6%9B%BC+OR+%E8%AF%BA%E4%BF%9D%E7%A7%91+OR+%E8%AF%BA%E8%B4%9D%E5%B0%94%E7%94%9F%E7%89%A9+OR+%E7%99%BB%E5%A3%AB%E6%9F%8F%E8%A5%BF%E8%AF%BA%E5%BE%B7+OR+%E5%A5%A5%E9%BD%BF%E6%B3%B0+OR+%E7%99%BB%E8%85%BE+OR+%22DIO+%E7%A7%8D%E6%A4%8D%22+OR+%E7%A7%8D%E6%A4%8D%E4%BD%93%E9%9B%86%E9%87%87+when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans
+    - 士卓曼=Straumann, 诺保科·诺贝尔生物=Nobel Biocare, 登士柏西诺德=Dentsply Sirona, 奥齿泰=오스템(당사), 登腾=덴티움, DIO=디오, 种植体集采=임플란트 집중구매(VBP)
+  - 중국 현지(중문, 임플란트 업계): https://news.google.com/rss/search?q=%E7%A7%8D%E6%A4%8D%E7%89%99+OR+%E7%A7%8D%E6%A4%8D%E4%BD%93+when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans
+    - 병원 홍보·환자 상담글·학술 논문·주가 시황은 버리고, 업체·정책·시장 소식만 본다.
 - `pubDate`는 GMT다. KST(+9시간)로 바꿔 수집 기간 안인지 판단한다.
-- 제목 끝의 " - 매체명"은 떼고 쓴다. 광고·주가 시황 나열·채용·장학금·봉사 같은 기사는 버린다.
+- 제목 끝의 " - 매체명"은 떼고 쓴다. 중문 기사는 `title`을 한국어로 번역하고 `title_original`에 중문 제목, `summary`는 한국어로 쓴다(해외 기사 규칙과 같음). 광고·주가 시황 나열·채용·장학금·봉사 같은 기사는 버린다.
 - 피드의 `link`는 구글 중계 주소라 **기사 `url`로 쓰지 않는다**(검증이 막는다). 5단계에서 원문 주소를 찾는다.
 - 피드를 못 열면 실패 매체처럼 기록하지 않고, 최종 보고에만 적은 뒤 (나) 웹 검색으로 대신한다.
 
