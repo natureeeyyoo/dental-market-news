@@ -32,13 +32,13 @@ a { color: inherit; }
 
 /* 상단 */
 .masthead { background: var(--teal); color: #fff; }
-.masthead-inner { max-width: 960px; margin: 0 auto; padding: 28px 20px 22px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
+.masthead-inner { max-width: 1200px; margin: 0 auto; padding: 28px 20px 22px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
 .masthead h1 { margin: 0; font-size: 1.625rem; font-weight: 750; letter-spacing: -0.02em; }
 .updated { margin: 0; font-size: 0.875rem; opacity: 0.85; font-variant-numeric: tabular-nums; }
 
 /* 분류·검색 */
 .controls { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
-.controls-inner { max-width: 960px; margin: 0 auto; padding: 10px 20px 0; display: flex; align-items: center; gap: 12px; }
+.controls-inner { max-width: 1200px; margin: 0 auto; padding: 10px 20px 0; display: flex; align-items: center; gap: 12px; }
 .tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; }
 .tabs::-webkit-scrollbar, .chips::-webkit-scrollbar { display: none; }
 .tab {
@@ -54,7 +54,7 @@ a { color: inherit; }
   border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink);
 }
 .search input:focus { outline: none; border-color: var(--teal); background: #fff; }
-.chips-wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+.chips-wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 10px 0; }
 .chips:empty { display: none; }
 .chip {
@@ -65,7 +65,7 @@ a { color: inherit; }
 .chip[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
 
 /* 날짜별 타임라인 */
-.feed { max-width: 960px; margin: 0 auto; padding: 8px 20px 40px; }
+.feed { max-width: 1200px; margin: 0 auto; padding: 8px 20px 40px; }
 .day { display: grid; grid-template-columns: 112px 1fr; gap: 0 28px; padding-top: 28px; }
 .day-label { position: sticky; top: 112px; align-self: start; text-align: right; }
 .day-num { display: block; font-size: 2.5rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--teal); font-variant-numeric: tabular-nums; }
@@ -87,10 +87,10 @@ a { color: inherit; }
 .title a { text-decoration: none; }
 .title a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .title-original { margin: 2px 0 0; font-size: 0.8125rem; color: var(--ink-soft); }
-.summary { margin: 10px 0 0; max-width: 68ch; color: #2c3946; }
+.summary { margin: 10px 0 0; max-width: 88ch; color: #2c3946; }
 
 .empty { text-align: center; color: var(--ink-soft); padding: 64px 0; }
-.foot { max-width: 960px; margin: 0 auto; padding: 0 20px 40px; font-size: 0.8125rem; color: var(--ink-soft); }
+.foot { max-width: 1200px; margin: 0 auto; padding: 0 20px 40px; font-size: 0.8125rem; color: var(--ink-soft); }
 
 @media (max-width: 680px) {
   .masthead-inner { padding: 20px 16px 16px; }
@@ -125,7 +125,7 @@ a { color: inherit; }
 .mast-links a:hover { background: rgba(255,255,255,0.12); }
 
 /* 공시·IR 링크 페이지 */
-.links-page { max-width: 960px; margin: 0 auto; padding: 20px 20px 48px; }
+.links-page { max-width: 1200px; margin: 0 auto; padding: 20px 20px 48px; }
 .link-note { background: var(--teal-tint); border-radius: 10px; padding: 14px 20px; }
 .link-note h2 { margin: 0 0 4px; font-size: 1rem; }
 .link-note p { margin: 4px 0; }
@@ -156,7 +156,7 @@ a { color: inherit; }
 }
 
 /* 주가·재무 페이지 */
-.fin-page { max-width: 960px; margin: 0 auto; padding: 16px 20px 48px; }
+.fin-page { max-width: 1200px; margin: 0 auto; padding: 16px 20px 48px; }
 .fin-filters { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
 .fin-filters .tab[aria-pressed="true"] { color: var(--teal); border-bottom-color: var(--teal); }
 .fin-h { margin: 24px 0 10px; font-size: 1.0625rem; font-weight: 700; }
