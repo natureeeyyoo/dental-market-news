@@ -1,5 +1,5 @@
 {
-"updated_at": "2026-12-17T07:37+09:00",
+"updated_at": "2026-12-18T10:26+09:00",
 "items": [
 {
 "id": "dart-20261216801486",
@@ -950,16 +950,6 @@
 "company": "레이",
 "group": "국내경쟁사",
 "first_seen": "2026-09-21"
-},
-{
-"id": "dart-20260918000183",
-"date": "2026-09-18",
-"title": "주식등의대량보유상황보고서(약식)",
-"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260918000183",
-"source": "DART",
-"company": "레이",
-"group": "국내경쟁사",
-"first_seen": "2026-09-18"
 }
 ],
 "not_covered": [
