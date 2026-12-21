@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-21T07:32:00+09:00",
+  "last_updated": "2026-12-22T07:32:00+09:00",
   "articles": [
     {
       "id": "2a0cd35a1ea2",
@@ -822,9 +822,86 @@
       ],
       "id": "0a215da0795c",
       "collected_at": "2026-12-21T07:32:00+09:00"
+    },
+    {
+      "title": "네오바이오텍, 오사카 글로벌 세미나 개최…16개국 의료진 300여 명 참석",
+      "date": "2026-12-21",
+      "source": "치과신문",
+      "url": "https://www.dentalnews.or.kr/news/article.html?no=49087",
+      "summary": "네오바이오텍이 지난 11월 21일 일본 오사카에서 '2026 Neobiotech Osaka Advanced Seminar'를 열었다. 일본, 유럽, 중동, 중앙아시아, 아시아 등 16개국에서 300여 명의 치과 의료진과 관계자가 참석했고, 임플란트 주위염 치료, 디지털 가이드 수술, 상악동 거상술 합병증 대응과 심미부 GBR 등이 강연 주제였다. 네오 측은 학술 세미나와 임상 교육 프로그램을 지속적으로 확대하겠다고 밝혔다.",
+      "categories": [
+        {
+          "category": "국내경쟁사",
+          "subcategory": "네오바이오텍"
+        },
+        {
+          "category": "덴탈사업",
+          "subcategory": "학회·전시회"
+        }
+      ],
+      "id": "906c97825ed4",
+      "collected_at": "2026-12-22T07:32:00+09:00"
+    },
+    {
+      "title": "그래피, 키르기스스탄과 중앙아시아 SMA™ 생산허브 구축 5년 계약",
+      "date": "2026-12-21",
+      "source": "치과신문",
+      "url": "https://www.dentalnews.or.kr/news/article.html?no=49143",
+      "summary": "그래피가 키르기스스탄 잔나트클리닉과 중앙아시아 SMA™ 생산허브 구축을 위한 5년 장기계약을 체결했다. 신규 수주는 약 150만 달러 규모로, 앞서 출고한 약 50만 달러 물량을 포함하면 약 200만 달러 규모이며 이달 중 출고될 예정이다. 생산허브는 비슈케크에 건설 중인 건물에 들어서며 내년 2~3월 완공을 목표로 한다.",
+      "categories": [
+        {
+          "category": "국내경쟁사",
+          "subcategory": "기타"
+        },
+        {
+          "category": "덴탈사업",
+          "subcategory": "해외시장"
+        }
+      ],
+      "id": "4624636dcec2",
+      "collected_at": "2026-12-22T07:32:00+09:00"
+    },
+    {
+      "title": "헨리샤인원·vVARDIS, 초기 우식 원클릭 자동 차팅 기능 출시",
+      "date": "2026-12-21",
+      "source": "Dental Tribune",
+      "url": "https://www.dental-tribune.com/news/henry-schein-one-and-vvardis-launch-one-click-auto-charting-for-early-caries-treatment/",
+      "summary": "vVARDIS와 Henry Schein One이 Dentrix와 Ascend에서 초기 우식에 대한 원클릭 자동 차팅 기능 출시를 발표했다. 임상의가 초기 우식 병소를 발견하면 한 번의 클릭으로 관련 코드를 환자 차트에 기록하고 같은 방문에서 Curodont으로 치료할 수 있다. vVARDIS 발표에 따르면 Curodont은 2024년 1월 미국 상업 출시 이후 약 350만 개의 치아에 쓰였고 미국 치과 20,000곳 이상에 판매되었다.",
+      "categories": [
+        {
+          "category": "해외경쟁사",
+          "subcategory": "Henry Schein"
+        },
+        {
+          "category": "덴탈사업",
+          "subcategory": "디지털 덴티스트리"
+        }
+      ],
+      "title_original": "Henry Schein One and vVARDIS launch one-click auto-charting for early caries treatment",
+      "id": "74b81440804b",
+      "collected_at": "2026-12-22T07:32:00+09:00"
+    },
+    {
+      "title": "하스, 건식 밀링용 리튬 디실리케이트 ‘Amber® DryMill’ CE-MDR 인증 완료",
+      "date": "2026-12-21",
+      "source": "치과신문",
+      "url": "https://www.dentalnews.or.kr/news/article.html?no=49144",
+      "summary": "치과 수복 소재 기업 하스가 건식 밀링용 리튬 디실리케이트(LS2) 'Amber® DryMill'의 유럽 의료기기 규정(CE-MDR) 인증을 획득했다. 기존 습식 가공에 비해 작업 시간을 줄이고 장비 유지관리 부담을 낮춘다는 점이 강조됐다. 하스는 내년 3월 독일 쾰른에서 열리는 IDS 2027 등을 통해 제품을 알릴 계획이다.",
+      "categories": [
+        {
+          "category": "국내경쟁사",
+          "subcategory": "기타"
+        },
+        {
+          "category": "덴탈사업",
+          "subcategory": "규제·인허가"
+        }
+      ],
+      "id": "cf136401a247",
+      "collected_at": "2026-12-22T07:32:00+09:00"
     }
   ],
-  "last_run": "2026-12-21T07:32:00+09:00",
+  "last_run": "2026-12-22T07:32:00+09:00",
   "source_status": {
     "덴탈아리랑": {
       "failing_since": "2026-12-09",
