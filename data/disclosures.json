@@ -1,6 +1,46 @@
 {
-"updated_at": "2026-12-18T10:26+09:00",
+"updated_at": "2026-12-21T09:59+09:00",
 "items": [
+{
+"id": "dart-20261218800735",
+"date": "2026-12-18",
+"title": "최대주주등소유주식변동신고서",
+"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800735",
+"source": "DART",
+"company": "덴티움",
+"group": "국내경쟁사",
+"first_seen": "2026-12-21T09:59+09:00"
+},
+{
+"id": "dart-20261218000445",
+"date": "2026-12-18",
+"title": "주식등의대량보유상황보고서(일반)",
+"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000445",
+"source": "DART",
+"company": "덴티스",
+"group": "국내경쟁사",
+"first_seen": "2026-12-21T09:59+09:00"
+},
+{
+"id": "dart-20261218900847",
+"date": "2026-12-18",
+"title": "[기재정정]최대주주변경을수반하는주식담보제공계약체결",
+"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218900847",
+"source": "DART",
+"company": "덴티스",
+"group": "국내경쟁사",
+"first_seen": "2026-12-21T09:59+09:00"
+},
+{
+"id": "dart-20261218900890",
+"date": "2026-12-18",
+"title": "타인에대한채무보증결정",
+"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218900890",
+"source": "DART",
+"company": "그래피",
+"group": "국내경쟁사",
+"first_seen": "2026-12-21T09:59+09:00"
+},
 {
 "id": "dart-20261216801486",
 "date": "2026-12-16",
@@ -920,36 +960,6 @@
 "company": "Henry Schein",
 "group": "해외경쟁사",
 "first_seen": "2026-09-22"
-},
-{
-"id": "dart-20260921000201",
-"date": "2026-09-21",
-"title": "주식등의대량보유상황보고서(일반)",
-"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260921000201",
-"source": "DART",
-"company": "레이",
-"group": "국내경쟁사",
-"first_seen": "2026-09-21"
-},
-{
-"id": "dart-20260921000196",
-"date": "2026-09-21",
-"title": "임원ㆍ주요주주특정증권등소유상황보고서",
-"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260921000196",
-"source": "DART",
-"company": "레이",
-"group": "국내경쟁사",
-"first_seen": "2026-09-21"
-},
-{
-"id": "dart-20260921000195",
-"date": "2026-09-21",
-"title": "임원ㆍ주요주주특정증권등소유상황보고서",
-"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260921000195",
-"source": "DART",
-"company": "레이",
-"group": "국내경쟁사",
-"first_seen": "2026-09-21"
 }
 ],
 "not_covered": [
