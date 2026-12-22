@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-22T07:32:00+09:00",
+  "last_updated": "2026-12-23T07:32:29+09:00",
   "articles": [
     {
       "id": "2a0cd35a1ea2",
@@ -899,16 +899,88 @@
       ],
       "id": "cf136401a247",
       "collected_at": "2026-12-22T07:32:00+09:00"
+    },
+    {
+      "title": "덴티움, 베트남 ICT Vina 공장 증설…제3공장에 친환경 에너지 부품 라인도",
+      "date": "2026-12-22",
+      "source": "한국신용신문",
+      "url": "https://www.creditnews.kr/news/articleView.html?idxno=34089",
+      "summary": "베트남 언론 VnExpress(21일자)를 인용해, 덴티움이 다낭 하이테크파크의 ICT Vina 공장 설비를 늘리고 제3공장(ICT VINA III) 건설에 들어갔다고 전했다. 이로써 베트남 거점의 연간 임플란트 픽스처 생산능력은 1200만 개가 되며, 이 공장은 2019년 가동을 시작해 누적 3700만 개 넘는 픽스처·지대주를 공급했다. 제3공장은 고체산화물 연료전지(SOFC) 부품 등 친환경 에너지 부품도 생산할 계획이다.",
+      "categories": [
+        {
+          "category": "국내경쟁사",
+          "subcategory": "덴티움"
+        },
+        {
+          "category": "덴탈사업",
+          "subcategory": "해외시장"
+        }
+      ],
+      "id": "c53ade3d4cfc",
+      "collected_at": "2026-12-23T07:32:29+09:00"
+    },
+    {
+      "title": "“AI 진료 OS 전쟁”…오스템 ‘내재화’·디오 ‘빅테크 연합’, 글로벌 톱3에 도전장",
+      "date": "2026-12-22",
+      "source": "이코노미톡뉴스",
+      "url": "https://www.economytalk.kr/news/articleView.html?idxno=426030",
+      "summary": "오스템임플란트는 11월 출시한 차세대 콘빔CT 'T3'와 AI 영상진단 소프트웨어 'One3 2.0', 전자차트 '원클릭'의 AI 기능 확대로 자체 내재화 전략을 펴고 있다. 디오는 10월 'DIM 2026'에서 공개한 AI 진료 플랫폼 'DIO AX'에 LG CNS의 AI 기술, AWS 클라우드, 서울대치과대학·병원 자문을 결합했으며 2027년 1분기 말 기술검증(PoC)을 마칠 계획이다. 기사는 덴티움·메가젠임플란트와 스트라우만·엔비스타·덴츠플라이시로나의 AI·클라우드 전략도 함께 비교했다.",
+      "categories": [
+        {
+          "category": "국내경쟁사",
+          "subcategory": "디오"
+        },
+        {
+          "category": "당사",
+          "subcategory": "당사 직접 언급"
+        },
+        {
+          "category": "덴탈사업",
+          "subcategory": "디지털 덴티스트리"
+        }
+      ],
+      "id": "075181e3469f",
+      "collected_at": "2026-12-23T07:32:29+09:00"
+    },
+    {
+      "title": "의기법 개정안, 국회 법사위 전체회의 통과…치협 반발",
+      "date": "2026-12-22",
+      "source": "치의신보",
+      "url": "https://www.dailydental.co.kr/news/article.html?no=140052",
+      "summary": "국회 법제사법위원회가 21일 전체회의에서 '의료기사 등에 관한 법률 일부개정법률안'(의기법 개정안)을 통과시켰으며 본회의 통과만 남았다. 개정안은 의료기사의 업무 근거를 의사·치과의사의 '지도 아래'에서 '지도에 따라', 즉 처방 중심으로 바꾸고, 다른 법령이 정하는 경우 의료기관 밖에서도 처방에 근거해 업무를 할 수 있게 했다. 대한치과의사협회는 '지도'와 '처방'이 혼재되고 법적 책임 주체가 불명확하다며 의견서를 제출하는 등 반대해 왔다.",
+      "categories": [
+        {
+          "category": "덴탈사업",
+          "subcategory": "정책"
+        }
+      ],
+      "id": "bf2a237b1f36",
+      "collected_at": "2026-12-23T07:32:29+09:00"
+    },
+    {
+      "title": "SIDEX조직위원회, 12월 11일 제3차 실무위원회…SIDEX 2027 등록비 동결",
+      "date": "2026-12-22",
+      "source": "치과신문",
+      "url": "https://www.dentalnews.or.kr/news/article.html?no=49054",
+      "summary": "SIDEX조직위원회가 12월 11일 제3차 실무위원회를 열고 SIDEX 2027 국제종합학술대회 등록금, 해외치과의사단체장 초청, 해외 연자 섭외 등을 논의했다. 등록비는 동결하기로 했으며 최종 확정은 서울시치과의사회 이사회를 거친다. 전시부스 판매현황 등 부문별 공개입찰 진행 상황도 점검했다.",
+      "categories": [
+        {
+          "category": "덴탈사업",
+          "subcategory": "학회·전시회"
+        }
+      ],
+      "id": "efc07c2a08c2",
+      "collected_at": "2026-12-23T07:32:29+09:00"
     }
   ],
-  "last_run": "2026-12-22T07:32:00+09:00",
+  "last_run": "2026-12-23T07:32:29+09:00",
   "source_status": {
     "덴탈아리랑": {
       "failing_since": "2026-12-09",
       "fails": 2,
       "url": "https://www.dentalarirang.com/news/articleList.html?view_type=sm",
       "known_blocked": true,
-      "checked": "2026-12-16"
+      "checked": "2026-12-23"
     }
   }
 }
