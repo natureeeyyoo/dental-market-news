@@ -1,5 +1,5 @@
 {
-"updated_at": "2026-12-21T09:59+09:00",
+"updated_at": "2026-12-22T12:13+09:00",
 "items": [
 {
 "id": "dart-20261218800735",
@@ -930,36 +930,6 @@
 "company": "Angelalign",
 "group": "해외경쟁사",
 "first_seen": "2026-09-23"
-},
-{
-"id": "dart-20260922000484",
-"date": "2026-09-22",
-"title": "주식등의대량보유상황보고서(일반)",
-"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260922000484",
-"source": "DART",
-"company": "레이",
-"group": "국내경쟁사",
-"first_seen": "2026-09-22"
-},
-{
-"id": "dart-20260922000248",
-"date": "2026-09-22",
-"title": "임원ㆍ주요주주특정증권등소유상황보고서",
-"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260922000248",
-"source": "DART",
-"company": "레이",
-"group": "국내경쟁사",
-"first_seen": "2026-09-22"
-},
-{
-"id": "sec-0001193125-26-397208",
-"date": "2026-09-22",
-"title": "8-K 수시보고",
-"url": "https://www.sec.gov/Archives/edgar/data/1000228/000119312526397208/d110297d8k.htm",
-"source": "SEC",
-"company": "Henry Schein",
-"group": "해외경쟁사",
-"first_seen": "2026-09-22"
 }
 ],
 "not_covered": [
