@@ -82,6 +82,8 @@ def _check_article(a: dict, categories: dict) -> list:
         return errs
     if "manual" in a and not isinstance(a["manual"], bool):
         errs.append(f"[{aid}] manual은 true/false만 허용")
+    if "alert" in a and a["alert"] is not True:
+        errs.append(f"[{aid}] alert는 true만 허용(해당 없으면 칸을 넣지 않음)")
     if not _valid_url(a["url"]):
         errs.append(f"[{aid}] url은 http(s) 주소만 허용: {a['url'][:60]}")
     elif urlsplit(a["url"]).netloc.lower() == "news.google.com":

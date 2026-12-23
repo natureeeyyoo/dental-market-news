@@ -266,5 +266,13 @@ class TestCli(unittest.TestCase):
         self.assertEqual(r.returncode, 0)
 
 
+
+class TestAlertField(unittest.TestCase):
+    def test_alert_true_allowed_other_values_rejected(self):
+        ok = {"last_updated": None, "articles": [art("https://a.com/1", alert=True)]}
+        self.assertEqual(validate(ok, None, CATS), [])
+        bad = {"last_updated": None, "articles": [art("https://a.com/2", alert="yes")]}
+        self.assertTrue(any("alert" in e for e in validate(bad, None, CATS)))
+
 if __name__ == "__main__":
     unittest.main()

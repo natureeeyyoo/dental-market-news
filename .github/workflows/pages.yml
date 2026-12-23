@@ -169,3 +169,27 @@ jobs:
       - id: deployment_retry
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
+
+  # push 때만: 이번에 새로 들어온 기사 중 alert 표시(관심 주제 관련)가 붙은 것을 메일 1통으로 보낸다.
+  # 받는 주소·발송 계정은 Secrets에만 있다. 설정이 없으면 경고만 남기고 넘어간다.
+  alert:
+    needs: validate
+    if: github.event_name == 'push' && needs.validate.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send alert mail
+        env:
+          BEFORE: ${{ github.event.before }}
+          ALERT_SMTP_USER: ${{ secrets.ALERT_SMTP_USER }}
+          ALERT_SMTP_PASSWORD: ${{ secrets.ALERT_SMTP_PASSWORD }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+        run: |
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then echo "비교 기준 없음"; exit 0; fi
+          python scripts/send_alerts.py --base "$BEFORE" --today "$(TZ=Asia/Seoul date +%F)"

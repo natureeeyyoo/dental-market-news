@@ -23,6 +23,7 @@
 - 알림: 매체 2회 연속 접속 실패, 기사 저장 실패 시 Claude 앱 푸시 알림.
 - `data/articles.json`의 `source_status`에서 `known_blocked: true`는 사람이 정한 "알려진 차단 매체"(현재 덴탈아리랑 — 해외 접속 차단, Dental Tribune — 클라우드 접속 시 봇 확인 화면). 7일마다 자동 재확인.
 
+- 관심 주제 메일 알림: 주제 목록은 기사 수집 예약 작업의 지시문(claude.ai, 비공개)에만 둔다. 수집 때 관련 기사에 `alert: true` → push 후 `pages.yml`의 alert 작업이 새 표시 기사를 메일 1통으로 보냄(`scripts/send_alerts.py`). 받는 주소·발송 Gmail 계정·앱 비밀번호는 Secrets `ALERT_TO`, `ALERT_SMTP_USER`, `ALERT_SMTP_PASSWORD`에만 둔다. 주제 내용·주소를 저장소에 쓰지 않는다.
 - 기사 숨김: 카드의 "숨기기" → GitHub '기사 숨기기' 양식(라벨 `기사숨김`) → Actions가 `data/hidden.json`에 반영(저장소 주인 것만). 이슈를 닫아도 숨김 유지, 해제는 양식의 "숨김 해제" 체크. 기사 원본은 지우지 않는다.
 
 ## 고장 확인 순서
