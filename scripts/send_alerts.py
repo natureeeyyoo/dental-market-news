@@ -57,17 +57,21 @@ def load_base(rev: str):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", required=True)
+    ap.add_argument("--base", default="")
     ap.add_argument("--today", default="")
+    ap.add_argument("--test", action="store_true", help="최근 기사 2건으로 시험 메일 발송")
     args = ap.parse_args()
 
-    old = load_base(args.base)
-    if old is None:
-        print("이전 기사 목록을 읽지 못해 알림을 건너뜀")
-        return 0
     with open("data/articles.json", encoding="utf-8") as f:
         new = json.load(f)
-    items = new_alerts(new, old)
+    if args.test:
+        items = sorted(new.get("articles", []), key=lambda a: a.get("collected_at", ""), reverse=True)[:2]
+    else:
+        old = load_base(args.base)
+        if old is None:
+            print("이전 기사 목록을 읽지 못해 알림을 건너뜀")
+            return 0
+        items = new_alerts(new, old)
     if not items:
         print("새 알림 기사 없음")
         return 0
@@ -76,7 +80,10 @@ def main() -> int:
     if not (user and pw and to):
         print(f"::warning::알림 기사 {len(items)}건이 있지만 메일 설정(Secrets)이 없어 보내지 않음")
         return 0
+    pw = pw.replace(" ", "")  # 앱 비밀번호를 띄어쓰기 포함해 붙여 넣어도 되게
     msg = build_message(items, user, to, args.today)
+    if args.test:
+        msg.replace_header("Subject", "[시험] " + msg["Subject"])
     with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, timeout=30) as s:
         s.login(user, pw)
         s.send_message(msg)

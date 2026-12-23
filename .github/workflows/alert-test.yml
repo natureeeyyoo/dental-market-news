@@ -1,0 +1,23 @@
+# 수동 실행 전용: 알림 메일 설정(Secrets)이 맞는지 최근 기사 2건으로 시험 메일을 보낸다.
+name: Alert mail test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send test mail
+        env:
+          ALERT_SMTP_USER: ${{ secrets.ALERT_SMTP_USER }}
+          ALERT_SMTP_PASSWORD: ${{ secrets.ALERT_SMTP_PASSWORD }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+        run: python scripts/send_alerts.py --test --today "$(TZ=Asia/Seoul date +%F)"
