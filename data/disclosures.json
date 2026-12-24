@@ -1,6 +1,36 @@
 {
-"updated_at": "2026-12-23T11:08+09:00",
+"updated_at": "2026-12-24T11:26+09:00",
 "items": [
+{
+"id": "dart-20261223800795",
+"date": "2026-12-23",
+"title": "소송등의판결ㆍ결정",
+"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800795",
+"source": "DART",
+"company": "덴티움",
+"group": "국내경쟁사",
+"first_seen": "2026-12-24T11:26+09:00"
+},
+{
+"id": "dart-20261223000781",
+"date": "2026-12-23",
+"title": "주식등의대량보유상황보고서(일반)",
+"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000781",
+"source": "DART",
+"company": "덴티스",
+"group": "국내경쟁사",
+"first_seen": "2026-12-24T11:26+09:00"
+},
+{
+"id": "dart-20261223000771",
+"date": "2026-12-23",
+"title": "임원ㆍ주요주주특정증권등소유상황보고서",
+"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000771",
+"source": "DART",
+"company": "덴티스",
+"group": "국내경쟁사",
+"first_seen": "2026-12-24T11:26+09:00"
+},
 {
 "id": "dart-20261218800735",
 "date": "2026-12-18",
