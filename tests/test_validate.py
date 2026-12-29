@@ -274,5 +274,28 @@ class TestAlertField(unittest.TestCase):
         bad = {"last_updated": None, "articles": [art("https://a.com/2", alert="yes")]}
         self.assertTrue(any("alert" in e for e in validate(bad, None, CATS)))
 
+class TestRelatedField(unittest.TestCase):
+    def setUp(self):
+        self.old = art("https://a.com/old", date="2026-09-22")
+
+    def test_related_to_existing_article_ok(self):
+        new = art("https://a.com/new", related=[{"id": self.old["id"], "note": "같은 공장 투자의 후속 소식"}])
+        self.assertEqual(validate(doc(self.old, new), None, CATS), [])
+
+    def test_unknown_or_self_id_rejected(self):
+        bad = art("https://a.com/new", related=[{"id": "ffffffffffff", "note": "x"}])
+        self.assertTrue(any("related" in e for e in validate(doc(self.old, bad), None, CATS)))
+        url = "https://a.com/self"
+        me = art(url, related=[{"id": make_id(url), "note": "x"}])
+        self.assertTrue(any("related" in e for e in validate(doc(self.old, me), None, CATS)))
+
+    def test_shape_rejected(self):
+        for rel in ([], "abc", [{"id": self.old["id"]}], [{"id": self.old["id"], "note": ""}],
+                    [{"id": self.old["id"], "note": "가" * 121}],
+                    [{"id": self.old["id"], "note": "x"}] * 4):
+            bad = art("https://a.com/new", related=rel)
+            self.assertTrue(any("related" in e for e in validate(doc(self.old, bad), None, CATS)), rel)
+
+
 if __name__ == "__main__":
     unittest.main()

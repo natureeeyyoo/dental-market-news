@@ -158,7 +158,7 @@ function renderArticle(a, today) {
   const mine = state.notes[a.id];
   const memoBtn = el("button", { type: "button", class: "memo-btn" + (mine ? " has-memo" : ""), text: mine ? "📝 메모" : "메모" });
   memoBtn.addEventListener("click", () => { state.editing = state.editing === a.id ? null : a.id; renderFeed(); });
-  return el("article", { class: "article" + (on ? " is-starred" : "") + (state.hidden[a.id] ? " is-hidden" : "") }, [
+  return el("article", { id: `a-${a.id}`, class: "article" + (on ? " is-starred" : "") + (state.hidden[a.id] ? " is-hidden" : "") }, [
     star,
     meta,
     el("h2", { class: "title" }, [
@@ -169,6 +169,7 @@ function renderArticle(a, today) {
     ]),
     a.title_original ? el("p", { class: "title-original", text: a.title_original }) : null,
     el("p", { class: "summary", text: a.summary }),
+    relatedBlock(a),
     ...(state.shared[a.id] || []).map((n) => el("div", { class: "memo shared" }, [
       el("span", { class: "memo-label", text: `공유 메모 · ${n.date || ""}` }),
       el("p", { class: "memo-text", text: n.text }),
@@ -181,6 +182,38 @@ function renderArticle(a, today) {
     state.editing === a.id ? memoEditor(a) : null,
     el("div", { class: "memo-row" }, [memoBtn, hideControl(a, state.hidden, el)]),
   ]);
+}
+
+// 요약 아래: 이미 올라온 기사와의 연관 (수집 작업이 related 에 기존 기사 id와 관계 한 줄을 넣음)
+function relatedBlock(a) {
+  const byId = new Map(state.articles.map((x) => [x.id, x]));
+  const items = (Array.isArray(a.related) ? a.related : [])
+    .map((r) => ({ r, t: r && byId.get(r.id) })).filter((x) => x.t);
+  if (!items.length) return null;
+  return el("div", { class: "related" }, [
+    el("span", { class: "related-label", text: "관련 기사" }),
+    el("ul", { class: "related-list" }, items.map(({ r, t }) => {
+      const link = el("a", { href: `#a-${t.id}`, text: `${t.date.slice(5).replace("-", ".")} ${t.title}` });
+      link.addEventListener("click", (e) => { e.preventDefault(); jumpTo(t); });
+      return el("li", {}, [link, el("span", { class: "related-note", text: ` — ${r.note}` })]);
+    })),
+  ]);
+}
+
+// 관련 기사로 이동: 필터·검색을 풀고 그 카드로 스크롤. 숨김 기사면 원문을 연다
+function jumpTo(t) {
+  if (state.hidden[t.id] && !state.showHidden) {
+    if (isWebUrl(t.url)) window.open(t.url, "_blank", "noopener");
+    return;
+  }
+  state.category = "전체"; state.subcategory = null; state.onlyStarred = false; state.query = "";
+  const q = document.getElementById("query"); if (q) q.value = "";
+  render();
+  const node = document.getElementById(`a-${t.id}`);
+  if (!node) return;
+  node.scrollIntoView({ behavior: "smooth", block: "center" });
+  node.classList.add("flash");
+  setTimeout(() => node.classList.remove("flash"), 1600);
 }
 
 function memoEditor(a) {

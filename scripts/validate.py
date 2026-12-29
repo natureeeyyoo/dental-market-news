@@ -114,6 +114,29 @@ def _fills_unread_summary(old_a: dict, new_a: dict) -> bool:
     return rest(old_a) == rest(new_a)
 
 
+RELATED_MAX = 3
+RELATED_NOTE_MAX = 120
+
+
+def _check_related(articles: list, ids: set) -> list:
+    """related: 이미 있는 다른 기사와의 연관. [{"id": 기존 기사 id, "note": 어떤 관계인지 한 줄}] 1~3개."""
+    errs = []
+    for a in articles:
+        if "related" not in a:
+            continue
+        aid, rel = a.get("id"), a["related"]
+        if not isinstance(rel, list) or not 1 <= len(rel) <= RELATED_MAX:
+            errs.append(f"[{aid}] related는 1~{RELATED_MAX}개 목록이어야 함(없으면 칸을 넣지 않음)")
+            continue
+        for r in rel:
+            if not isinstance(r, dict) or not isinstance(r.get("note"), str) \
+                    or not 0 < len(r["note"].strip()) <= RELATED_NOTE_MAX:
+                errs.append(f"[{aid}] related 항목은 id와 note(1~{RELATED_NOTE_MAX}자)가 있어야 함")
+            elif r.get("id") == aid or r.get("id") not in ids:
+                errs.append(f"[{aid}] related id가 다른 기존 기사가 아님: {r.get('id')}")
+    return errs
+
+
 def validate(new: dict, old, categories: dict) -> list:
     errs = []
     articles = new.get("articles")
@@ -148,6 +171,8 @@ def validate(new: dict, old, categories: dict) -> list:
             if key in seen_keys and seen_keys[key] != aid:
                 errs.append(f"[{aid}] 같은 기사가 이미 있음 (주소 표기만 다름): {seen_keys[key]}")
             seen_keys.setdefault(key, aid)
+
+    errs += _check_related(articles, seen)
 
     old_arts = {a["id"]: a for a in (old or {}).get("articles", [])}
     new_arts = {a.get("id"): a for a in articles}
