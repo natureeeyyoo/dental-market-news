@@ -1107,6 +1107,27 @@
         }
       ],
       "collected_at": "2026-12-29T07:32:31+09:00"
+    },
+    {
+      "id": "9e7d86ab3a92",
+      "title": "Neodent, 브라질 쿠리치바에 20억 헤알 규모 세 번째 공장 준공…2031년까지 연 1,500만 개 임플란트 생산능력",
+      "title_original": "Novo parque fabril da Neodent consolida o Paraná como um dos maiores polos de implantes dentários do mundo",
+      "date": "2026-09-22",
+      "source": "파라나주 정부 통신(AEN)",
+      "url": "https://www.parana.pr.gov.br/aen/Noticia/Novo-parque-fabril-da-Neodent-consolida-o-Parana-como-um-dos-maiores-polos-de-implantes",
+      "summary": "Straumann 그룹의 브라질 임플란트 회사 Neodent가 9월 21일 쿠리치바 산업단지(CIC)에 20억 헤알을 투자한 세 번째 공장을 열었다. 연면적 4만 2천㎡로, 기존 공장과 합친 단지는 2031년까지 연 1,500만 개 임플란트 생산능력을 갖출 수 있다. 새 공장만으로 직접 고용 최대 2천 명이 예상되며, 기존 쿠리치바 시설 대비 CNC 장비를 두 배로 늘릴 수 있다. Neodent 대표 겸 Straumann 그룹 중남미 부사장 Alexei Troyano Costa는 세계 여러 시장의 늘어나는 임플란트 수요에 대응하기 위한 투자라고 밝혔다.",
+      "categories": [
+        {
+          "category": "해외경쟁사",
+          "subcategory": "Straumann"
+        },
+        {
+          "category": "덴탈사업",
+          "subcategory": "해외시장"
+        }
+      ],
+      "collected_at": "2026-12-29T17:36:43+09:00",
+      "manual": true
     }
   ],
   "last_run": "2026-12-29T07:32:31+09:00",
