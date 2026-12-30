@@ -17,6 +17,7 @@
 | 기사 직접 추가 즉시 처리 | Claude 클라우드 예약 작업 `trig_01UahUKbeJ93nhFHxtm1j3jy` | 지시서 `routine/MANUAL.md` (정기 수집 9단계에서도 처리) |
 | 평일 07:00(KST) 국가별 뉴스 | Claude 클라우드 예약 작업 `trig_01Avfa7NReix9RbSBs6G4eau` | 지시서 `routine/WORLD.md`, 데이터 `data/world.json`, 나라·주제 `config/countries.json` |
 | 분기 지역별·사업부별 매출 (4·5·8·11월 20일 07:00 KST) | Claude 클라우드 예약 작업 `trig_01UkkLta8HuwqNeWcRJkwQbN` | 지시서 `routine/SEGMENTS.md`, 데이터 `data/segments.json` |
+| 매주 월요일 08:00(KST) 실적 발표 일정 확인 | Claude 클라우드 예약 작업 (아래 ID) | 지시서 `routine/EARNINGS.md`, 데이터 `data/earnings.json` |
 | 주가·재무·공시 갱신, 조사·메모·기사 숨김 양식 처리, 검증, 배포 | GitHub Actions `.github/workflows/pages.yml` | `scripts/` |
 
 - 예약 작업 관리: https://claude.ai/code/routines (사용자 개인 Claude 계정)
@@ -24,7 +25,7 @@
 - `data/articles.json`의 `source_status`에서 `known_blocked: true`는 사람이 정한 "알려진 차단 매체"(현재 덴탈아리랑 — 해외 접속 차단, Dental Tribune — 클라우드 접속 시 봇 확인 화면). 7일마다 자동 재확인.
 
 - 관심 주제 메일 알림: 주제 목록은 기사 수집 예약 작업의 지시문(claude.ai, 비공개)에만 둔다. 수집 때 관련 기사에 `alert: true` → push 후 `pages.yml`의 alert 작업이 새 표시 기사를 메일 1통으로 보냄(`scripts/send_alerts.py`). 받는 주소·발송 Gmail 계정·앱 비밀번호는 Secrets `ALERT_TO`, `ALERT_SMTP_USER`, `ALERT_SMTP_PASSWORD`에만 둔다. 주제 내용·주소를 저장소에 쓰지 않는다.
-- 실적 발표 일정(공시·IR 링크 → '실적 발표 일정' 탭): `data/earnings.json`을 사람이 각 회사 IR 공지로 갱신한다(출처 없는 날짜·시간 금지, 미공지면 `미발표`). 한국시간 `kst`는 `python scripts/earnings.py`가 계산값과 맞는지 검증한다. 한 장 PDF `earnings.pdf`는 배포 때 Actions가 만든다(저장소에는 없음).
+- 실적 발표 일정(공시·IR 링크 → '실적 발표 일정' 탭): `data/earnings.json`을 매주 예약 작업(`routine/EARNINGS.md`)이 각 회사 IR 공지로 갱신한다(사람이 직접 고쳐도 됨)(출처 없는 날짜·시간 금지, 미공지면 `미발표`). 한국시간 `kst`는 `python scripts/earnings.py`가 계산값과 맞는지 검증한다. 한 장 PDF `earnings.pdf`는 배포 때 Actions가 만든다(저장소에는 없음).
 - 기사 숨김: 카드의 "숨기기" → GitHub '기사 숨기기' 양식(라벨 `기사숨김`) → Actions가 `data/hidden.json`에 반영(저장소 주인 것만). 이슈를 닫아도 숨김 유지, 해제는 양식의 "숨김 해제" 체크. 기사 원본은 지우지 않는다.
 
 ## 고장 확인 순서
