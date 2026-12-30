@@ -88,8 +88,8 @@ def validate(d):
             v = c.get(f)
             if not isinstance(v, (int, float)) or isinstance(v, bool) or not -lim <= v <= lim:
                 errs.append(f"[{n}] {f}(본사 좌표)는 -{lim}~{lim} 숫자")
-        if c.get("map_label") not in (None, "left", "right"):
-            errs.append(f"[{n}] map_label은 left/right 또는 없음")
+        if c.get("map_label") not in (None, "left", "right", "below"):
+            errs.append(f"[{n}] map_label은 left/right/below 또는 없음")
         if not isinstance(c.get("note", ""), str):
             errs.append(f"[{n}] note는 문자열")
     return errs
@@ -175,9 +175,11 @@ def _map_drawing(fr, pins, width_mm, font):
         x, y = project(fr, c["lon"], c["lat"])
         x, y = x * sc, H - y * sc
         dr.add(Circle(x, y, 3.2, fillColor=colors.HexColor(STATUS_COLOR[c["status"]]), strokeColor=colors.white, strokeWidth=0.8))
-        left = c.get("map_label") == "left" or x > W * 0.75
-        dr.add(String(x - 5 if left else x + 5, y - 2.4, c["name"], fontName=font, fontSize=6.8,
-                      fillColor=colors.HexColor("#1f2d3d"), textAnchor="end" if left else "start"))
+        below = c.get("map_label") == "below"
+        left = not below and (c.get("map_label") == "left" or x > W * 0.75)
+        tx = max(x, len(c["name"]) * 6.8 * 0.3) if below else x - 5 if left else x + 5
+        dr.add(String(tx, y - 10 if below else y - 2.4, c["name"], fontName=font, fontSize=6.8,
+                      fillColor=colors.HexColor("#1f2d3d"), textAnchor="middle" if below else "end" if left else "start"))
     return dr
 
 
@@ -258,9 +260,12 @@ def build_pdf(d, out, font_path):
     cal_cells = [_calendar_table(ev, y, mo, st, colors, mm) for y, mo in months] or [cap("공지된 발표일 없음")]
     legend = " ".join(f"<font color='{STATUS_COLOR[s]}'>●</font> {s}" for s in STATUS_COLOR) + \
         " — 확정=회사가 날짜를 공지 / 예정=회사가 미리 밝힌 예정일(확정 전) / 미발표=아직 공지 없음"
+    # 유럽 지도는 북미 지도와 높이가 같도록 너비를 가로세로 비율로 정한다
+    na_fr, eu_fr = m["frames"]["na"], m["frames"]["eu"]
+    eu_w = 84 * na_fr["h"] / na_fr["w"] * eu_fr["w"] / eu_fr["h"]
     visuals = Table([
         [cap("본사 위치 — 북미"), cap("유럽"), cap("발표일 달력 (한국 날짜, 시간 미공시면 현지 날짜)")] + [""] * (len(cal_cells) - 1),
-        [_map_drawing(m["frames"]["na"], na, 84, "KR"), _map_drawing(m["frames"]["eu"], eu, 42, "KR")] + cal_cells,
+        [_map_drawing(m["frames"]["na"], na, 84, "KR"), _map_drawing(m["frames"]["eu"], eu, eu_w, "KR")] + cal_cells,
         [Paragraph(legend, small)] + [""] * (len(cal_cells) + 1),
     ], hAlign="LEFT")
     visuals.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),

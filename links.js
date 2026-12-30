@@ -88,11 +88,12 @@ function drawMap(fr, pins, label, fsDiv) {
   const fs = fr.w / fsDiv;
   for (const c of pins) {
     const x = (c.lon - fr.bbox[0]) * fr.k * fr.s, y = (fr.bbox[3] - c.lat) * fr.s;
-    const left = c.map_label === "left" || x > fr.w * 0.75;
+    const below = c.map_label === "below", left = !below && (c.map_label === "left" || x > fr.w * 0.75);
     const g = svg("g");
     g.appendChild(svg("title", {}, `${c.name} — ${c.city} (${c.status})`));
     g.appendChild(svg("circle", { cx: x, cy: y, r: fs * 0.42, fill: STATUS_COLOR[c.status] || "#999", class: "pin" }));
-    g.appendChild(svg("text", { x: left ? x - fs * 0.7 : x + fs * 0.7, y: y + fs * 0.35, "font-size": fs, "text-anchor": left ? "end" : "start", class: "pin-label" }, c.name));
+    const tx = below ? Math.max(x, c.name.length * fs * 0.3) : left ? x - fs * 0.7 : x + fs * 0.7;
+    g.appendChild(svg("text", { x: tx, y: below ? y + fs * 1.4 : y + fs * 0.35, "font-size": fs, "text-anchor": below ? "middle" : left ? "end" : "start", class: "pin-label" }, c.name));
     s.appendChild(g);
   }
   return s;
@@ -134,8 +135,12 @@ async function initEarnVisual(cs) {
   try {
     const m = await fetch("assets/map-base.json?v=1").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const na = cs.filter((c) => typeof c.lon === "number" && c.lon < -30), eu = cs.filter((c) => typeof c.lon === "number" && c.lon >= -30);
-    document.getElementById("earn-map-na").replaceChildren(drawMap(m.frames.na, na, "북미 본사 위치 지도", 40));
-    document.getElementById("earn-map-eu").replaceChildren(drawMap(m.frames.eu, eu, "유럽 본사 위치 지도", 17));
+    // 두 지도의 높이가 같도록 칸 너비를 각 지도의 가로세로 비율에 맞춘다
+    const ra = m.frames.na.w / m.frames.na.h, rb = m.frames.eu.w / m.frames.eu.h;
+    const vis = document.querySelector(".earn-visual");
+    if (window.matchMedia("(min-width: 761px)").matches) vis.style.gridTemplateColumns = `minmax(0, ${ra}fr) minmax(0, ${rb}fr) minmax(0, ${(ra + rb) * 0.62}fr)`;
+    document.getElementById("earn-map-na").replaceChildren(drawMap(m.frames.na, na, "북미 본사 위치 지도", 30));
+    document.getElementById("earn-map-eu").replaceChildren(drawMap(m.frames.eu, eu, "유럽 본사 위치 지도", 30 * rb / ra));
   } catch (e) {
     document.getElementById("earn-map-na").replaceChildren(el("p", { class: "muted", text: "지도를 불러오지 못했습니다." }));
   }
