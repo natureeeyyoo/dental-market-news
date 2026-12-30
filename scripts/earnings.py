@@ -183,18 +183,24 @@ def _map_drawing(fr, pins, width_mm, font):
     return dr
 
 
-def _calendar_table(ev, year, month, st, colors, mm):
+def _calendar_table(ev, year, month, st, colors, mm, height_mm, width_mm, title):
+    """지도와 같은 높이(height_mm)의 한 달 달력. title=False면 월 제목은 위 캡션에 둔다."""
     import calendar as cal
+    from reportlab.lib.styles import ParagraphStyle
     from reportlab.platypus import Paragraph, Table, TableStyle
 
     weeks = cal.Calendar(firstweekday=6).monthdayscalendar(year, month)
-    rows = [[Paragraph(f"<b>{year}년 {month}월</b>", st(8.4))] + [""] * 6,
-            [Paragraph(w, st(6.8, alignment=1)) for w in "일월화수목금토"]]
-    style = [("SPAN", (0, 0), (-1, 0)), ("GRID", (0, 1), (-1, -1), 0.3, colors.HexColor("#d5dde5")),
-             ("VALIGN", (0, 2), (-1, -1), "TOP"), ("BACKGROUND", (0, 1), (-1, 1), colors.HexColor("#f4f7fa")),
+    head = [[Paragraph(f"<b>{year}년 {month}월</b>", st(8.4))] + [""] * 6] if title else []
+    h0 = len(head)
+    rows = head + [[Paragraph(w, st(6.8, alignment=1)) for w in "일월화수목금토"]]
+    style = [("GRID", (0, h0), (-1, -1), 0.3, colors.HexColor("#d5dde5")),
+             ("VALIGN", (0, h0 + 1), (-1, -1), "TOP"), ("BACKGROUND", (0, h0), (-1, h0), colors.HexColor("#f4f7fa")),
+             ("VALIGN", (0, h0), (-1, h0), "MIDDLE"),
              ("TOPPADDING", (0, 0), (-1, -1), 1.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
              ("LEFTPADDING", (0, 0), (-1, -1), 2), ("RIGHTPADDING", (0, 0), (-1, -1), 2)]
-    for r, wk in enumerate(weeks, start=2):
+    if title:
+        style.append(("SPAN", (0, 0), (-1, 0)))
+    for r, wk in enumerate(weeks, start=h0 + 1):
         row = []
         for ci, dnum in enumerate(wk):
             if not dnum:
@@ -202,11 +208,14 @@ def _calendar_table(ev, year, month, st, colors, mm):
                 continue
             items = ev.get(f"{year:04d}-{month:02d}-{dnum:02d}", [])
             txt = f"{dnum}" + "".join(f"<br/><font size=5.6 color='{STATUS_COLOR[s]}'><b>{n}</b></font>" for n, s in items)
-            row.append(Paragraph(txt + ("" if items else "<br/>&nbsp;"), st(6.6)))
+            row.append(Paragraph(txt, ParagraphStyle("c", fontName="KR", fontSize=6.4, leading=7.2)))
             if items:
                 style.append(("BACKGROUND", (ci, r), (ci, r), colors.HexColor("#fff8e1" if all(s == "예정" for _, s in items) else "#e6f5ec")))
         rows.append(row)
-    t = Table(rows, colWidths=[13 * mm] * 7, rowHeights=[5.5 * mm, 4.2 * mm] + [None] * len(weeks))
+    title_h, wd_h = (5.5 if title else 0), 4.6
+    week_h = (height_mm - title_h - wd_h) / len(weeks)
+    t = Table(rows, colWidths=[width_mm / 7 * mm] * 7,
+              rowHeights=([title_h * mm] if title else []) + [wd_h * mm] + [week_h * mm] * len(weeks))
     t.setStyle(TableStyle(style))
     return t
 
@@ -257,14 +266,19 @@ def build_pdf(d, out, font_path):
     ev = calendar_events(d)
     months = calendar_months(ev)[:2]
     cap = lambda t: Paragraph(t, small)
-    cal_cells = [_calendar_table(ev, y, mo, st, colors, mm) for y, mo in months] or [cap("공지된 발표일 없음")]
+    # 지도·달력 셋 다 같은 높이: 북미 지도 너비 84mm 기준
+    na_fr, eu_fr = m["frames"]["na"], m["frames"]["eu"]
+    map_h = 84 * na_fr["h"] / na_fr["w"]
+    eu_w = map_h * eu_fr["w"] / eu_fr["h"]
+    one = len(months) == 1
+    cal_w = (doc.width / mm - 84 - eu_w - 4 * (2 + len(months))) / max(len(months), 1)
+    cal_cells = [_calendar_table(ev, y, mo, st, colors, mm, map_h, min(cal_w, 105), not one) for y, mo in months] \
+        or [cap("공지된 발표일 없음")]
+    cal_title = f"발표일 달력 — {months[0][0]}년 {months[0][1]}월" if one else "발표일 달력"
     legend = " ".join(f"<font color='{STATUS_COLOR[s]}'>●</font> {s}" for s in STATUS_COLOR) + \
         " — 확정=회사가 날짜를 공지 / 예정=회사가 미리 밝힌 예정일(확정 전) / 미발표=아직 공지 없음"
-    # 유럽 지도는 북미 지도와 높이가 같도록 너비를 가로세로 비율로 정한다
-    na_fr, eu_fr = m["frames"]["na"], m["frames"]["eu"]
-    eu_w = 84 * na_fr["h"] / na_fr["w"] * eu_fr["w"] / eu_fr["h"]
     visuals = Table([
-        [cap("본사 위치 — 북미"), cap("유럽"), cap("발표일 달력 (한국 날짜, 시간 미공시면 현지 날짜)")] + [""] * (len(cal_cells) - 1),
+        [cap("본사 위치 — 북미"), cap("유럽"), cap(f"<b>{cal_title}</b> (한국 날짜, 시간 미공시면 현지 날짜)")] + [""] * (len(cal_cells) - 1),
         [_map_drawing(m["frames"]["na"], na, 84, "KR"), _map_drawing(m["frames"]["eu"], eu, eu_w, "KR")] + cal_cells,
         [Paragraph(legend, small)] + [""] * (len(cal_cells) + 1),
     ], hAlign="LEFT")

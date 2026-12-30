@@ -107,6 +107,9 @@ function drawCalendar(cs) {
   }
   const months = [...new Set(Object.keys(ev).map((k) => k.slice(0, 7)))].sort().slice(0, 2);
   if (!months.length) return [el("p", { class: "muted", text: "공지된 발표일 없음" })];
+  // 한 달이면 월 제목은 위 캡션에 넣어 지도와 윗선을 맞춘다
+  const one = months.length === 1;
+  if (one) document.getElementById("earn-cal-title").textContent = `발표일 달력 — ${months[0].slice(0, 4)}년 ${Number(months[0].slice(5))}월`;
   return months.map((ym) => {
     const [y, m] = ym.split("-").map(Number);
     const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(), days = new Date(Date.UTC(y, m, 0)).getUTCDate();
@@ -122,7 +125,7 @@ function drawCalendar(cs) {
     const rows = [];
     for (let i = 0; i < cells.length; i += 7) rows.push(el("tr", {}, cells.slice(i, i + 7)));
     return el("table", { class: "cal" }, [
-      el("caption", { text: `${y}년 ${m}월` }),
+      one ? null : el("caption", { text: `${y}년 ${m}월` }),
       el("thead", {}, [el("tr", {}, [..."일월화수목금토"].map((w) => el("th", { text: w })))]),
       el("tbody", {}, rows),
     ]);
@@ -141,6 +144,14 @@ async function initEarnVisual(cs) {
     if (window.matchMedia("(min-width: 761px)").matches) vis.style.gridTemplateColumns = `minmax(0, ${ra}fr) minmax(0, ${rb}fr) minmax(0, ${(ra + rb) * 0.62}fr)`;
     document.getElementById("earn-map-na").replaceChildren(drawMap(m.frames.na, na, "북미 본사 위치 지도", 30));
     document.getElementById("earn-map-eu").replaceChildren(drawMap(m.frames.eu, eu, "유럽 본사 위치 지도", 30 * rb / ra));
+    // 달력 높이를 지도 높이에 맞춘다(한 달일 때; 화면 크기가 바뀌면 다시 맞춤)
+    const sync = () => {
+      const cals = document.querySelectorAll("#earn-cal .cal"), svgEl = document.querySelector("#earn-map-na svg");
+      if (cals.length !== 1 || !svgEl) return;
+      cals[0].style.height = window.matchMedia("(min-width: 761px)").matches ? `${svgEl.getBoundingClientRect().height}px` : "";
+    };
+    sync();
+    window.addEventListener("resize", sync);
   } catch (e) {
     document.getElementById("earn-map-na").replaceChildren(el("p", { class: "muted", text: "지도를 불러오지 못했습니다." }));
   }
