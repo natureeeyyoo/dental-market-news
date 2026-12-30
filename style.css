@@ -359,7 +359,8 @@ a.add-article:hover { color: var(--teal); border-color: var(--teal); }
 .cal caption { text-align: left; font-weight: 700; padding-bottom: 4px; }
 .cal th { font-size: 0.75rem; color: var(--ink-soft); font-weight: 600; background: var(--paper); padding: 3px 0; border: 1px solid var(--line); }
 .cal td { border: 1px solid var(--line); vertical-align: top; padding: 2px 4px; }
-.cal tbody tr { height: 1px; }
+.cal tbody tr { height: 2.6em; }
+.cal-ev { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cal td.has { background: #e6f5ec; }
 .cal td.has.tentative { background: #fff8e1; }
 .cal-day { display: block; font-size: 0.75rem; }
@@ -375,3 +376,5 @@ a.add-article:hover { color: var(--teal); border-color: var(--teal); }
 .cal td { padding: 1px 4px; line-height: 1.15; }
 .cal-day { font-size: 0.6875rem; }
 .cal-ev { line-height: 1.1; }
+.cal td { padding: 1px 2px; }
+.cal-ev { font-size: 0.5625rem; letter-spacing: -0.01em; text-overflow: clip; }

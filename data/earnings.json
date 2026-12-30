@@ -17,7 +17,8 @@
       "source_url": "https://investor.aligntech.com/news-releases/news-release-details/align-technology-announce-fourth-quarter-and-2025-results",
       "ir_url": "https://investor.aligntech.com/",
       "lat": 33.43,
-      "lon": -111.94
+      "lon": -111.94,
+      "short": "Align"
     },
     {
       "name": "Envista",
@@ -52,7 +53,8 @@
       "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/24/henry-schein-hsic-q4-2025-earnings-transcript/",
       "ir_url": "https://investor.henryschein.com/",
       "lat": 40.79,
-      "lon": -73.41
+      "lon": -73.41,
+      "short": "H.Schein"
     },
     {
       "name": "Dentsply Sirona",
@@ -69,7 +71,8 @@
       "source_url": "https://www.barchart.com/story/news/57787/dentsply-sirona-to-host-fourth-quarter-and-full-year-conference-call-on-february-26",
       "ir_url": "https://investor.dentsplysirona.com/",
       "lat": 35.05,
-      "lon": -80.85
+      "lon": -80.85,
+      "short": "Dentsply"
     },
     {
       "name": "ZimVie",
@@ -103,7 +106,8 @@
       "source_url": "https://www.straumann.com/group/en/home/investors/news-an-events/investor-calendar.html",
       "ir_url": "https://www.straumann.com/group/en/home/investors.html",
       "lat": 47.56,
-      "lon": 7.59
+      "lon": 7.59,
+      "short": "Straumann"
     }
   ]
 }

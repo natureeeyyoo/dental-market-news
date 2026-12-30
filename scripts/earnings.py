@@ -88,6 +88,8 @@ def validate(d):
             v = c.get(f)
             if not isinstance(v, (int, float)) or isinstance(v, bool) or not -lim <= v <= lim:
                 errs.append(f"[{n}] {f}(본사 좌표)는 -{lim}~{lim} 숫자")
+        if c.get("short") is not None and not (isinstance(c["short"], str) and 0 < len(c["short"]) <= 12):
+            errs.append(f"[{n}] short(달력용 짧은 이름)는 12자 이내 문자열")
         if c.get("map_label") not in (None, "left", "right", "below"):
             errs.append(f"[{n}] map_label은 left/right/below 또는 없음")
         if not isinstance(c.get("note", ""), str):
@@ -142,7 +144,7 @@ def calendar_events(d):
         if c["status"] not in ("확정", "예정") or not c.get("date_local"):
             continue
         day = (c.get("kst") or c["date_local"])[:10]
-        ev.setdefault(day, []).append((c["name"], c["status"]))
+        ev.setdefault(day, []).append((c.get("short") or c["name"], c["status"]))
     return ev
 
 

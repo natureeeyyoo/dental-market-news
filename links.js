@@ -118,7 +118,7 @@ function drawCalendar(cs) {
     for (let dnum = 1; dnum <= days; dnum++) {
       const items = ev[`${ym}-${String(dnum).padStart(2, "0")}`] || [];
       const td = el("td", { class: items.length ? (items.every((c) => c.status === "예정") ? "has tentative" : "has") : "" }, [el("span", { class: "cal-day", text: String(dnum) })]);
-      for (const c of items) td.appendChild(el("span", { class: "cal-ev", "data-status": c.status, text: c.name }));
+      for (const c of items) td.appendChild(el("span", { class: "cal-ev", "data-status": c.status, title: c.name, text: c.short || c.name }));
       cells.push(td);
     }
     while (cells.length % 7) cells.push(el("td"));
@@ -141,14 +141,19 @@ async function initEarnVisual(cs) {
     // 두 지도의 높이가 같도록 칸 너비를 각 지도의 가로세로 비율에 맞춘다
     const ra = m.frames.na.w / m.frames.na.h, rb = m.frames.eu.w / m.frames.eu.h;
     const vis = document.querySelector(".earn-visual");
-    if (window.matchMedia("(min-width: 761px)").matches) vis.style.gridTemplateColumns = `minmax(0, ${ra}fr) minmax(0, ${rb}fr) minmax(0, ${(ra + rb) * 0.62}fr)`;
+    if (window.matchMedia("(min-width: 761px)").matches) vis.style.gridTemplateColumns = `minmax(0, ${ra}fr) minmax(0, ${rb}fr) minmax(0, ${(ra + rb) * 0.72}fr)`;
     document.getElementById("earn-map-na").replaceChildren(drawMap(m.frames.na, na, "북미 본사 위치 지도", 30));
     document.getElementById("earn-map-eu").replaceChildren(drawMap(m.frames.eu, eu, "유럽 본사 위치 지도", 30 * rb / ra));
     // 달력 높이를 지도 높이에 맞춘다(한 달일 때; 화면 크기가 바뀌면 다시 맞춤)
     const sync = () => {
       const cals = document.querySelectorAll("#earn-cal .cal"), svgEl = document.querySelector("#earn-map-na svg");
       if (cals.length !== 1 || !svgEl) return;
-      cals[0].style.height = window.matchMedia("(min-width: 761px)").matches ? `${svgEl.getBoundingClientRect().height}px` : "";
+      const wide = window.matchMedia("(min-width: 761px)").matches;
+      const h = svgEl.getBoundingClientRect().height, rows = cals[0].querySelectorAll("tbody tr");
+      const headH = cals[0].querySelector("thead").getBoundingClientRect().height;
+      cals[0].style.height = wide ? `${h}px` : "";
+      // 주마다 행 높이를 똑같이
+      for (const r of rows) r.style.height = wide ? `${(h - headH) / rows.length}px` : "";
     };
     sync();
     window.addEventListener("resize", sync);
