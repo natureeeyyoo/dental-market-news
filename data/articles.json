@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-30T07:32:21+09:00",
+  "last_updated": "2026-12-31T07:32:25+09:00",
   "articles": [
     {
       "id": "2a0cd35a1ea2",
@@ -1128,16 +1128,80 @@
       ],
       "collected_at": "2026-12-29T17:36:43+09:00",
       "manual": true
+    },
+    {
+      "id": "0f0a5f6837e3",
+      "title": "덴티스, 무치악 전악 스캐닝 솔루션 'ScanTarget' 두바이 AEEDC 2027서 글로벌 첫선",
+      "date": "2026-12-30",
+      "source": "치의신보",
+      "url": "https://www.dailydental.co.kr/news/article.html?no=140142",
+      "summary": "덴티스가 1월 19~21일 두바이에서 열리는 'AEEDC Dubai 2027'에 참가해 무치악 전악 스캐닝 솔루션 ScanTarget을 글로벌 공식 출시한다. ScanTarget은 스캐닝의 핵심인 중앙부를 중심으로 데이터를 얻도록 설계해 전악 스캔의 누적 오차와 정확도 저하를 개선하는 것이 목표다. 전악 임플란트 솔루션 AOX KIT, MU PRO, MU Slim도 처음 공개하며, 1월 20일에는 개발자 Dr. Hossam Hamdy의 부스 강연이 열린다.",
+      "categories": [
+        {
+          "category": "국내경쟁사",
+          "subcategory": "덴티스"
+        },
+        {
+          "category": "덴탈사업",
+          "subcategory": "해외시장"
+        }
+      ],
+      "collected_at": "2026-12-31T07:32:25+09:00"
+    },
+    {
+      "id": "c2184195a1ec",
+      "title": "위드웰임플란트, 이승철 대표이사 체제로 새 출발…2027년 Bone Level 임플란트 'B-one' 출시 계획",
+      "date": "2026-12-30",
+      "source": "치과신문",
+      "url": "https://www.dentalnews.or.kr/news/article.html?no=49217",
+      "summary": "위드웰임플란트는 12월 23일 대표이사 취임식을 열고 전만휴 대표이사의 후임으로 이한치과 이승철 원장을 선임했다. 이승철 대표는 '차별화의 10년, 도약의 5년'을 새 경영 비전으로 제시했고, 임상 경험을 제품 개발에 반영하겠다고 밝혔다. 최근 출시한 Tissue Level Implant 'T-One'에 이어 2027년 Bone Level Implant 'B-one'을 출시할 계획이다.",
+      "categories": [
+        {
+          "category": "국내경쟁사",
+          "subcategory": "기타"
+        }
+      ],
+      "collected_at": "2026-12-31T07:32:25+09:00"
+    },
+    {
+      "id": "3697abdc1386",
+      "title": "덴티움, 'SINUS × GBR' 세미나로 상악동 수술·GBR 임상 해법 제시",
+      "date": "2026-12-30",
+      "source": "치과신문",
+      "url": "https://www.dentalnews.or.kr/news/article.html?no=49199",
+      "summary": "덴티움이 12월 19일 덴티움 지식산업센터에서 'SINUS × GBR' 세미나를 열고 상악동 수술과 GBR 임상 해법을 다뤘다. 상악동 수술은 임현창 교수가, GBR 전략은 한호철 원장이 강연했으며, 좁은 골폭에서 작은 직경의 bright Implant Tissue Level로 기존 골을 보존하는 'Easy Bone Graft' 개념을 소개했다. 핸즈온에서는 신규 GBR Screw Kit와 Membrane Pin 차폐막 고정, 수평적 GBR을 실습했고, 회사는 증례·핸즈온 중심 교육을 확대할 계획이다.",
+      "categories": [
+        {
+          "category": "국내경쟁사",
+          "subcategory": "덴티움"
+        }
+      ],
+      "collected_at": "2026-12-31T07:32:25+09:00"
+    },
+    {
+      "id": "f92111c26ea9",
+      "title": "[새해 달라지는 보험제도] 무치악 임플란트 급여 시대, 치과 수가 2.6% 인상…청구는 더 꼼꼼하게",
+      "date": "2026-12-30",
+      "source": "치과신문",
+      "url": "https://www.dentalnews.or.kr/news/article.html?no=49239",
+      "summary": "서울시치과의사회 보험이사 기고에 따르면 2027년 치과 수가는 환산지수 인상분 2.4%와 연계분 0.2%를 합쳐 2.6% 오르고, 치과의원 초진진찰료는 약 4.5%(750원) 오른다. 완전 무치악 환자도 임플란트 급여 대상에 포함되며 1인당 평생 2개 한도, 본인부담 30%다. 기존 완전틀니 수급자는 급여일로부터 7년이 지나야 대상이 되고, 의료급여 수급권자 적용은 2027년 2월 시행 예정이다. 소아·청소년 영구치 충치 레진 급여는 만 13세까지 확대된다.",
+      "categories": [
+        {
+          "category": "덴탈사업",
+          "subcategory": "정책"
+        }
+      ],
+      "collected_at": "2026-12-31T07:32:25+09:00"
     }
   ],
-  "last_run": "2026-12-30T07:32:21+09:00",
+  "last_run": "2026-12-31T07:32:25+09:00",
   "source_status": {
     "덴탈아리랑": {
       "failing_since": "2026-12-09",
       "fails": 2,
       "url": "https://www.dentalarirang.com/news/articleList.html?view_type=sm",
       "known_blocked": true,
-      "checked": "2026-12-23"
+      "checked": "2026-12-31"
     }
   }
 }
