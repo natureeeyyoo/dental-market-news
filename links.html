@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="script-src 'self'">
 <title>공시·IR 링크 | 덴탈 시장·경쟁사 뉴스</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v=29">
 </head>
 <body>
 <header class="masthead">
@@ -27,6 +27,7 @@
 <main class="links-page">
   <div class="fin-filters" role="tablist" aria-label="보기">
     <button type="button" class="tab" role="tab" id="tab-disc" aria-controls="panel-disc" data-tab="disclosures">최근 공시</button>
+    <button type="button" class="tab" role="tab" id="tab-earn" aria-controls="panel-earn" data-tab="earnings">실적 발표 일정</button>
     <button type="button" class="tab" role="tab" id="tab-links" aria-controls="panel-links" data-tab="links">링크 정보</button>
   </div>
 
@@ -36,6 +37,17 @@
     <div class="fin-periods" id="disc-filter" role="group" aria-label="공시 필터"></div>
     <div id="disc-list"><p class="muted">불러오는 중…</p></div>
     <p class="muted" id="disc-gaps"></p>
+  </section>
+  </div>
+
+  <div class="tab-panel" role="tabpanel" id="panel-earn" aria-labelledby="tab-earn" hidden>
+  <section class="earn" aria-labelledby="h-earn">
+    <div class="earn-head">
+      <h2 id="h-earn" class="fin-h"><span id="earn-title">경쟁사 실적 발표 일정</span> <span class="muted" id="earn-meta"></span></h2>
+      <a class="chip earn-pdf" href="earnings.pdf" download="경쟁사_실적발표일정.pdf">PDF 내려받기 (1장)</a>
+    </div>
+    <div id="earn-list"><p class="muted">불러오는 중…</p></div>
+    <p class="muted">한국시간 기준. 확정 = 회사가 날짜를 공지, 예정 = 회사가 미리 밝힌 예정일(확정 전), 미발표 = 아직 공지 없음. 각 행의 출처 링크가 근거입니다.</p>
   </section>
   </div>
 
@@ -126,6 +138,6 @@
   <p class="muted">링크는 2026-12-04에 열리는지 확인했고, 2026-12-07에 담당자가 알려준 주소로 일부 바꿨습니다. 회사 사이트 개편으로 주소가 바뀔 수 있습니다.</p>
   </div>
 </main>
-<script src="links.js?v=2"></script>
+<script src="links.js?v=3"></script>
 </body>
 </html>

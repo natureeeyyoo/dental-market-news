@@ -330,3 +330,20 @@ a { color: inherit; }
 a.add-article { text-decoration: none; display: inline-block; }
 a.add-article:hover { color: var(--teal); border-color: var(--teal); }
 @media (max-width: 680px) { .ctl-btns { align-self: flex-start; } }
+
+/* 실적 발표 일정 (공시·IR 링크 페이지) */
+.earn-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.earn-pdf { text-decoration: none; }
+.earn-scroll { overflow-x: auto; }
+.earn-table td { vertical-align: middle; }
+.earn-addr { font-size: 0.75rem; }
+.earn-kst { font-weight: 700; white-space: nowrap; }
+.earn-note { font-size: 0.8125rem; color: var(--ink-soft); min-width: 14em; }
+.earn-status { font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #eef2f6; white-space: nowrap; }
+.earn-status[data-status="확정"] { background: #ddf3e4; color: #1d6b3a; }
+.earn-status[data-status="예정"] { background: #fff2cc; color: #7a5a00; }
+.link-table.earn-table { table-layout: auto; font-size: 0.875rem; }
+.earn-table th, .earn-table td { overflow-wrap: normal; word-break: keep-all; padding: 10px 10px; }
+.link-table.earn-table th { width: auto; white-space: nowrap; }
+.earn-table td:nth-child(3), .earn-table td:nth-child(4), .earn-table td:nth-child(6), .earn-table td:nth-child(8), .earn-table td:nth-child(9) { white-space: nowrap; }
+.earn-addr { display: inline-block; min-width: 16em; }

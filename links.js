@@ -60,7 +60,47 @@ async function init() {
     document.getElementById("disc-list").replaceChildren(el("p", { class: "muted", text: "공시 목록을 불러오지 못했습니다." }));
   }
 }
-// 탭: 최근 공시 / 링크 정보 (주소 끝 #links 로 바로 열 수 있음)
+// 실적 발표 일정 (data/earnings.json). 한국시간은 검증 스크립트가 계산값과 맞춰 둔 kst 칸을 그대로 쓴다.
+const WEEK = "일월화수목금토";
+function day(v) { const d = new Date(v + "T00:00:00Z"); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}(${WEEK[d.getUTCDay()]})`; }
+function kstText(c) {
+  if (c.status === "비상장") return ["-", "실적 미공시"];
+  if (!c.date_local) return ["미발표", "미발표"];
+  const local = day(c.date_local) + (c.time_local ? ` ${c.time_local}` : "");
+  if (!c.kst) return [local, "시간 미공시"];
+  const h = Number(c.kst.slice(11, 13)), m = Number(c.kst.slice(14, 16));
+  return [local, `${day(c.kst.slice(0, 10))} ${h < 12 ? "오전" : "오후"} ${h > 12 ? h - 12 : h}시${m ? ` ${m}분` : ""}`];
+}
+const isWeb = (u) => typeof u === "string" && /^https?:\/\//.test(u);
+async function initEarnings() {
+  const box = document.getElementById("earn-list");
+  try {
+    const d = await fetch("data/earnings.json?v=" + Date.now()).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    document.getElementById("earn-title").textContent = d.title;
+    document.getElementById("earn-meta").textContent = `확인 ${d.checked}`;
+    const order = { 확정: 0, 예정: 0, 미발표: 1, 비상장: 2 };
+    const cs = [...d.companies].sort((a, b) => (order[a.status] - order[b.status]) || (a.date_local || "9").localeCompare(b.date_local || "9"));
+    const head = el("tr", {}, ["회사", "본사", "발표 대상", "발표일(현지)", "한국시간", "상태", "비고", "지난해", "출처"].map((t) => el("th", { text: t })));
+    const rows = cs.map((c) => {
+      const [local, kst] = kstText(c);
+      return el("tr", {}, [
+        el("td", {}, [isWeb(c.ir_url) ? el("a", { href: c.ir_url, target: "_blank", rel: "noopener noreferrer", text: c.name }) : el("span", { text: c.name })]),
+        el("td", {}, [el("span", { text: c.city }), el("br"), el("span", { class: "muted earn-addr", text: c.address })]),
+        el("td", { text: c.report }),
+        el("td", { text: local }),
+        el("td", { class: "earn-kst", text: kst }),
+        el("td", {}, [el("span", { class: "earn-status", "data-status": c.status, text: c.status })]),
+        el("td", { class: "earn-note", text: c.note || "" }),
+        el("td", { text: c.last_year ? day(c.last_year) : "-" }),
+        el("td", {}, [isWeb(c.source_url) ? el("a", { href: c.source_url, target: "_blank", rel: "noopener noreferrer", text: "출처 ↗" }) : null]),
+      ]);
+    });
+    box.replaceChildren(el("div", { class: "earn-scroll" }, [el("table", { class: "link-table earn-table" }, [el("thead", {}, [head]), el("tbody", {}, rows)])]));
+  } catch (e) {
+    box.replaceChildren(el("p", { class: "muted", text: "실적 발표 일정을 불러오지 못했습니다." }));
+  }
+}
+// 탭: 최근 공시 / 실적 발표 일정 / 링크 정보 (주소 끝 #links 로 바로 열 수 있음)
 function showTab(name) {
   for (const b of document.querySelectorAll('[role="tab"]')) {
     const on = b.dataset.tab === name;
@@ -72,5 +112,6 @@ function showTab(name) {
 for (const b of document.querySelectorAll('[role="tab"]')) {
   b.addEventListener("click", () => { showTab(b.dataset.tab); history.replaceState(null, "", "#" + b.dataset.tab); });
 }
-showTab(location.hash === "#links" ? "links" : "disclosures");
+showTab(["#links", "#earnings"].includes(location.hash) ? location.hash.slice(1) : "disclosures");
 init();
+initEarnings();
