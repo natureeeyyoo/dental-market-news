@@ -1,5 +1,5 @@
 {
-"updated_at": "2026-12-29T13:17+09:00",
+"updated_at": "2026-12-30T11:37+09:00",
 "items": [
 {
 "id": "dart-20261228900161",
@@ -920,56 +920,6 @@
 "company": "Dentsply Sirona",
 "group": "해외경쟁사",
 "first_seen": "2026-10-02"
-},
-{
-"id": "dart-20260930000703",
-"date": "2026-09-30",
-"title": "[기재정정]분기보고서 (2025.09)",
-"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930000703",
-"source": "DART",
-"company": "덴티움",
-"group": "국내경쟁사",
-"first_seen": "2026-09-30"
-},
-{
-"id": "dart-20260930000696",
-"date": "2026-09-30",
-"title": "[기재정정]반기보고서 (2025.06)",
-"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930000696",
-"source": "DART",
-"company": "덴티움",
-"group": "국내경쟁사",
-"first_seen": "2026-09-30"
-},
-{
-"id": "dart-20260930000689",
-"date": "2026-09-30",
-"title": "[기재정정]분기보고서 (2025.03)",
-"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930000689",
-"source": "DART",
-"company": "덴티움",
-"group": "국내경쟁사",
-"first_seen": "2026-09-30"
-},
-{
-"id": "hkex-12353761",
-"date": "2026-09-30",
-"title": "[Next Day Disclosure Returns] Next Day Disclosure Return",
-"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093001889.pdf",
-"source": "HKEX",
-"company": "Angelalign",
-"group": "해외경쟁사",
-"first_seen": "2026-09-30"
-},
-{
-"id": "hkex-12353516",
-"date": "2026-09-30",
-"title": "[Announcements and Notices] POLL RESULTS OF THE EXTRAORDINARY GENERAL MEETING HELD ON SEPTEMBER 30, 2026",
-"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093001644.pdf",
-"source": "HKEX",
-"company": "Angelalign",
-"group": "해외경쟁사",
-"first_seen": "2026-09-30"
 }
 ],
 "not_covered": [
