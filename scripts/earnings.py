@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 DATA = os.path.join(ROOT, "data", "earnings.json")
+MAP = os.path.join(ROOT, "assets", "map-base.json")
 STATUSES = ("확정", "예정", "미발표", "비상장")
 KST = ZoneInfo("Asia/Seoul")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -83,6 +84,12 @@ def validate(d):
         for f in ("source_url", "ir_url"):
             if not _is_web(c.get(f)):
                 errs.append(f"[{n}] {f}는 http(s) 주소")
+        for f, lim in (("lat", 90), ("lon", 180)):
+            v = c.get(f)
+            if not isinstance(v, (int, float)) or isinstance(v, bool) or not -lim <= v <= lim:
+                errs.append(f"[{n}] {f}(본사 좌표)는 -{lim}~{lim} 숫자")
+        if c.get("map_label") not in (None, "left", "right"):
+            errs.append(f"[{n}] map_label은 left/right 또는 없음")
         if not isinstance(c.get("note", ""), str):
             errs.append(f"[{n}] note는 문자열")
     return errs
@@ -109,6 +116,99 @@ def date_text(c):
     return local, "시간 미공시"
 
 
+STATUS_COLOR = {"확정": "#1d8a4a", "예정": "#d49a00", "미발표": "#7b8794", "비상장": "#b8c0c8"}
+
+
+def load_map():
+    with open(MAP, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def frame_for(lon):
+    """본사 경도로 지도 틀 고르기: 서반구는 북미(na), 그 밖은 유럽(eu)."""
+    return "na" if lon < -30 else "eu"
+
+
+def project(fr, lon, lat):
+    """assets/map-base.json 과 같은 등장방형 투영(scripts/build_map_base.py)."""
+    lon0, _, _, lat1 = fr["bbox"]
+    return (lon - lon0) * fr["k"] * fr["s"], (lat1 - lat) * fr["s"]
+
+
+def calendar_events(d):
+    """{날짜: [(회사, 상태)]}. 한국시간이 있으면 한국 날짜, 없으면 현지 발표일."""
+    ev = {}
+    for c in d["companies"]:
+        if c["status"] not in ("확정", "예정") or not c.get("date_local"):
+            continue
+        day = (c.get("kst") or c["date_local"])[:10]
+        ev.setdefault(day, []).append((c["name"], c["status"]))
+    return ev
+
+
+def calendar_months(ev):
+    return sorted({(int(k[:4]), int(k[5:7])) for k in ev})
+
+
+def _map_drawing(fr, pins, width_mm, font):
+    from reportlab.graphics.shapes import Circle, Drawing, Path, Rect, String
+    from reportlab.lib import colors
+    from reportlab.lib.units import mm
+
+    sc = width_mm * mm / fr["w"]
+    W, H = fr["w"] * sc, fr["h"] * sc
+    dr = Drawing(W, H)
+    dr.add(Rect(0, 0, W, H, fillColor=colors.HexColor("#eaf2f8"), strokeColor=colors.HexColor("#c9d6e2"), strokeWidth=0.5))
+    for d in fr["paths"]:
+        p = Path(fillColor=colors.HexColor("#ffffff"), strokeColor=colors.HexColor("#a9b8c6"), strokeWidth=0.35)
+        for seg in d.split("Z"):
+            if not seg:
+                continue
+            pts = [tuple(map(float, xy.split(","))) for xy in seg.lstrip("M").split("L")]
+            p.moveTo(pts[0][0] * sc, H - pts[0][1] * sc)
+            for x, y in pts[1:]:
+                p.lineTo(x * sc, H - y * sc)
+            p.closePath()
+        dr.add(p)
+    dr.add(Rect(0, 0, W, H, fillColor=None, strokeColor=colors.HexColor("#c9d6e2"), strokeWidth=0.5))
+    for c in pins:
+        x, y = project(fr, c["lon"], c["lat"])
+        x, y = x * sc, H - y * sc
+        dr.add(Circle(x, y, 3.2, fillColor=colors.HexColor(STATUS_COLOR[c["status"]]), strokeColor=colors.white, strokeWidth=0.8))
+        left = c.get("map_label") == "left" or x > W * 0.75
+        dr.add(String(x - 5 if left else x + 5, y - 2.4, c["name"], fontName=font, fontSize=6.8,
+                      fillColor=colors.HexColor("#1f2d3d"), textAnchor="end" if left else "start"))
+    return dr
+
+
+def _calendar_table(ev, year, month, st, colors, mm):
+    import calendar as cal
+    from reportlab.platypus import Paragraph, Table, TableStyle
+
+    weeks = cal.Calendar(firstweekday=6).monthdayscalendar(year, month)
+    rows = [[Paragraph(f"<b>{year}년 {month}월</b>", st(8.4))] + [""] * 6,
+            [Paragraph(w, st(6.8, alignment=1)) for w in "일월화수목금토"]]
+    style = [("SPAN", (0, 0), (-1, 0)), ("GRID", (0, 1), (-1, -1), 0.3, colors.HexColor("#d5dde5")),
+             ("VALIGN", (0, 2), (-1, -1), "TOP"), ("BACKGROUND", (0, 1), (-1, 1), colors.HexColor("#f4f7fa")),
+             ("TOPPADDING", (0, 0), (-1, -1), 1.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
+             ("LEFTPADDING", (0, 0), (-1, -1), 2), ("RIGHTPADDING", (0, 0), (-1, -1), 2)]
+    for r, wk in enumerate(weeks, start=2):
+        row = []
+        for ci, dnum in enumerate(wk):
+            if not dnum:
+                row.append("")
+                continue
+            items = ev.get(f"{year:04d}-{month:02d}-{dnum:02d}", [])
+            txt = f"{dnum}" + "".join(f"<br/><font size=5.6 color='{STATUS_COLOR[s]}'><b>{n}</b></font>" for n, s in items)
+            row.append(Paragraph(txt + ("" if items else "<br/>&nbsp;"), st(6.6)))
+            if items:
+                style.append(("BACKGROUND", (ci, r), (ci, r), colors.HexColor("#fff8e1" if all(s == "예정" for _, s in items) else "#e6f5ec")))
+        rows.append(row)
+    t = Table(rows, colWidths=[13 * mm] * 7, rowHeights=[5.5 * mm, 4.2 * mm] + [None] * len(weeks))
+    t.setStyle(TableStyle(style))
+    return t
+
+
 def find_font():
     return next((p for p in FONT_CANDIDATES if os.path.exists(p)), None)
 
@@ -120,7 +220,7 @@ def build_pdf(d, out, font_path):
     from reportlab.lib.units import mm
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
-    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+    from reportlab.platypus import KeepInFrame, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
     pdfmetrics.registerFont(TTFont("KR", font_path))
     navy = colors.HexColor("#1f2d3d")
@@ -147,19 +247,34 @@ def build_pdf(d, out, font_path):
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f4f7fa")]),
         ("LINEBELOW", (0, 0), (-1, -1), 0.4, colors.HexColor("#d5dde5")),
-        ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+        ("TOPPADDING", (0, 0), (-1, -1), 2.6), ("BOTTOMPADDING", (0, 0), (-1, -1), 2.6),
     ]))
-    sources = "<br/>".join(f"{c['name']}: {c['source_url']}" for c in cs)
+    m = load_map()
+    na = [c for c in cs if frame_for(c["lon"]) == "na"]
+    eu = [c for c in cs if frame_for(c["lon"]) == "eu"]
+    ev = calendar_events(d)
+    months = calendar_months(ev)[:2]
+    cap = lambda t: Paragraph(t, small)
+    cal_cells = [_calendar_table(ev, y, mo, st, colors, mm) for y, mo in months] or [cap("공지된 발표일 없음")]
+    legend = " ".join(f"<font color='{STATUS_COLOR[s]}'>●</font> {s}" for s in STATUS_COLOR) + \
+        " — 확정=회사가 날짜를 공지 / 예정=회사가 미리 밝힌 예정일(확정 전) / 미발표=아직 공지 없음"
+    visuals = Table([
+        [cap("본사 위치 — 북미"), cap("유럽"), cap("발표일 달력 (한국 날짜, 시간 미공시면 현지 날짜)")] + [""] * (len(cal_cells) - 1),
+        [_map_drawing(m["frames"]["na"], na, 84, "KR"), _map_drawing(m["frames"]["eu"], eu, 42, "KR")] + cal_cells,
+        [Paragraph(legend, small)] + [""] * (len(cal_cells) + 1),
+    ], hAlign="LEFT")
+    visuals.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                                 ("RIGHTPADDING", (0, 0), (-1, -1), 4 * mm), ("SPAN", (2, 0), (-1, 0)), ("SPAN", (0, 2), (-1, 2))]))
+    sources = " · ".join(f"{c['name']}: {c['source_url']}" for c in cs)
     story = [
-        Paragraph(d["title"], st(17, textColor=navy)),
+        Paragraph(d["title"], st(16, textColor=navy)),
         Spacer(1, 2 * mm),
         Paragraph(f"한국시간 기준 · 확인일 {d['checked']} · 각 회사 IR 공시 기준(미발표 회사는 일정 공지 후 갱신)", small),
-        Spacer(1, 5 * mm), tbl, Spacer(1, 5 * mm),
-        Paragraph("상태: 확정=회사가 날짜를 공지 / 예정=회사가 미리 밝힌 예정일(확정 전) / 미발표=아직 공지 없음", small),
-        Spacer(1, 2 * mm),
-        Paragraph("출처<br/>" + sources, st(6.4, textColor=colors.HexColor("#56606b"))),
+        Spacer(1, 3 * mm), tbl, Spacer(1, 4 * mm), visuals, Spacer(1, 2 * mm),
+        Paragraph("출처 — " + sources, st(6.4, textColor=colors.HexColor("#56606b"))),
     ]
-    doc.build(story)
+    # 내용이 늘어나도 항상 한 장: 넘치면 전체를 비율대로 줄인다
+    doc.build([KeepInFrame(doc.width, doc.height, story, mode="shrink")])
 
 
 def main():

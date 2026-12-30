@@ -15,7 +15,9 @@
       "note": "회사가 2026-01-02 보도자료에서 밝힌 예정일. 확정일·시간은 별도 공지. 지난해에는 미국 동부 16:00 발표",
       "last_year": "2026-02-04",
       "source_url": "https://investor.aligntech.com/news-releases/news-release-details/align-technology-announce-fourth-quarter-and-2025-results",
-      "ir_url": "https://investor.aligntech.com/"
+      "ir_url": "https://investor.aligntech.com/",
+      "lat": 33.43,
+      "lon": -111.94
     },
     {
       "name": "Envista",
@@ -30,7 +32,10 @@
       "note": "지난해에는 1월 초에 일정 공지",
       "last_year": "2026-02-05",
       "source_url": "https://investors.envistaco.com/2026-01-08-Envista-Schedules-Fourth-Quarter-2025-Earnings-Call",
-      "ir_url": "https://investors.envistaco.com/"
+      "ir_url": "https://investors.envistaco.com/",
+      "lat": 33.92,
+      "lon": -117.9,
+      "map_label": "left"
     },
     {
       "name": "Henry Schein",
@@ -45,7 +50,9 @@
       "note": "",
       "last_year": "2026-02-24",
       "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/24/henry-schein-hsic-q4-2025-earnings-transcript/",
-      "ir_url": "https://investor.henryschein.com/"
+      "ir_url": "https://investor.henryschein.com/",
+      "lat": 40.79,
+      "lon": -73.41
     },
     {
       "name": "Dentsply Sirona",
@@ -60,7 +67,9 @@
       "note": "",
       "last_year": "2026-02-26",
       "source_url": "https://www.barchart.com/story/news/57787/dentsply-sirona-to-host-fourth-quarter-and-full-year-conference-call-on-february-26",
-      "ir_url": "https://investor.dentsplysirona.com/"
+      "ir_url": "https://investor.dentsplysirona.com/",
+      "lat": 35.05,
+      "lon": -80.85
     },
     {
       "name": "ZimVie",
@@ -75,7 +84,9 @@
       "note": "2025-10-20 ARCHIMED 인수 완료로 나스닥 상장폐지, 실적 공시 없음",
       "last_year": null,
       "source_url": "https://www.zimvie.com/en/about-us/media-releases/zimvie_announces_completion_of_its_acquisition_by_archimed.html",
-      "ir_url": "https://www.zimvie.com/"
+      "ir_url": "https://www.zimvie.com/",
+      "lat": 26.82,
+      "lon": -80.12
     },
     {
       "name": "Straumann Group",
@@ -90,7 +101,9 @@
       "note": "회사 투자자 일정표 기준(웹캐스트). 발표 시각은 미공시",
       "last_year": "2026-02-18",
       "source_url": "https://www.straumann.com/group/en/home/investors/news-an-events/investor-calendar.html",
-      "ir_url": "https://www.straumann.com/group/en/home/investors.html"
+      "ir_url": "https://www.straumann.com/group/en/home/investors.html",
+      "lat": 47.56,
+      "lon": 7.59
     }
   ]
 }

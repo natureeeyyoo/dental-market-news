@@ -72,6 +72,74 @@ function kstText(c) {
   return [local, `${day(c.kst.slice(0, 10))} ${h < 12 ? "오전" : "오후"} ${h > 12 ? h - 12 : h}시${m ? ` ${m}분` : ""}`];
 }
 const isWeb = (u) => typeof u === "string" && /^https?:\/\//.test(u);
+// 지도·달력 (지도 바탕: assets/map-base.json, scripts/build_map_base.py 와 같은 투영)
+const STATUS_COLOR = { 확정: "#1d8a4a", 예정: "#d49a00", 미발표: "#7b8794", 비상장: "#b8c0c8" };
+const SVG = "http://www.w3.org/2000/svg";
+function svg(tag, attrs = {}, text) {
+  const n = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+function drawMap(fr, pins, label, fsDiv) {
+  const s = svg("svg", { viewBox: `0 0 ${fr.w} ${fr.h}`, role: "img", "aria-label": label, class: "earn-svg" });
+  s.appendChild(svg("rect", { x: 0, y: 0, width: fr.w, height: fr.h, class: "sea" }));
+  for (const d of fr.paths) s.appendChild(svg("path", { d, class: "land" }));
+  const fs = fr.w / fsDiv;
+  for (const c of pins) {
+    const x = (c.lon - fr.bbox[0]) * fr.k * fr.s, y = (fr.bbox[3] - c.lat) * fr.s;
+    const left = c.map_label === "left" || x > fr.w * 0.75;
+    const g = svg("g");
+    g.appendChild(svg("title", {}, `${c.name} — ${c.city} (${c.status})`));
+    g.appendChild(svg("circle", { cx: x, cy: y, r: fs * 0.42, fill: STATUS_COLOR[c.status] || "#999", class: "pin" }));
+    g.appendChild(svg("text", { x: left ? x - fs * 0.7 : x + fs * 0.7, y: y + fs * 0.35, "font-size": fs, "text-anchor": left ? "end" : "start", class: "pin-label" }, c.name));
+    s.appendChild(g);
+  }
+  return s;
+}
+function drawCalendar(cs) {
+  const ev = {};
+  for (const c of cs) {
+    if (!["확정", "예정"].includes(c.status) || !c.date_local) continue;
+    const day = (c.kst || c.date_local).slice(0, 10);
+    (ev[day] = ev[day] || []).push(c);
+  }
+  const months = [...new Set(Object.keys(ev).map((k) => k.slice(0, 7)))].sort().slice(0, 2);
+  if (!months.length) return [el("p", { class: "muted", text: "공지된 발표일 없음" })];
+  return months.map((ym) => {
+    const [y, m] = ym.split("-").map(Number);
+    const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(), days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const cells = [];
+    for (let i = 0; i < first; i++) cells.push(el("td"));
+    for (let dnum = 1; dnum <= days; dnum++) {
+      const items = ev[`${ym}-${String(dnum).padStart(2, "0")}`] || [];
+      const td = el("td", { class: items.length ? (items.every((c) => c.status === "예정") ? "has tentative" : "has") : "" }, [el("span", { class: "cal-day", text: String(dnum) })]);
+      for (const c of items) td.appendChild(el("span", { class: "cal-ev", "data-status": c.status, text: c.name }));
+      cells.push(td);
+    }
+    while (cells.length % 7) cells.push(el("td"));
+    const rows = [];
+    for (let i = 0; i < cells.length; i += 7) rows.push(el("tr", {}, cells.slice(i, i + 7)));
+    return el("table", { class: "cal" }, [
+      el("caption", { text: `${y}년 ${m}월` }),
+      el("thead", {}, [el("tr", {}, [..."일월화수목금토"].map((w) => el("th", { text: w })))]),
+      el("tbody", {}, rows),
+    ]);
+  });
+}
+async function initEarnVisual(cs) {
+  document.getElementById("earn-cal").replaceChildren(...drawCalendar(cs));
+  const lg = document.getElementById("earn-legend");
+  lg.replaceChildren(...Object.keys(STATUS_COLOR).flatMap((s) => [el("span", { class: "dot", "data-status": s }), el("span", { text: ` ${s}   ` })]), el("span", { text: "— 확정 = 회사가 날짜를 공지, 예정 = 회사가 미리 밝힌 예정일(확정 전), 미발표 = 아직 공지 없음. 본사 위치는 도시 기준." }));
+  try {
+    const m = await fetch("assets/map-base.json?v=1").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const na = cs.filter((c) => typeof c.lon === "number" && c.lon < -30), eu = cs.filter((c) => typeof c.lon === "number" && c.lon >= -30);
+    document.getElementById("earn-map-na").replaceChildren(drawMap(m.frames.na, na, "북미 본사 위치 지도", 40));
+    document.getElementById("earn-map-eu").replaceChildren(drawMap(m.frames.eu, eu, "유럽 본사 위치 지도", 17));
+  } catch (e) {
+    document.getElementById("earn-map-na").replaceChildren(el("p", { class: "muted", text: "지도를 불러오지 못했습니다." }));
+  }
+}
 async function initEarnings() {
   const box = document.getElementById("earn-list");
   try {
@@ -95,6 +163,7 @@ async function initEarnings() {
         el("td", {}, [isWeb(c.source_url) ? el("a", { href: c.source_url, target: "_blank", rel: "noopener noreferrer", text: "출처 ↗" }) : null]),
       ]);
     });
+    initEarnVisual(cs);
     box.replaceChildren(el("div", { class: "earn-scroll" }, [el("table", { class: "link-table earn-table" }, [el("thead", {}, [head]), el("tbody", {}, rows)])]));
   } catch (e) {
     box.replaceChildren(el("p", { class: "muted", text: "실적 발표 일정을 불러오지 못했습니다." }));

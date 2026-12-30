@@ -18,6 +18,7 @@ def company(**kw):
         "status": "확정", "date_local": "2027-02-03", "time_local": "16:00",
         "tz": "America/New_York", "kst": "2027-02-04 06:00", "note": "",
         "last_year": "2026-02-04", "source_url": "https://a.com/x", "ir_url": "https://a.com/",
+        "lat": 33.4, "lon": -111.9,
     }
     c.update(kw)
     return c
@@ -85,6 +86,50 @@ class TestPdf(unittest.TestCase):
                 data = f.read()
         self.assertTrue(data.startswith(b"%PDF"))
         self.assertEqual(len(re.findall(rb"/Type /Page[^s]", data)), 1)
+
+
+class TestMapCalendar(unittest.TestCase):
+    def setUp(self):
+        from earnings import load_map
+        with open(os.path.join(HERE, "..", "data", "earnings.json"), encoding="utf-8") as f:
+            self.d = json.load(f)
+        self.m = load_map()
+
+    def test_every_hq_falls_inside_its_frame(self):
+        from earnings import frame_for, project
+        for c in self.d["companies"]:
+            key = frame_for(c["lon"])
+            fr = self.m["frames"][key]
+            x, y = project(fr, c["lon"], c["lat"])
+            self.assertTrue(0 <= x <= fr["w"] and 0 <= y <= fr["h"], c["name"])
+
+    def test_frames(self):
+        from earnings import frame_for
+        self.assertEqual(frame_for(-111.9), "na")
+        self.assertEqual(frame_for(7.6), "eu")
+
+    def test_calendar_uses_kst_date_else_local(self):
+        from earnings import calendar_events
+        d = {"companies": [
+            {"name": "A", "status": "확정", "date_local": "2027-02-03", "kst": "2027-02-04 06:00"},
+            {"name": "B", "status": "예정", "date_local": "2027-02-24", "kst": None},
+            {"name": "C", "status": "미발표", "date_local": None, "kst": None},
+        ]}
+        ev = calendar_events(d)
+        self.assertEqual(ev, {"2027-02-04": [("A", "확정")], "2027-02-24": [("B", "예정")]})
+
+    def test_calendar_months(self):
+        from earnings import calendar_months
+        self.assertEqual(calendar_months({"2027-02-04": [], "2027-03-01": []}), [(2027, 2), (2027, 3)])
+        self.assertEqual(calendar_months({}), [])
+
+    def test_bad_coordinates_rejected(self):
+        d = copy.deepcopy(self.d)
+        d["companies"][0]["lat"] = 123
+        self.assertTrue(any("lat" in e for e in validate(d)))
+        d = copy.deepcopy(self.d)
+        d["companies"][0]["map_label"] = "up"
+        self.assertTrue(any("map_label" in e for e in validate(d)))
 
 
 if __name__ == "__main__":

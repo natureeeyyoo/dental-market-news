@@ -347,3 +347,26 @@ a.add-article:hover { color: var(--teal); border-color: var(--teal); }
 .link-table.earn-table th { width: auto; white-space: nowrap; }
 .earn-table td:nth-child(3), .earn-table td:nth-child(4), .earn-table td:nth-child(6), .earn-table td:nth-child(8), .earn-table td:nth-child(9) { white-space: nowrap; }
 .earn-addr { display: inline-block; min-width: 16em; }
+.earn-visual { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr) minmax(0, 2fr); gap: 16px; margin: 20px 0 6px; align-items: start; }
+.earn-visual figure { margin: 0; }
+.earn-visual figcaption { font-size: 0.8125rem; margin-bottom: 6px; }
+.earn-svg { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 8px; }
+.earn-svg .sea { fill: #eaf2f8; }
+.earn-svg .land { fill: #fff; stroke: #a9b8c6; stroke-width: 1; stroke-linejoin: round; }
+.earn-svg .pin { stroke: #fff; stroke-width: 3; }
+.earn-svg .pin-label { fill: #1f2d3d; font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.cal { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.8125rem; background: var(--surface); }
+.cal caption { text-align: left; font-weight: 700; padding-bottom: 4px; }
+.cal th { font-size: 0.75rem; color: var(--ink-soft); font-weight: 600; background: var(--paper); padding: 3px 0; border: 1px solid var(--line); }
+.cal td { border: 1px solid var(--line); height: 3.2em; vertical-align: top; padding: 2px 4px; }
+.cal td.has { background: #e6f5ec; }
+.cal td.has.tentative { background: #fff8e1; }
+.cal-day { display: block; font-size: 0.75rem; }
+.cal-ev { display: block; font-size: 0.625rem; font-weight: 700; line-height: 1.2; overflow-wrap: normal; word-break: keep-all; }
+.cal-ev[data-status="확정"] { color: #1d6b3a; }
+.cal-ev[data-status="예정"] { color: #7a5a00; }
+.cal + .cal { margin-top: 12px; }
+.earn-legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; }
+.dot[data-status="확정"] { background: #1d8a4a; } .dot[data-status="예정"] { background: #d49a00; }
+.dot[data-status="미발표"] { background: #7b8794; } .dot[data-status="비상장"] { background: #b8c0c8; }
+@media (max-width: 760px) { .earn-visual { grid-template-columns: 1fr; } }
