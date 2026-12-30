@@ -140,7 +140,7 @@ def build_pdf(d, out, font_path):
             Paragraph(c["status"], body), Paragraph(c.get("note") or "", small),
             Paragraph(_day(c["last_year"]) if c.get("last_year") else "-", body),
         ])
-    w = [34, 58, 22, 26, 30, 15, 70, 22]
+    w = [34, 58, 26, 26, 30, 15, 66, 22]
     tbl = Table(rows, colWidths=[x * mm for x in w], repeatRows=1)
     tbl.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), navy),
