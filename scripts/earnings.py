@@ -254,7 +254,10 @@ def build_pdf(d, out, font_path):
             Paragraph(_day(c["last_year"]) if c.get("last_year") else "-", body),
         ])
     w = [34, 58, 26, 26, 30, 15, 66, 22]
-    tbl = Table(rows, colWidths=[x * mm for x in w], repeatRows=1)
+    # 표 너비 = 본문 너비(아래 지도·달력 줄과 같은 폭)
+    # 실제 쓸 수 있는 폭: 본문 폭에서 틀(Frame)의 안쪽 여백 6pt×2를 뺀 값. 표·지도 줄·달력이 모두 이 폭을 쓴다
+    avail_w, avail_h = doc.width - 12, doc.height - 12
+    tbl = Table(rows, colWidths=[x / sum(w) * avail_w for x in w], repeatRows=1)
     tbl.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), navy),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
@@ -273,8 +276,9 @@ def build_pdf(d, out, font_path):
     map_h = 84 * na_fr["h"] / na_fr["w"]
     eu_w = map_h * eu_fr["w"] / eu_fr["h"]
     one = len(months) == 1
-    cal_w = (doc.width / mm - 84 - eu_w - 4 * (2 + len(months))) / max(len(months), 1)
-    cal_cells = [_calendar_table(ev, y, mo, st, colors, mm, map_h, min(cal_w, 105), not one) for y, mo in months] \
+    gap = 4
+    cal_w = (avail_w / mm - 84 - eu_w - gap * (1 + len(months))) / max(len(months), 1)
+    cal_cells = [_calendar_table(ev, y, mo, st, colors, mm, map_h, cal_w, not one) for y, mo in months] \
         or [cap("공지된 발표일 없음")]
     cal_title = f"발표일 달력 — {months[0][0]}년 {months[0][1]}월" if one else "발표일 달력"
     legend = " ".join(f"<font color='{STATUS_COLOR[s]}'>●</font> {s}" for s in STATUS_COLOR) + \
@@ -285,7 +289,8 @@ def build_pdf(d, out, font_path):
         [Paragraph(legend, small)] + [""] * (len(cal_cells) + 1),
     ], hAlign="LEFT")
     visuals.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                                 ("RIGHTPADDING", (0, 0), (-1, -1), 4 * mm), ("SPAN", (2, 0), (-1, 0)), ("SPAN", (0, 2), (-1, 2))]))
+                                 ("RIGHTPADDING", (0, 0), (-1, -1), gap * mm), ("RIGHTPADDING", (-1, 0), (-1, -1), 0),
+                                 ("SPAN", (2, 0), (-1, 0)), ("SPAN", (0, 2), (-1, 2))]))
     sources = " · ".join(f"{c['name']}: {c['source_url']}" for c in cs)
     story = [
         Paragraph(d["title"], st(16, textColor=navy)),
@@ -295,7 +300,7 @@ def build_pdf(d, out, font_path):
         Paragraph("출처 — " + sources, st(6.4, textColor=colors.HexColor("#56606b"))),
     ]
     # 내용이 늘어나도 항상 한 장: 넘치면 전체를 비율대로 줄인다
-    doc.build([KeepInFrame(doc.width, doc.height, story, mode="shrink")])
+    doc.build([KeepInFrame(avail_w, avail_h, story, mode="shrink")])
 
 
 def main():
