@@ -27,7 +27,7 @@
 - 관심 주제 메일 알림: 주제 목록은 기사 수집 예약 작업의 지시문(claude.ai, 비공개)에만 둔다. 수집 때 관련 기사에 `alert: true` → push 후 `pages.yml`의 alert 작업이 새 표시 기사를 메일 1통으로 보냄(`scripts/send_alerts.py`). 받는 주소·발송 Gmail 계정·앱 비밀번호는 Secrets `ALERT_TO`, `ALERT_SMTP_USER`, `ALERT_SMTP_PASSWORD`에만 둔다. 주제 내용·주소를 저장소에 쓰지 않는다.
 - 실적 발표 일정(공시·IR 링크 → '실적 발표 일정' 탭): `data/earnings.json`을 매주 예약 작업(`routine/EARNINGS.md`)이 각 회사 IR 공지로 갱신한다(사람이 직접 고쳐도 됨, 본사 좌표 `lat`·`lon`은 지도 핀용, `short`는 달력용 짧은 이름)(출처 없는 날짜·시간 금지, 미공지면 `미발표`). 한국시간 `kst`는 `python scripts/earnings.py`가 계산값과 맞는지 검증한다. 한 장 PDF `earnings.pdf`는 배포 때 Actions가 만든다(저장소에는 없음).
 - 실적 발표 일정 지도 바탕 `assets/map-base.json`은 Natural Earth(공공 영역) 나라 경계로 `scripts/build_map_base.py`가 한 번 만든 파일이다. 회사 본사가 새 지역(북미·유럽 밖)에 생기면 틀을 추가해 다시 만든다.
-- 공시 한 줄 설명(`summary`): `scripts/fetch_disclosures.py`의 `describe()`가 공시 제목·양식(미국 8-K는 SEC 항목 번호)만 보고 종류별 설명을 붙인다(원문 숫자는 넣지 않음). 모르는 종류는 빈칸 — 자주 보이면 `DART_KINDS`·`SEC_KINDS`·`HKEX_KINDS`에 추가.
+- 공시 한 줄 설명(`summary`): `scripts/fetch_disclosures.py`의 `describe()`가 공시 제목·양식(미국 8-K는 SEC 항목 번호)만 보고 종류별 설명을 붙인다(원문 숫자는 넣지 않음). 모르는 종류는 빈칸 — 자주 보이면 `DART_KINDS`·`SEC_KINDS`·`HKEX_KINDS`에 추가. 국내 공시 원문 요약(`detail`)은 `scripts/disclosure_detail.py`가 DART 공시 뷰어(공개 페이지) 원문 표에서 종류별 핵심 항목을 그대로 옮긴다(새 공시만 한 번, 실패하면 다음 실행 때 재시도). 새 종류는 `RULES`에 추가.
 - 기사 숨김: 카드의 "숨기기" → GitHub '기사 숨기기' 양식(라벨 `기사숨김`) → Actions가 `data/hidden.json`에 반영(저장소 주인 것만). 이슈를 닫아도 숨김 유지, 해제는 양식의 "숨김 해제" 체크. 기사 원본은 지우지 않는다.
 
 ## 고장 확인 순서

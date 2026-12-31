@@ -7,6 +7,7 @@
 표준 라이브러리만 쓴다. 한 회사가 실패하면 그 회사의 직전 목록을 유지한다.
 """
 import datetime as dt
+import time
 import io
 import json
 import os
@@ -16,6 +17,8 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
+
+import disclosure_detail
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 CONFIG = os.path.join(ROOT, "config", "disclosures.json")
@@ -233,14 +236,38 @@ def merge(previous, fresh_by_company, now_iso, bootstrap):
     """새 목록에 first_seen 을 붙인다. 이전에 본 공시는 기존 값 유지.
     처음 확인하는 회사(bootstrap 이 True 이거나 bootstrap 집합에 든 회사)는 공시일로 채워 NEW 로 몰리지 않게 한다."""
     seen = {i["id"]: i.get("first_seen") for i in previous}
+    details = {i["id"]: i["detail"] for i in previous if "detail" in i}
     items = []
     for company, group, lst in fresh_by_company:
         for i in lst:
             first = bootstrap is True or (not isinstance(bootstrap, bool) and company in bootstrap)
             fs = seen.get(i["id"]) or (i["date"] if first else now_iso)
-            items.append({**i, "company": company, "group": group, "first_seen": fs, "summary": describe(i)})
+            row = {**i, "company": company, "group": group, "first_seen": fs, "summary": describe(i)}
+            if i["id"] in details:
+                row["detail"] = details[i["id"]]
+            items.append(row)
     items.sort(key=lambda i: (i["date"], i["first_seen"]), reverse=True)
     return items
+
+
+DETAIL_MAX_PER_RUN = 80
+
+
+def add_details(items, fetch=disclosure_detail.fetch_rows, pause=0.5):
+    """DART 공시 중 원문 요약(detail)이 아직 없는 것만 원문을 받아 채운다. 실패하면 다음 실행 때 다시 시도."""
+    done = 0
+    for i in items:
+        if done >= DETAIL_MAX_PER_RUN:
+            break
+        if i.get("source") != "DART" or "detail" in i or not disclosure_detail.rule_for(i.get("title", "")):
+            continue
+        done += 1
+        try:
+            i["detail"] = disclosure_detail.extract(i["title"], fetch(i["url"]))
+        except Exception as e:
+            print(f"원문 요약 실패: {i['company']} {i['title']}: {e}", file=sys.stderr)
+        time.sleep(pause)
+    return done
 
 
 def main():
@@ -284,6 +311,7 @@ def main():
     failed = {f.split(":")[0] for f in failures}
     bootstrap = {c["name"] for c in config["companies"]} - checked
     items = merge(previous, fresh, now_iso, bootstrap=bootstrap)
+    add_details(items)
     checked |= {c["name"] for c in config["companies"]} - failed
     doc = {"updated_at": now_iso, "items": items, "not_covered": config.get("not_covered", []),
            "checked": sorted(checked)}

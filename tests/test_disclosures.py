@@ -5,7 +5,8 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 import json
 
-from fetch_disclosures import describe, find_corp, merge, parse_hkex  # noqa: E402
+from fetch_disclosures import add_details, describe, find_corp, merge, parse_hkex  # noqa: E402
+from disclosure_detail import extract, parse_rows, won  # noqa: E402
 
 
 class TestDisclosures(unittest.TestCase):
@@ -63,6 +64,67 @@ class TestDisclosures(unittest.TestCase):
         items = merge([], [("디오", "국내경쟁사", [{"id": "a", "date": "2026-12-01", "source": "DART",
                                                   "title": "기업설명회(IR)개최"}])], "2026-12-08T07:00+09:00", False)
         self.assertEqual(items[0]["summary"], "투자자 대상 기업설명회(IR) 개최 안내")
+
+    def test_parse_rows_html(self):
+        doc = "<table><tr><td>1. 기준일</td><td>2026-12-31</td></tr><tr><td> </td></tr></table>"
+        self.assertEqual(parse_rows(doc), [["1. 기준일", "2026-12-31"]])
+
+    def test_extract_lawsuit_result(self):
+        rows = [["1. 사건의 명칭", "회계장부등열람및등사 가처분", "사건번호", "2026카합10487"],
+                ["2. 원고ㆍ신청인", "얼라인파트너스자산운용 주식회사 외 1명"],
+                ["3. 판결ㆍ결정내용", "[주문] 1. 이 사건 신청을 모두 기각한다. 2. 소송비용은 각자 부담한다."],
+                ["4. 판결ㆍ결정사유", "[이유] 길다"], ["5. 관할법원", "수원지방법원"]]
+        self.assertEqual(extract("소송등의판결ㆍ결정", rows),
+                         "결정: 1. 이 사건 신청을 모두 기각한다. 2. 소송비용은 각자 부담한다., "
+                         "사건: 회계장부등열람및등사 가처분, 신청인: 얼라인파트너스자산운용 주식회사 외 1명, 수원지방법원")
+
+    def test_extract_cancel_and_supply(self):
+        rows = [["1. 소각할 주식의 종류와 수", "보통주식(주)", "635,000"], ["4. 소각예정금액(원)", "9,228,856,961"],
+                ["6. 소각할 주식의 취득방법", "기취득 자기주식"], ["7. 소각 예정일", "2027-01-12"]]
+        self.assertEqual(extract("주식소각결정", rows), "보통주 635,000주 소각, 금액 92.3억원, 예정일 2027-01-12, 기취득 자기주식")
+        rows = [["1. 판매ㆍ공급계약 내용", "제품 공급 계약"], ["계약금액 총액(원)", "15,000,000,000"], ["매출액 대비(%)", "73.05"],
+                ["3. 계약상대방", "주식회사 메가젠임플란트"], ["5. 계약기간", "시작일", "2026-11-30"], ["종료일", "2029-11-30"]]
+        self.assertEqual(extract("단일판매ㆍ공급계약체결", rows),
+                         "제품 공급 계약, 상대 주식회사 메가젠임플란트, 150억원(매출액 대비 73.05%), 2026-11-30~2029-11-30")
+
+    def test_extract_prelim_and_correction(self):
+        rows = [["구분(단위 : 백만원, %)", "당기실적"], ["(2026.3Q)", "(2026.2Q)"],
+                ["매출액", "당해실적", "110,897", "121,363", "-8.6", "-", "100,113", "10.8", "-"],
+                ["당기순이익", "당해실적", "-3,870", "22,190", "-", "적자전환", "13,662", "-", "적자전환"],
+                ["영업이익", "당해실적", "15,566", "24,473", "-36.4", "-", "12,404", "-5.5", "-"]]
+        self.assertEqual(extract("연결재무제표기준영업(잠정)실적(공정공시)", rows),
+                         "2026.3Q 매출 1,109억원(전년 동기 대비 +10.8%), 영업이익 155.7억원(전년 동기 대비 -5.5%)")
+        rows = [["3. 정정사유", "대출 만기연장"], ["- 명칭(성명, 법인명)", "심기봉"], ["지분율(%)", "27.64"], ["지분율(%)", "9.27"]]
+        self.assertEqual(extract("[기재정정]최대주주변경을수반하는주식담보제공계약체결", rows),
+                         "정정사유: 대출 만기연장, 담보 제공자 심기봉, 지분 27.64% → 담보 전부 실행 시 9.27%")
+
+    def test_extract_unknown_type_and_won(self):
+        self.assertEqual(extract("분기보고서 (2026.09)", [["a", "b"]]), "")
+        self.assertEqual(won("1,300,000,000"), "13억원")
+        self.assertEqual(won("0"), "0원")
+
+    def test_add_details_only_new_dart_with_rule(self):
+        items = [{"id": "1", "source": "DART", "title": "주주명부폐쇄기간또는기준일설정", "url": "u1", "company": "디오"},
+                 {"id": "2", "source": "DART", "title": "분기보고서 (2026.09)", "url": "u2", "company": "디오"},
+                 {"id": "3", "source": "DART", "title": "기업설명회(IR)개최", "url": "u3", "company": "디오", "detail": "기존"},
+                 {"id": "4", "source": "DART", "title": "주식소각결정", "url": "bad", "company": "디오"}]
+        calls = []
+
+        def fake(url):
+            calls.append(url)
+            if url == "bad":
+                raise OSError("접속 실패")
+            return [["1. 기준일", "2026-12-31"], ["3. 설정사유", "정기주주총회"]]
+        add_details(items, fetch=fake, pause=0)
+        self.assertEqual(calls, ["u1", "bad"])
+        self.assertEqual(items[0]["detail"], "기준일 2026-12-31, 사유: 정기주주총회")
+        self.assertEqual(items[2]["detail"], "기존")
+        self.assertNotIn("detail", items[3])
+
+    def test_merge_keeps_detail(self):
+        prev = [{"id": "a", "date": "2026-12-01", "first_seen": "2026-12-01", "detail": "원문 요약"}]
+        items = merge(prev, [("디오", "국내경쟁사", [{"id": "a", "date": "2026-12-01"}])], "2026-12-08T07:00+09:00", False)
+        self.assertEqual(items[0]["detail"], "원문 요약")
 
 
 if __name__ == "__main__":

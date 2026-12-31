@@ -35,6 +35,7 @@ function render() {
     el("div", { class: "disc-main" }, [
       el("a", { href: /^https?:\/\//.test(i.url) ? i.url : "#", target: "_blank", rel: "noopener noreferrer", text: i.title }),
       i.summary ? el("span", { class: "disc-sum", text: i.summary }) : null,
+      i.detail ? el("span", { class: "disc-detail", text: i.detail }) : null,
     ]),
     isNew(i) ? el("span", { class: "is-new", text: "NEW" }) : null,
     el("span", { class: "disc-src", text: i.source }),
