@@ -208,6 +208,37 @@ def _prelim(rows, last):
     return f"{period} {body}".strip() if body else ""
 
 
+def _guidance(rows, last):
+    """영업실적 등에 대한 전망(공정공시): 연도별 전망치, 정정이면 바뀐 값."""
+    head = next((r for r in rows if r and r[0].startswith("구분") and "단위" in r[0]), None)
+    if not head:
+        return ""
+    unit = 1e8 if "억원" in head[0] else 1_000_000 if "백만원" in head[0] else 1000 if "천원" in head[0] else 1
+    years = [c for c in head[1:] if re.fullmatch(r"\d{4}", c)]
+    parts = []
+    for label, name in ((r"^매출액$", "매출"), (r"^영업이익$", "영업이익"), (r"^당기순이익$", "순이익")):
+        r = _find(rows, label, last)
+        if not r:
+            continue
+        for y, v in zip(years, r[1:]):
+            if v not in ("-", ""):
+                parts.append(f"{y}년 {name} {won(v, unit)}")
+    text = "전망 " + ", ".join(parts) if parts else ""
+    changes, on = [], False
+    for r in rows:
+        if r and r[0] == "정정항목":
+            on = True
+            continue
+        if on:
+            if len(r) != 3:
+                break
+            item = re.sub(r"^.*-\s*", "", r[0])
+            changes.append(f"{item} {won(r[1], unit)} → {won(r[2], unit)}")
+    if changes:
+        text = _join(text, "바뀐 값: " + ", ".join(changes))
+    return text
+
+
 def _earnings_notice(rows, last):
     return _join(_val(rows, r"^결산실적공시예정일") and f"발표 예정일 {_val(rows, r'^결산실적공시예정일')}",
                  _date_range(_val(rows, r"^결산대상기간"), _after(rows, r"^결산대상기간", r"^종료일"))
@@ -233,6 +264,7 @@ RULES = [
     (r"주주명부폐쇄|기준일설정", _record_date),
     (r"기업설명회", _ir),
     (r"영업\(잠정\)실적", _prelim),
+    (r"영업실적등에대한전망", _guidance),
     (r"결산실적공시예고", _earnings_notice),
     (r"불성실공시법인", _unfaithful),
 ]

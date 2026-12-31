@@ -98,6 +98,16 @@ class TestDisclosures(unittest.TestCase):
         self.assertEqual(extract("[기재정정]최대주주변경을수반하는주식담보제공계약체결", rows),
                          "정정사유: 대출 만기연장, 담보 제공자 심기봉, 지분 27.64% → 담보 전부 실행 시 9.27%")
 
+    def test_extract_guidance(self):
+        rows = [["3. 정정사유", "매출 예측치 하향 조정"], ["4. 정정사항"], ["정정항목", "정정전", "정정후"],
+                ["1. 연결 영업실적 전망 내용 - 매출액", "2,000", "1,708"], ["-"],
+                ["구분(단위 : 억원)", "2026", "사업연도", "2027", "사업연도"],
+                ["매출액", "1,708", "-"], ["영업이익", "-", "-"]]
+        self.assertEqual(extract("[기재정정]연결재무제표기준영업실적등에대한전망(공정공시)", rows),
+                         "정정사유: 매출 예측치 하향 조정, 전망 2026년 매출 1,708억원, 바뀐 값: 매출액 2,000억원 → 1,708억원")
+        self.assertEqual(describe({"source": "DART", "title": "영업실적등에대한전망(공정공시)"}),
+                         "회사가 내놓은 향후 매출·이익 전망치(가이던스) 공개")
+
     def test_extract_unknown_type_and_won(self):
         self.assertEqual(extract("분기보고서 (2026.09)", [["a", "b"]]), "")
         self.assertEqual(won("1,300,000,000"), "13억원")
