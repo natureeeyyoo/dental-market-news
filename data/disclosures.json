@@ -9,7 +9,8 @@
 "source": "DART",
 "company": "디오",
 "group": "국내경쟁사",
-"first_seen": "2026-12-29T13:17+09:00"
+"first_seen": "2026-12-29T13:17+09:00",
+"summary": "주식을 없애 발행주식 수를 줄이기로 결정(주주가치 제고)"
 },
 {
 "id": "dart-20261228900553",
@@ -19,7 +20,8 @@
 "source": "DART",
 "company": "레이",
 "group": "국내경쟁사",
-"first_seen": "2026-12-29T13:17+09:00"
+"first_seen": "2026-12-29T13:17+09:00",
+"summary": "발행한 전환사채를 만기 전에 회사가 되사들임"
 },
 {
 "id": "hkex-12467853",
@@ -29,7 +31,8 @@
 "source": "HKEX",
 "company": "Angelalign",
 "group": "해외경쟁사",
-"first_seen": "2026-12-29T13:17+09:00"
+"first_seen": "2026-12-29T13:17+09:00",
+"summary": "특수관계인(대주주 측 등)에게 자금 지원·대여"
 },
 {
 "id": "hkex-12467837",
@@ -39,7 +42,8 @@
 "source": "HKEX",
 "company": "Angelalign",
 "group": "해외경쟁사",
-"first_seen": "2026-12-29T13:17+09:00"
+"first_seen": "2026-12-29T13:17+09:00",
+"summary": "특수관계인과 계속 거래하는 기본 계약(체결·갱신·종료)"
 },
 {
 "id": "hkex-12467626",
@@ -49,7 +53,8 @@
 "source": "HKEX",
 "company": "Angelalign",
 "group": "해외경쟁사",
-"first_seen": "2026-12-29T13:17+09:00"
+"first_seen": "2026-12-29T13:17+09:00",
+"summary": "임원·이사 등 인사 변동"
 },
 {
 "id": "hkex-12467621",
@@ -59,7 +64,8 @@
 "source": "HKEX",
 "company": "Angelalign",
 "group": "해외경쟁사",
-"first_seen": "2026-12-29T13:17+09:00"
+"first_seen": "2026-12-29T13:17+09:00",
+"summary": "회사 정보(이사회 구성 등) 안내"
 },
 {
 "id": "dart-20261223800795",
@@ -69,7 +75,8 @@
 "source": "DART",
 "company": "덴티움",
 "group": "국내경쟁사",
-"first_seen": "2026-12-24T11:26+09:00"
+"first_seen": "2026-12-24T11:26+09:00",
+"summary": "진행 중인 소송의 판결·결정 결과"
 },
 {
 "id": "dart-20261223000781",
@@ -79,7 +86,8 @@
 "source": "DART",
 "company": "덴티스",
 "group": "국내경쟁사",
-"first_seen": "2026-12-24T11:26+09:00"
+"first_seen": "2026-12-24T11:26+09:00",
+"summary": "5% 이상 주주의 지분 보유·변동 보고"
 },
 {
 "id": "dart-20261223000771",
@@ -89,7 +97,8 @@
 "source": "DART",
 "company": "덴티스",
 "group": "국내경쟁사",
-"first_seen": "2026-12-24T11:26+09:00"
+"first_seen": "2026-12-24T11:26+09:00",
+"summary": "임원·10% 이상 주주의 주식 보유 변동 보고"
 },
 {
 "id": "dart-20261218800735",
@@ -99,7 +108,8 @@
 "source": "DART",
 "company": "덴티움",
 "group": "국내경쟁사",
-"first_seen": "2026-12-21T09:59+09:00"
+"first_seen": "2026-12-21T09:59+09:00",
+"summary": "최대주주·특수관계인의 보유 주식 수 변동"
 },
 {
 "id": "dart-20261218000445",
@@ -109,7 +119,8 @@
 "source": "DART",
 "company": "덴티스",
 "group": "국내경쟁사",
-"first_seen": "2026-12-21T09:59+09:00"
+"first_seen": "2026-12-21T09:59+09:00",
+"summary": "5% 이상 주주의 지분 보유·변동 보고"
 },
 {
 "id": "dart-20261218900847",
@@ -119,7 +130,8 @@
 "source": "DART",
 "company": "덴티스",
 "group": "국내경쟁사",
-"first_seen": "2026-12-21T09:59+09:00"
+"first_seen": "2026-12-21T09:59+09:00",
+"summary": "최대주주가 주식을 담보로 맡김 — 담보가 처분되면 최대주주가 바뀔 수 있음 (앞서 낸 공시의 내용 정정)"
 },
 {
 "id": "dart-20261218900890",
@@ -129,7 +141,8 @@
 "source": "DART",
 "company": "그래피",
 "group": "국내경쟁사",
-"first_seen": "2026-12-21T09:59+09:00"
+"first_seen": "2026-12-21T09:59+09:00",
+"summary": "다른 회사(주로 자회사) 빚에 보증을 서기로 결정"
 },
 {
 "id": "dart-20261216801486",
@@ -139,7 +152,8 @@
 "source": "DART",
 "company": "덴티움",
 "group": "국내경쟁사",
-"first_seen": "2026-12-17T07:37+09:00"
+"first_seen": "2026-12-17T07:37+09:00",
+"summary": "배당·주주총회 권리를 받을 주주를 정하는 기준일 설정"
 },
 {
 "id": "dart-20261216900361",
@@ -149,7 +163,8 @@
 "source": "DART",
 "company": "그래피",
 "group": "국내경쟁사",
-"first_seen": "2026-12-17T07:37+09:00"
+"first_seen": "2026-12-17T07:37+09:00",
+"summary": "배당·주주총회 권리를 받을 주주를 정하는 기준일 설정"
 },
 {
 "id": "dart-20261215901276",
@@ -159,7 +174,8 @@
 "source": "DART",
 "company": "디오",
 "group": "국내경쟁사",
-"first_seen": "2026-12-16T08:18+09:00"
+"first_seen": "2026-12-16T08:18+09:00",
+"summary": "배당·주주총회 권리를 받을 주주를 정하는 기준일 설정"
 },
 {
 "id": "dart-20261215900059",
@@ -169,7 +185,8 @@
 "source": "DART",
 "company": "레이",
 "group": "국내경쟁사",
-"first_seen": "2026-12-16T08:18+09:00"
+"first_seen": "2026-12-16T08:18+09:00",
+"summary": "배당·주주총회 권리를 받을 주주를 정하는 기준일 설정"
 },
 {
 "id": "sec-0001193125-26-497671",
@@ -179,7 +196,8 @@
 "source": "SEC",
 "company": "Henry Schein",
 "group": "해외경쟁사",
-"first_seen": "2026-12-16T08:18+09:00"
+"first_seen": "2026-12-16T08:18+09:00",
+"summary": "임원·10% 이상 주주가 주식을 사고판 내역 보고"
 },
 {
 "id": "dart-20261211900245",
@@ -189,7 +207,8 @@
 "source": "DART",
 "company": "바텍",
 "group": "국내경쟁사",
-"first_seen": "2026-12-14T08:06+09:00"
+"first_seen": "2026-12-14T08:06+09:00",
+"summary": "배당·주주총회 권리를 받을 주주를 정하는 기준일 설정"
 },
 {
 "id": "sec-0001193125-26-494726",
@@ -199,7 +218,8 @@
 "source": "SEC",
 "company": "Align Technology",
 "group": "해외경쟁사",
-"first_seen": "2026-12-14T08:06+09:00"
+"first_seen": "2026-12-14T08:06+09:00",
+"summary": "임원·10% 이상 주주가 주식을 사고판 내역 보고"
 },
 {
 "id": "sec-0001193125-26-493300",
@@ -209,7 +229,8 @@
 "source": "SEC",
 "company": "Henry Schein",
 "group": "해외경쟁사",
-"first_seen": "2026-12-11T08:18+09:00"
+"first_seen": "2026-12-11T08:18+09:00",
+"summary": "임원·10% 이상 주주가 주식을 사고판 내역 보고"
 },
 {
 "id": "sec-0001193125-26-493350",
@@ -219,7 +240,8 @@
 "source": "SEC",
 "company": "Align Technology",
 "group": "해외경쟁사",
-"first_seen": "2026-12-11T08:18+09:00"
+"first_seen": "2026-12-11T08:18+09:00",
+"summary": "새 임원·주요주주의 첫 보유 주식 보고"
 },
 {
 "id": "sec-0001140361-26-047041",
@@ -229,7 +251,8 @@
 "source": "SEC",
 "company": "Dentsply Sirona",
 "group": "해외경쟁사",
-"first_seen": "2026-12-04"
+"first_seen": "2026-12-04",
+"summary": "수시보고(주요 사건 발생 시 제출)"
 },
 {
 "id": "sec-0001193125-26-488362",
@@ -239,7 +262,8 @@
 "source": "SEC",
 "company": "Henry Schein",
 "group": "해외경쟁사",
-"first_seen": "2026-12-04"
+"first_seen": "2026-12-04",
+"summary": "임원·10% 이상 주주가 주식을 사고판 내역 보고"
 },
 {
 "id": "sec-0001193125-26-487109",
@@ -249,7 +273,8 @@
 "source": "SEC",
 "company": "Align Technology",
 "group": "해외경쟁사",
-"first_seen": "2026-12-03"
+"first_seen": "2026-12-03",
+"summary": "임원·10% 이상 주주가 주식을 사고판 내역 보고"
 },
 {
 "id": "hkex-12441049",
@@ -259,7 +284,8 @@
 "source": "HKEX",
 "company": "Angelalign",
 "group": "해외경쟁사",
-"first_seen": "2026-12-03"
+"first_seen": "2026-12-03",
+"summary": "월간 발행주식 수 변동 보고"
 },
 {
 "id": "dart-20261202800554",
@@ -269,7 +295,8 @@
 "source": "DART",
 "company": "덴티움",
 "group": "국내경쟁사",
-"first_seen": "2026-12-02"
+"first_seen": "2026-12-02",
+"summary": "최대주주·특수관계인의 보유 주식 수 변동"
 },
 {
 "id": "dart-20261201900395",
@@ -279,7 +306,8 @@
 "source": "DART",
 "company": "그래피",
 "group": "국내경쟁사",
-"first_seen": "2026-12-01"
+"first_seen": "2026-12-01",
+"summary": "매출액 대비 일정 규모 이상의 판매·공급 계약 체결"
 },
 {
 "id": "dart-20261130800898",
@@ -289,7 +317,8 @@
 "source": "DART",
 "company": "덴티움",
 "group": "국내경쟁사",
-"first_seen": "2026-11-30"
+"first_seen": "2026-11-30",
+"summary": "경영권 분쟁 관련 소송 제기·신청 (앞서 낸 공시의 내용 정정)"
 },
 {
 "id": "dart-20261130001724",
@@ -299,7 +328,8 @@
 "source": "DART",
 "company": "레이",
 "group": "국내경쟁사",
-"first_seen": "2026-11-30"
+"first_seen": "2026-11-30",
+"summary": "5% 이상 주주의 지분 보유·변동 보고"
 },
 {
 "id": "sec-0001213900-26-125036",
@@ -309,7 +339,8 @@
 "source": "SEC",
 "company": "Envista",
 "group": "해외경쟁사",
-"first_seen": "2026-11-30"
+"first_seen": "2026-11-30",
+"summary": "수시보고(주요 사건 발생 시 제출)"
 },
 {
 "id": "dart-20261127001945",
@@ -319,7 +350,8 @@
 "source": "DART",
 "company": "덴티스",
 "group": "국내경쟁사",
-"first_seen": "2026-11-27"
+"first_seen": "2026-11-27",
+"summary": "임원·10% 이상 주주의 주식 보유 변동 보고"
 },
 {
 "id": "dart-20261127001943",
@@ -329,7 +361,8 @@
 "source": "DART",
 "company": "덴티스",
 "group": "국내경쟁사",
-"first_seen": "2026-11-27"
+"first_seen": "2026-11-27",
+"summary": "5% 이상 주주의 지분 보유·변동 보고"
 },
 {
 "id": "dart-20261127900992",
@@ -339,7 +372,8 @@
 "source": "DART",
 "company": "덴티스",
 "group": "국내경쟁사",
-"first_seen": "2026-11-27"
+"first_seen": "2026-11-27",
+"summary": "최대주주가 주식을 담보로 맡김 — 담보가 처분되면 최대주주가 바뀔 수 있음 (앞서 낸 공시의 내용 정정)"
 },
 {
 "id": "sec-0001213900-26-123771",
@@ -349,7 +383,8 @@
 "source": "SEC",
 "company": "Envista",
 "group": "해외경쟁사",
-"first_seen": "2026-11-24"
+"first_seen": "2026-11-24",
+"summary": "수시보고(주요 사건 발생 시 제출)"
 },
 {
 "id": "dart-20261123000326",
@@ -359,7 +394,8 @@
 "source": "DART",
 "company": "디오",
 "group": "국내경쟁사",
-"first_seen": "2026-11-23"
+"first_seen": "2026-11-23",
+"summary": "자기주식 매입을 마치고 결과 보고"
 },
 {
 "id": "dart-20261120900348",
@@ -369,7 +405,8 @@
 "source": "DART",
 "company": "디오",
 "group": "국내경쟁사",
-"first_seen": "2026-11-20"
+"first_seen": "2026-11-20",
+"summary": "투자자 대상 기업설명회(IR) 개최 안내"
 },
 {
 "id": "dart-20261119800548",
@@ -379,7 +416,8 @@
 "source": "DART",
 "company": "덴티움",
 "group": "국내경쟁사",
-"first_seen": "2026-11-19"
+"first_seen": "2026-11-19",
+"summary": "최대주주·특수관계인의 보유 주식 수 변동"
 },
 {
 "id": "sec-0001193125-26-468780",
@@ -389,7 +427,8 @@
 "source": "SEC",
 "company": "Align Technology",
 "group": "해외경쟁사",
-"first_seen": "2026-11-19"
+"first_seen": "2026-11-19",
+"summary": "임원·10% 이상 주주가 주식을 사고판 내역 보고"
 },
 {
 "id": "sec-0001193125-26-468774",
@@ -399,7 +438,8 @@
 "source": "SEC",
 "company": "Align Technology",
 "group": "해외경쟁사",
-"first_seen": "2026-11-19"
+"first_seen": "2026-11-19",
+"summary": "새 임원·주요주주의 첫 보유 주식 보고"
 },
 {
 "id": "sec-0001097149-26-000088",
@@ -409,7 +449,8 @@
 "source": "SEC",
 "company": "Align Technology",
 "group": "해외경쟁사",
-"first_seen": "2026-11-18"
+"first_seen": "2026-11-18",
+"summary": "수시보고(주요 사건 발생 시 제출)"
 },
 {
 "id": "dart-20261116001423",
@@ -419,7 +460,8 @@
 "source": "DART",
 "company": "덴티움",
 "group": "국내경쟁사",
-"first_seen": "2026-11-16"
+"first_seen": "2026-11-16",
+"summary": "분기 재무제표·사업 현황 정기 보고"
 },
 {
 "id": "dart-20261116001442",
@@ -429,7 +471,8 @@
 "source": "DART",
 "company": "디오",
 "group": "국내경쟁사",
-"first_seen": "2026-11-16"
+"first_seen": "2026-11-16",
+"summary": "분기 재무제표·사업 현황 정기 보고"
 },
 {
 "id": "dart-20261116000267",
@@ -439,7 +482,8 @@
 "source": "DART",
 "company": "바텍",
 "group": "국내경쟁사",
-"first_seen": "2026-11-16"
+"first_seen": "2026-11-16",
+"summary": "분기 재무제표·사업 현황 정기 보고"
 },
 {
 "id": "dart-20261116001827",
@@ -449,7 +493,8 @@
 "source": "DART",
 "company": "레이",
 "group": "국내경쟁사",
-"first_seen": "2026-11-16"
+"first_seen": "2026-11-16",
+"summary": "분기 재무제표·사업 현황 정기 보고"
 },
 {
 "id": "dart-20261116000194",
@@ -459,7 +504,8 @@
 "source": "DART",
 "company": "그래피",
 "group": "국내경쟁사",
-"first_seen": "2026-11-16"
+"first_seen": "2026-11-16",
+"summary": "분기 재무제표·사업 현황 정기 보고"
 },
 {
 "id": "dart-20261116002037",
@@ -469,7 +515,8 @@
 "source": "DART",
 "company": "메가젠임플란트",
 "group": "국내경쟁사",
-"first_seen": "2026-11-16"
+"first_seen": "2026-11-16",
+"summary": "분기 재무제표·사업 현황 정기 보고"
 },
 {
 "id": "dart-20261116000704",
@@ -479,7 +526,8 @@
 "source": "DART",
 "company": "네오바이오텍",
 "group": "국내경쟁사",
-"first_seen": "2026-11-16"
+"first_seen": "2026-11-16",
+"summary": "분기 재무제표·사업 현황 정기 보고"
 },
 {
 "id": "sec-0001420506-26-002808",
@@ -489,7 +537,8 @@
 "source": "SEC",
 "company": "Dentsply Sirona",
 "group": "해외경쟁사",
-"first_seen": "2026-11-16"
+"first_seen": "2026-11-16",
+"summary": "5% 이상 보유 투자자(단순 투자 목적)의 지분 변동 보고"
 },
 {
 "id": "sec-0001000228-26-000067",
@@ -499,7 +548,8 @@
 "source": "SEC",
 "company": "Henry Schein",
 "group": "해외경쟁사",
-"first_seen": "2026-11-16"
+"first_seen": "2026-11-16",
+"summary": "수시보고(주요 사건 발생 시 제출)"
 },
 {
 "id": "dart-20261113000722",
@@ -509,7 +559,8 @@
 "source": "DART",
 "company": "덴티스",
 "group": "국내경쟁사",
-"first_seen": "2026-11-13"
+"first_seen": "2026-11-13",
+"summary": "분기 재무제표·사업 현황 정기 보고"
 },
 {
 "id": "sec-0001167557-26-000275",
@@ -519,7 +570,8 @@
 "source": "SEC",
 "company": "Envista",
 "group": "해외경쟁사",
-"first_seen": "2026-11-13"
+"first_seen": "2026-11-13",
+"summary": "5% 이상 보유 투자자(단순 투자 목적)의 지분 보고"
 },
 {
 "id": "sec-0000818479-26-000291",
@@ -529,7 +581,8 @@
 "source": "SEC",
 "company": "Dentsply Sirona",
 "group": "해외경쟁사",
-"first_seen": "2026-11-13"
+"first_seen": "2026-11-13",
+"summary": "임원·10% 이상 주주가 주식을 사고판 내역 보고"
 },
 {
 "id": "sec-0000818479-26-000290",
@@ -539,7 +592,8 @@
 "source": "SEC",
 "company": "Dentsply Sirona",
 "group": "해외경쟁사",
-"first_seen": "2026-11-13"
+"first_seen": "2026-11-13",
+"summary": "임원·10% 이상 주주가 주식을 사고판 내역 보고"
 },
 {
 "id": "sec-0001422849-26-000199",
@@ -549,7 +603,8 @@
 "source": "SEC",
 "company": "Align Technology",
 "group": "해외경쟁사",
-"first_seen": "2026-11-13"
+"first_seen": "2026-11-13",
+"summary": "5% 이상 보유 투자자(단순 투자 목적)의 지분 보고"
 },
 {
 "id": "sec-0001213900-26-118953",
@@ -559,7 +614,8 @@
 "source": "SEC",
 "company": "Envista",
 "group": "해외경쟁사",
-"first_seen": "2026-11-12"
+"first_seen": "2026-11-12",
+"summary": "채권 등 증권 발행 조건을 담은 최종 투자설명서"
 },
 {
 "id": "sec-0001193125-26-456863",
@@ -569,7 +625,8 @@
 "source": "SEC",
 "company": "Henry Schein",
 "group": "해외경쟁사",
-"first_seen": "2026-11-12"
+"first_seen": "2026-11-12",
+"summary": "5% 이상 보유 투자자(단순 투자 목적)의 지분 변동 보고"
 },
 {
 "id": "dart-20261111900346",
@@ -579,7 +636,8 @@
 "source": "DART",
 "company": "바텍",
 "group": "국내경쟁사",
-"first_seen": "2026-11-11"
+"first_seen": "2026-11-11",
+"summary": "외부감사 전 잠정 매출·영업이익 발표"
 },
 {
 "id": "dart-20261110800570",
@@ -589,7 +647,8 @@
 "source": "DART",
 "company": "덴티움",
 "group": "국내경쟁사",
-"first_seen": "2026-11-10"
+"first_seen": "2026-11-10",
+"summary": "외부감사 전 잠정 매출·영업이익 발표"
 },
 {
 "id": "sec-0001213900-26-118139",
@@ -599,7 +658,8 @@
 "source": "SEC",
 "company": "Envista",
 "group": "해외경쟁사",
-"first_seen": "2026-11-10"
+"first_seen": "2026-11-10",
+"summary": "증권 발행 조건 요약 자료(발행 전 투자자 안내)"
 },
 {
 "id": "sec-0001213900-26-117811",
@@ -609,7 +669,8 @@
 "source": "SEC",
 "company": "Envista",
 "group": "해외경쟁사",
-"first_seen": "2026-11-10"
+"first_seen": "2026-11-10",
+"summary": "채권 등 증권 발행 조건을 담은 최종 투자설명서"
 },
 {
 "id": "sec-0001193125-26-455583",
@@ -619,7 +680,8 @@
 "source": "SEC",
 "company": "Align Technology",
 "group": "해외경쟁사",
-"first_seen": "2026-11-10"
+"first_seen": "2026-11-10",
+"summary": "5% 이상 보유 투자자(단순 투자 목적)의 지분 변동 보고"
 },
 {
 "id": "sec-0001213900-26-117263",
@@ -629,7 +691,8 @@
 "source": "SEC",
 "company": "Envista",
 "group": "해외경쟁사",
-"first_seen": "2026-11-09"
+"first_seen": "2026-11-09",
+"summary": "필요할 때 증권을 바로 발행할 수 있게 미리 하는 일괄 등록"
 },
 {
 "id": "dart-20261106900342",
@@ -639,7 +702,8 @@
 "source": "DART",
 "company": "바텍",
 "group": "국내경쟁사",
-"first_seen": "2026-11-06"
+"first_seen": "2026-11-06",
+"summary": "연간 실적 발표 예정일 안내"
 },
 {
 "id": "sec-0001825509-26-000005",
@@ -649,7 +713,8 @@
 "source": "SEC",
 "company": "Henry Schein",
 "group": "해외경쟁사",
-"first_seen": "2026-11-06"
+"first_seen": "2026-11-06",
+"summary": "새 임원·주요주주의 첫 보유 주식 보고"
 },
 {
 "id": "sec-0001097149-26-000085",
@@ -659,7 +724,8 @@
 "source": "SEC",
 "company": "Align Technology",
 "group": "해외경쟁사",
-"first_seen": "2026-11-06"
+"first_seen": "2026-11-06",
+"summary": "수시보고(주요 사건 발생 시 제출)"
 },
 {
 "id": "sec-0000818479-26-000287",
@@ -669,7 +735,8 @@
 "source": "SEC",
 "company": "Dentsply Sirona",
 "group": "해외경쟁사",
-"first_seen": "2026-11-05"
+"first_seen": "2026-11-05",
+"summary": "분기 재무제표·경영 현황 정기 보고"
 },
 {
 "id": "sec-0000818479-26-000285",
@@ -679,7 +746,8 @@
 "source": "SEC",
 "company": "Dentsply Sirona",
 "group": "해외경쟁사",
-"first_seen": "2026-11-05"
+"first_seen": "2026-11-05",
+"summary": "수시보고(주요 사건 발생 시 제출)"
 },
 {
 "id": "sec-0000315066-26-002688",
@@ -689,7 +757,8 @@
 "source": "SEC",
 "company": "Align Technology",
 "group": "해외경쟁사",
-"first_seen": "2026-11-05"
+"first_seen": "2026-11-05",
+"summary": "5% 이상 보유 투자자(단순 투자 목적)의 지분 변동 보고"
 },
 {
 "id": "sec-0001757073-26-000087",
@@ -699,7 +768,8 @@
 "source": "SEC",
 "company": "Envista",
 "group": "해외경쟁사",
-"first_seen": "2026-11-04"
+"first_seen": "2026-11-04",
+"summary": "분기 재무제표·경영 현황 정기 보고"
 },
 {
 "id": "sec-0001757073-26-000085",
@@ -709,7 +779,8 @@
 "source": "SEC",
 "company": "Envista",
 "group": "해외경쟁사",
-"first_seen": "2026-11-04"
+"first_seen": "2026-11-04",
+"summary": "수시보고(주요 사건 발생 시 제출)"
 },
 {
 "id": "sec-0001097149-26-000081",
@@ -719,7 +790,8 @@
 "source": "SEC",
 "company": "Align Technology",
 "group": "해외경쟁사",
-"first_seen": "2026-11-04"
+"first_seen": "2026-11-04",
+"summary": "분기 재무제표·경영 현황 정기 보고"
 },
 {
 "id": "sec-0001000228-26-000062",
@@ -729,7 +801,8 @@
 "source": "SEC",
 "company": "Henry Schein",
 "group": "해외경쟁사",
-"first_seen": "2026-11-03"
+"first_seen": "2026-11-03",
+"summary": "분기 재무제표·경영 현황 정기 보고"
 },
 {
 "id": "sec-0001000228-26-000059",
@@ -739,7 +812,8 @@
 "source": "SEC",
 "company": "Henry Schein",
 "group": "해외경쟁사",
-"first_seen": "2026-11-03"
+"first_seen": "2026-11-03",
+"summary": "수시보고(주요 사건 발생 시 제출)"
 },
 {
 "id": "hkex-12397073",
@@ -749,7 +823,8 @@
 "source": "HKEX",
 "company": "Angelalign",
 "group": "해외경쟁사",
-"first_seen": "2026-11-03"
+"first_seen": "2026-11-03",
+"summary": "월간 발행주식 수 변동 보고"
 },
 {
 "id": "dart-20261102800592",
@@ -759,7 +834,8 @@
 "source": "DART",
 "company": "덴티움",
 "group": "국내경쟁사",
-"first_seen": "2026-11-02"
+"first_seen": "2026-11-02",
+"summary": "최대주주·특수관계인의 보유 주식 수 변동"
 },
 {
 "id": "sec-0001626337-26-000013",
@@ -769,7 +845,8 @@
 "source": "SEC",
 "company": "Envista",
 "group": "해외경쟁사",
-"first_seen": "2026-11-02"
+"first_seen": "2026-11-02",
+"summary": "임원·10% 이상 주주가 주식을 사고판 내역 보고"
 },
 {
 "id": "sec-0001193125-26-443900",
@@ -779,7 +856,8 @@
 "source": "SEC",
 "company": "Align Technology",
 "group": "해외경쟁사",
-"first_seen": "2026-11-02"
+"first_seen": "2026-11-02",
+"summary": "새 임원·주요주주의 첫 보유 주식 보고"
 },
 {
 "id": "sec-0001097149-26-000078",
@@ -789,7 +867,8 @@
 "source": "SEC",
 "company": "Align Technology",
 "group": "해외경쟁사",
-"first_seen": "2026-10-28"
+"first_seen": "2026-10-28",
+"summary": "수시보고(주요 사건 발생 시 제출)"
 },
 {
 "id": "sec-0001097149-26-000077",
@@ -799,7 +878,8 @@
 "source": "SEC",
 "company": "Align Technology",
 "group": "해외경쟁사",
-"first_seen": "2026-10-28"
+"first_seen": "2026-10-28",
+"summary": "수시보고(주요 사건 발생 시 제출)"
 },
 {
 "id": "dart-20261027000376",
@@ -809,7 +889,8 @@
 "source": "DART",
 "company": "덴티움",
 "group": "국내경쟁사",
-"first_seen": "2026-10-27"
+"first_seen": "2026-10-27",
+"summary": "5% 이상 주주의 지분 보유·변동 보고"
 },
 {
 "id": "sec-0001757073-26-000080",
@@ -819,7 +900,8 @@
 "source": "SEC",
 "company": "Envista",
 "group": "해외경쟁사",
-"first_seen": "2026-10-27"
+"first_seen": "2026-10-27",
+"summary": "수시보고(주요 사건 발생 시 제출)"
 },
 {
 "id": "dart-20261019000160",
@@ -829,7 +911,8 @@
 "source": "DART",
 "company": "디오",
 "group": "국내경쟁사",
-"first_seen": "2026-10-19"
+"first_seen": "2026-10-19",
+"summary": "회사가 자기 주식을 사들이기로 결정"
 },
 {
 "id": "dart-20261014800580",
@@ -839,7 +922,8 @@
 "source": "DART",
 "company": "덴티움",
 "group": "국내경쟁사",
-"first_seen": "2026-10-14"
+"first_seen": "2026-10-14",
+"summary": "최대주주·특수관계인의 보유 주식 수 변동"
 },
 {
 "id": "dart-20261014000406",
@@ -849,7 +933,8 @@
 "source": "DART",
 "company": "덴티움",
 "group": "국내경쟁사",
-"first_seen": "2026-10-14"
+"first_seen": "2026-10-14",
+"summary": "임원·10% 이상 주주의 주식 보유 변동 보고"
 },
 {
 "id": "dart-20261014900671",
@@ -859,7 +944,8 @@
 "source": "DART",
 "company": "덴티스",
 "group": "국내경쟁사",
-"first_seen": "2026-10-14"
+"first_seen": "2026-10-14",
+"summary": "불성실공시법인 지정 심사 결과: 지정 안 됨"
 },
 {
 "id": "sec-0000818479-26-000278",
@@ -869,7 +955,8 @@
 "source": "SEC",
 "company": "Dentsply Sirona",
 "group": "해외경쟁사",
-"first_seen": "2026-10-09"
+"first_seen": "2026-10-09",
+"summary": "수시보고(주요 사건 발생 시 제출)"
 },
 {
 "id": "dart-20261008900134",
@@ -879,7 +966,8 @@
 "source": "DART",
 "company": "디오",
 "group": "국내경쟁사",
-"first_seen": "2026-10-08"
+"first_seen": "2026-10-08",
+"summary": "투자자 대상 기업설명회(IR) 개최 안내"
 },
 {
 "id": "sec-0001193125-26-417409",
@@ -889,7 +977,8 @@
 "source": "SEC",
 "company": "Henry Schein",
 "group": "해외경쟁사",
-"first_seen": "2026-10-08"
+"first_seen": "2026-10-08",
+"summary": "수시보고(주요 사건 발생 시 제출)"
 },
 {
 "id": "hkex-12366183",
@@ -899,7 +988,8 @@
 "source": "HKEX",
 "company": "Angelalign",
 "group": "해외경쟁사",
-"first_seen": "2026-10-07"
+"first_seen": "2026-10-07",
+"summary": "월간 발행주식 수 변동 보고"
 },
 {
 "id": "dart-20261006900101",
@@ -909,7 +999,8 @@
 "source": "DART",
 "company": "그래피",
 "group": "국내경쟁사",
-"first_seen": "2026-10-06"
+"first_seen": "2026-10-06",
+"summary": "투자자 대상 기업설명회(IR) 개최 안내"
 },
 {
 "id": "sec-0000818479-26-000271",
@@ -919,7 +1010,67 @@
 "source": "SEC",
 "company": "Dentsply Sirona",
 "group": "해외경쟁사",
+<<<<<<< Updated upstream
 "first_seen": "2026-10-02"
+=======
+"first_seen": "2026-10-02",
+"summary": "임원·10% 이상 주주가 주식을 사고판 내역 보고"
+},
+{
+"id": "dart-20260930000703",
+"date": "2026-09-30",
+"title": "[기재정정]분기보고서 (2025.09)",
+"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930000703",
+"source": "DART",
+"company": "덴티움",
+"group": "국내경쟁사",
+"first_seen": "2026-09-30",
+"summary": "분기 재무제표·사업 현황 정기 보고 (앞서 낸 공시의 내용 정정)"
+},
+{
+"id": "dart-20260930000696",
+"date": "2026-09-30",
+"title": "[기재정정]반기보고서 (2025.06)",
+"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930000696",
+"source": "DART",
+"company": "덴티움",
+"group": "국내경쟁사",
+"first_seen": "2026-09-30",
+"summary": "상반기 재무제표·사업 현황 정기 보고 (앞서 낸 공시의 내용 정정)"
+},
+{
+"id": "dart-20260930000689",
+"date": "2026-09-30",
+"title": "[기재정정]분기보고서 (2025.03)",
+"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930000689",
+"source": "DART",
+"company": "덴티움",
+"group": "국내경쟁사",
+"first_seen": "2026-09-30",
+"summary": "분기 재무제표·사업 현황 정기 보고 (앞서 낸 공시의 내용 정정)"
+},
+{
+"id": "hkex-12353761",
+"date": "2026-09-30",
+"title": "[Next Day Disclosure Returns] Next Day Disclosure Return",
+"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093001889.pdf",
+"source": "HKEX",
+"company": "Angelalign",
+"group": "해외경쟁사",
+"first_seen": "2026-09-30",
+"summary": "주식 발행·자사주 매입 등 다음날 의무 보고"
+},
+{
+"id": "hkex-12353516",
+"date": "2026-09-30",
+"title": "[Announcements and Notices] POLL RESULTS OF THE EXTRAORDINARY GENERAL MEETING HELD ON SEPTEMBER 30, 2026",
+"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093001644.pdf",
+"source": "HKEX",
+"company": "Angelalign",
+"group": "해외경쟁사",
+"first_seen": "2026-09-30",
+"summary": "주주총회 투표 결과"
+>>>>>>> Stashed changes
 }
 ],
 "not_covered": [

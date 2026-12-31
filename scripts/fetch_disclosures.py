@@ -27,6 +27,119 @@ SEC_FORMS_KO = {"8-K": "수시보고", "10-Q": "분기보고서", "10-K": "연�
                 "S-8": "임직원 주식보상 등록", "SC 13G": "대량보유 보고", "SC 13G/A": "대량보유 보고(정정)",
                 "11-K": "임직원 저축제도 연간보고", "8-K/A": "수시보고(정정)"}
 
+# 공시 종류별 한 줄 설명(제목·양식만 보고 붙임, 원문 숫자는 쓰지 않음). 앞에서부터 처음 맞는 것을 쓴다.
+DART_KINDS = [
+    (r"최대주주변경을수반하는주식담보제공", "최대주주가 주식을 담보로 맡김 — 담보가 처분되면 최대주주가 바뀔 수 있음"),
+    (r"주식담보제공", "주요주주가 보유 주식을 담보로 맡김"),
+    (r"최대주주등소유주식변동", "최대주주·특수관계인의 보유 주식 수 변동"),
+    (r"최대주주변경", "최대주주가 바뀜"),
+    (r"대량보유상황보고", "5% 이상 주주의 지분 보유·변동 보고"),
+    (r"임원ㆍ?주요주주특정증권등소유상황", "임원·10% 이상 주주의 주식 보유 변동 보고"),
+    (r"자기주식취득결과", "자기주식 매입을 마치고 결과 보고"),
+    (r"자기주식취득.*결정|자기주식취득신탁계약체결", "회사가 자기 주식을 사들이기로 결정"),
+    (r"자기주식처분", "회사가 가진 자기주식을 팔거나 나눠주기로 결정"),
+    (r"주식소각", "주식을 없애 발행주식 수를 줄이기로 결정(주주가치 제고)"),
+    (r"전환사채.*만기전사채취득", "발행한 전환사채를 만기 전에 회사가 되사들임"),
+    (r"전환사채권발행결정", "전환사채(주식으로 바꿀 수 있는 채권) 발행 결정"),
+    (r"전환가액의조정", "전환사채를 주식으로 바꿀 때의 가격 조정"),
+    (r"유상증자", "새 주식을 팔아 자금을 모으는 유상증자 결정"),
+    (r"무상증자", "주주에게 새 주식을 무상으로 나눠주는 결정"),
+    (r"현금ㆍ?현물배당|배당결정", "배당 지급 결정"),
+    (r"영업\(잠정\)실적|잠정실적", "외부감사 전 잠정 매출·영업이익 발표"),
+    (r"매출액또는손익구조.*변경", "매출·손익이 전년보다 크게(30% 이상 등) 바뀐 내용 보고"),
+    (r"결산실적공시예고", "연간 실적 발표 예정일 안내"),
+    (r"기업설명회", "투자자 대상 기업설명회(IR) 개최 안내"),
+    (r"주주명부폐쇄|기준일설정", "배당·주주총회 권리를 받을 주주를 정하는 기준일 설정"),
+    (r"주주총회소집", "주주총회 소집 결정(일시·안건)"),
+    (r"주주총회결과", "주주총회 안건 통과 결과"),
+    (r"소송등의판결", "진행 중인 소송의 판결·결정 결과"),
+    (r"경영권분쟁소송", "경영권 분쟁 관련 소송 제기·신청"),
+    (r"소송등의제기", "회사 관련 소송 제기·신청"),
+    (r"불성실공시법인미지정", "불성실공시법인 지정 심사 결과: 지정 안 됨"),
+    (r"불성실공시법인지정", "공시 의무 위반으로 불성실공시법인 지정"),
+    (r"채무보증", "다른 회사(주로 자회사) 빚에 보증을 서기로 결정"),
+    (r"단일판매ㆍ?공급계약", "매출액 대비 일정 규모 이상의 판매·공급 계약 체결"),
+    (r"타법인주식및출자증권취득", "다른 회사 지분 취득 결정"),
+    (r"타법인주식및출자증권처분", "보유한 다른 회사 지분 처분 결정"),
+    (r"신규시설투자", "새 공장·설비 투자 결정"),
+    (r"대표이사변경", "대표이사 변경"),
+    (r"합병", "회사 합병 관련 결정"),
+    (r"분할", "회사 분할 관련 결정"),
+    (r"감사보고서제출", "외부감사인의 감사보고서 제출"),
+    (r"사업보고서", "연간 재무제표·사업 현황 정기 보고"),
+    (r"반기보고서", "상반기 재무제표·사업 현황 정기 보고"),
+    (r"분기보고서", "분기 재무제표·사업 현황 정기 보고"),
+    (r"조회공시", "거래소 요구에 따른 사실 여부 답변(풍문·주가 급변 등)"),
+    (r"특허권취득", "특허권 취득"),
+]
+SEC_KINDS = {
+    "8-K": "수시보고(주요 사건 발생 시 제출)", "8-K/A": "수시보고 정정",
+    "10-Q": "분기 재무제표·경영 현황 정기 보고", "10-K": "연간 재무제표·사업 현황 정기 보고",
+    "4": "임원·10% 이상 주주가 주식을 사고판 내역 보고", "3": "새 임원·주요주주의 첫 보유 주식 보고",
+    "144": "임원 등 내부자의 주식 매도 예정 신고", "DEF 14A": "주주총회 안건·임원 보수 설명서",
+    "S-8": "임직원 주식보상용 주식 등록", "11-K": "임직원 저축제도 연간보고",
+    "SCHEDULE 13G": "5% 이상 보유 투자자(단순 투자 목적)의 지분 보고",
+    "SCHEDULE 13G/A": "5% 이상 보유 투자자(단순 투자 목적)의 지분 변동 보고",
+    "SC 13G": "5% 이상 보유 투자자(단순 투자 목적)의 지분 보고",
+    "SC 13G/A": "5% 이상 보유 투자자(단순 투자 목적)의 지분 변동 보고",
+    "SCHEDULE 13D": "5% 이상 보유 투자자(경영 참여 가능)의 지분 보고",
+    "SCHEDULE 13D/A": "5% 이상 보유 투자자(경영 참여 가능)의 지분 변동 보고",
+    "424B2": "채권 등 증권 발행 조건을 담은 최종 투자설명서",
+    "424B5": "증권 발행 조건을 담은 최종 투자설명서",
+    "FWP": "증권 발행 조건 요약 자료(발행 전 투자자 안내)",
+    "S-3ASR": "필요할 때 증권을 바로 발행할 수 있게 미리 하는 일괄 등록",
+    "S-3": "증권을 나눠 발행하기 위한 일괄 등록", "SD": "분쟁 광물 사용 보고",
+    "CORRESP": "SEC 질의에 대한 회사 답변", "UPLOAD": "SEC가 회사에 보낸 질의",
+}
+SEC_8K_ITEMS = {
+    "1.01": "중요 계약 체결", "1.02": "중요 계약 종료", "1.05": "사이버 보안 사고",
+    "2.01": "인수·자산 처분 완료", "2.02": "실적 발표", "2.03": "차입·채무 발생",
+    "2.05": "구조조정 비용", "2.06": "자산 손상", "3.01": "상장 유지 요건 관련 통지",
+    "3.02": "미등록 주식 발행", "3.03": "주주 권리 변경", "4.01": "회계감사인 변경",
+    "5.01": "경영권 변동", "5.02": "임원·이사 선임·퇴임 또는 보수", "5.03": "정관·회계연도 변경",
+    "5.07": "주주총회 투표 결과", "7.01": "투자자 대상 자료 공개(Reg FD)", "8.01": "기타 주요 사항",
+}
+HKEX_KINDS = [
+    (r"Monthly Return", "월간 발행주식 수 변동 보고"),
+    (r"Next Day Disclosure", "주식 발행·자사주 매입 등 다음날 의무 보고"),
+    (r"POLL RESULTS", "주주총회 투표 결과"),
+    (r"CONNECTED TRANSACTION.*FINANCIAL ASSISTANCE", "특수관계인(대주주 측 등)에게 자금 지원·대여"),
+    (r"CONTINUING CONNECTED TRANSACTION", "특수관계인과 계속 거래하는 기본 계약(체결·갱신·종료)"),
+    (r"CONNECTED TRANSACTION", "특수관계인과의 거래"),
+    (r"(INTERIM|ANNUAL) RESULTS", "실적 발표"),
+    (r"PROFIT (WARNING|ALERT)|POSITIVE PROFIT", "실적 크게 변동 예고"),
+    (r"INSIDE INFORMATION", "주가에 영향을 줄 수 있는 내부정보 공개"),
+    (r"REPURCHASE|BUY-?BACK", "자사주 매입"),
+    (r"SHARE AWARD|SHARE OPTION|GRANT OF", "임직원 주식보상 부여"),
+    (r"DIVIDEND", "배당 관련 안내"),
+    (r"NOTICE OF .*GENERAL MEETING|NOTICE OF (EGM|AGM)", "주주총회 소집 통지"),
+    (r"Corporate Personnel|CHANGE OF (DIRECTOR|CHIEF|COMPANY SECRETARY)", "임원·이사 등 인사 변동"),
+    (r"Corporate Information", "회사 정보(이사회 구성 등) 안내"),
+    (r"CIRCULAR", "주주 안내문(주총 안건 상세)"),
+]
+
+
+def describe(i):
+    """공시 한 건의 내용을 한 줄로. 모르는 종류면 빈 문자열."""
+    t = i.get("title", "")
+    if i.get("source") == "DART":
+        body = t.replace("[기재정정]", "").replace("[첨부정정]", "")
+        ko = next((v for k, v in DART_KINDS if re.search(k, body.replace(" ", ""))), "")
+        if ko and "[기재정정]" in t:
+            ko += " (앞서 낸 공시의 내용 정정)"
+        return ko
+    if i.get("source") == "SEC":
+        form = i.get("form") or max((k for k in SEC_KINDS if t == k or t.startswith(k + " ")), key=len, default="")
+        if form.startswith("8-K"):
+            codes = [c.strip() for c in (i.get("items") or "").split(",") if c.strip()]
+            names = [SEC_8K_ITEMS[c] for c in codes if c in SEC_8K_ITEMS]
+            if names:
+                return "수시보고: " + ", ".join(names)
+        return SEC_KINDS.get(form, "")
+    if i.get("source") == "HKEX":
+        return next((v for k, v in HKEX_KINDS if re.search(k, t, re.I)), "")
+    return ""
+
 
 def http_get(url, headers=None):
     req = urllib.request.Request(url, headers=headers or {"User-Agent": "dental-market-news/1.0"})
@@ -75,14 +188,15 @@ def sec_items(ua, cik, today):
     r = data["filings"]["recent"]
     since = (today - dt.timedelta(days=DAYS)).isoformat()
     out = []
-    for form, date, accn, doc, desc in zip(r["form"], r["filingDate"], r["accessionNumber"],
-                                           r["primaryDocument"], r["primaryDocDescription"]):
+    items = r.get("items") or [""] * len(r["form"])
+    for form, date, accn, doc, desc, its in zip(r["form"], r["filingDate"], r["accessionNumber"],
+                                                r["primaryDocument"], r["primaryDocDescription"], items):
         if date < since:
             continue
         ko = SEC_FORMS_KO.get(form)
         title = f"{form}" + (f" {ko}" if ko else "") + (f" — {desc}" if desc and desc.upper() != form.upper() else "")
         path = f"{accn.replace('-', '')}/{doc}" if doc else f"{accn.replace('-', '')}/{accn}-index.htm"
-        out.append({"id": "sec-" + accn, "date": date, "title": title,
+        out.append({"id": "sec-" + accn, "date": date, "title": title, "form": form, "items": its or "",
                     "url": f"https://www.sec.gov/Archives/edgar/data/{cik}/{path}", "source": "SEC"})
     return out
 
@@ -124,7 +238,7 @@ def merge(previous, fresh_by_company, now_iso, bootstrap):
         for i in lst:
             first = bootstrap is True or (not isinstance(bootstrap, bool) and company in bootstrap)
             fs = seen.get(i["id"]) or (i["date"] if first else now_iso)
-            items.append({**i, "company": company, "group": group, "first_seen": fs})
+            items.append({**i, "company": company, "group": group, "first_seen": fs, "summary": describe(i)})
     items.sort(key=lambda i: (i["date"], i["first_seen"]), reverse=True)
     return items
 

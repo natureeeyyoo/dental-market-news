@@ -32,7 +32,10 @@ function render() {
   const rows = list.map((i) => el("li", { class: "disc-item" + (isNew(i) ? " is-new" : "") }, [
     el("span", { class: "disc-date", text: i.date.slice(5).replace("-", ".") }),
     el("span", { class: "disc-co", text: i.company }),
-    el("a", { href: /^https?:\/\//.test(i.url) ? i.url : "#", target: "_blank", rel: "noopener noreferrer", text: i.title }),
+    el("div", { class: "disc-main" }, [
+      el("a", { href: /^https?:\/\//.test(i.url) ? i.url : "#", target: "_blank", rel: "noopener noreferrer", text: i.title }),
+      i.summary ? el("span", { class: "disc-sum", text: i.summary }) : null,
+    ]),
     isNew(i) ? el("span", { class: "is-new", text: "NEW" }) : null,
     el("span", { class: "disc-src", text: i.source }),
   ]));

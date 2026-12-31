@@ -5,7 +5,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 import json
 
-from fetch_disclosures import find_corp, merge, parse_hkex  # noqa: E402
+from fetch_disclosures import describe, find_corp, merge, parse_hkex  # noqa: E402
 
 
 class TestDisclosures(unittest.TestCase):
@@ -43,6 +43,26 @@ class TestDisclosures(unittest.TestCase):
         self.assertEqual(find_corp(corps, {"corp_name": "메디트"}), "1")
         with self.assertRaises(RuntimeError):
             find_corp(corps, {"corp_name": "없는회사"})
+
+    def test_describe_dart_with_correction(self):
+        self.assertEqual(describe({"source": "DART", "title": "주식소각결정"}), "주식을 없애 발행주식 수를 줄이기로 결정(주주가치 제고)")
+        self.assertTrue(describe({"source": "DART", "title": "[기재정정]분기보고서 (2025.09)"}).endswith("(앞서 낸 공시의 내용 정정)"))
+        self.assertEqual(describe({"source": "DART", "title": "알수없는공시"}), "")
+
+    def test_describe_sec_8k_items_and_forms(self):
+        self.assertEqual(describe({"source": "SEC", "title": "8-K 수시보고", "form": "8-K", "items": "2.02,9.01"}),
+                         "수시보고: 실적 발표")
+        self.assertEqual(describe({"source": "SEC", "title": "8-K 수시보고"}), "수시보고(주요 사건 발생 시 제출)")
+        self.assertIn("5% 이상", describe({"source": "SEC", "title": "SCHEDULE 13G/A"}))
+
+    def test_describe_hkex(self):
+        self.assertEqual(describe({"source": "HKEX", "title": "[Announcements and Notices] POLL RESULTS OF THE AGM"}),
+                         "주주총회 투표 결과")
+
+    def test_merge_adds_summary(self):
+        items = merge([], [("디오", "국내경쟁사", [{"id": "a", "date": "2026-12-01", "source": "DART",
+                                                  "title": "기업설명회(IR)개최"}])], "2026-12-08T07:00+09:00", False)
+        self.assertEqual(items[0]["summary"], "투자자 대상 기업설명회(IR) 개최 안내")
 
 
 if __name__ == "__main__":

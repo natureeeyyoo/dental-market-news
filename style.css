@@ -242,10 +242,12 @@ a { color: inherit; }
 .disc-co { font-weight: 700; }
 .disc-src { font-size: 0.75rem; color: var(--ink-soft); }
 .disc-item a { color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
+.disc-main { min-width: 0; }
+.disc-sum { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 0.8125rem; line-height: 1.4; }
 .mast-badge { margin-left: 6px; padding: 0 6px; border-radius: 999px; background: #fff; color: var(--new); font-size: 0.75rem; font-weight: 700; }
 @media (max-width: 680px) {
   .disc-item { grid-template-columns: 44px 1fr auto; }
-  .disc-item a { grid-column: 1 / -1; }
+  .disc-main { grid-column: 1 / -1; }
   .disc-src { display: none; }
 }
 
