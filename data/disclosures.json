@@ -1,6 +1,17 @@
 {
-"updated_at": "2026-12-31T11:24+09:00",
+"updated_at": "2027-01-01T11:31+09:00",
 "items": [
+{
+"id": "hkex-12473839",
+"date": "2026-12-31",
+"title": "[Announcements and Notices] DATA SECURITY INCIDENT",
+"url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1231/2026123102277.pdf",
+"source": "HKEX",
+"company": "Angelalign",
+"group": "해외경쟁사",
+"first_seen": "2027-01-01T11:31+09:00",
+"summary": ""
+},
 {
 "id": "dart-20261230900563",
 "date": "2026-12-30",
@@ -1126,19 +1137,6 @@
 "first_seen": "2026-10-06",
 "summary": "투자자 대상 기업설명회(IR) 개최 안내",
 "detail": "2026-10-07, 「Korea Premium Weeks 2026」코스닥 IR Day 참가하여 기관투자자 대상 그룹미팅 등 진행, 대상: 애널리스트 및 기관투자자"
-},
-{
-"id": "sec-0000818479-26-000271",
-"date": "2026-10-02",
-"title": "4 임원·주요주주 지분 변동 — PRIMARY DOCUMENT",
-"form": "4",
-"items": "",
-"url": "https://www.sec.gov/Archives/edgar/data/818479/000081847926000271/xslF345X06/form4.xml",
-"source": "SEC",
-"company": "Dentsply Sirona",
-"group": "해외경쟁사",
-"first_seen": "2026-10-02",
-"summary": "임원·10% 이상 주주가 주식을 사고판 내역 보고"
 }
 ],
 "not_covered": [
